@@ -1,0 +1,25 @@
+{
+  "id": "hint-key",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "Key cap over its lip; one character makes it round.",
+  "use_when": "naming a button in a hint",
+  "source": "crates/deck-ui/src/widgets/hint_key.rs#HintKey",
+  "bounds": "point",
+  "inputs": {
+    "legend": {
+      "type": "string"
+    }
+  },
+  "colours": [
+    "canvas",
+    "line",
+    "label",
+    "value"
+  ],
+  "composes": [
+    "rounded",
+    "text-tall"
+  ]
+}

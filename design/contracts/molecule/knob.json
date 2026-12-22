@@ -1,0 +1,76 @@
+{
+  "id": "knob",
+  "level": "molecule",
+  "version": 2,
+  "status": "checked",
+  "summary": "Knob with label above, value below and a lit arc.",
+  "use_when": "any value from 0 to 1 that the stick turns",
+  "source": "crates/deck-ui/src/widgets/dial.rs#RotaryDial",
+  "bounds": "rect",
+  "inputs": {
+    "label": {
+      "type": "string"
+    },
+    "value": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "value_text": {
+      "type": "string",
+      "note": "square brackets are dropped"
+    },
+    "focused": {
+      "type": "boolean"
+    },
+    "dimmed": {
+      "type": "boolean",
+      "note": "has no effect just now"
+    },
+    "bipolar": {
+      "type": "boolean",
+      "note": "arc lit from the middle"
+    },
+    "pulse": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "note": "flash when it takes focus"
+    }
+  },
+  "colours": [
+    "value",
+    "accent",
+    "shade3",
+    "peak"
+  ],
+  "composes": [
+    "knob-face",
+    "flash-ring",
+    "label"
+  ],
+  "states": [
+    "rest",
+    "focused",
+    "dimmed"
+  ],
+  "size": {
+    "radius": [
+      9,
+      31
+    ],
+    "usual_width": 120,
+    "text_height": 37
+  },
+  "motion": [
+    {
+      "what": "ring flash",
+      "driven_by": "pulse",
+      "seconds": 0.3
+    }
+  ]
+}

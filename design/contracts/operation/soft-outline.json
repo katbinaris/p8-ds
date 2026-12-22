@@ -1,0 +1,20 @@
+{
+  "id": "soft-outline",
+  "level": "operation",
+  "version": 1,
+  "status": "checked",
+  "summary": "Rounded 1 px outline.",
+  "use_when": "frames",
+  "source": "crates/deck-ui/src/draw.rs#draw_soft_rect",
+  "bounds": "rect",
+  "inputs": {
+    "color": {
+      "type": "colour"
+    }
+  },
+  "colours": [],
+  "composes": [],
+  "size": {
+    "radius": 6
+  }
+}

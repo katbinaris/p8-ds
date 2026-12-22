@@ -1,0 +1,34 @@
+{
+  "id": "value-bar",
+  "level": "atom",
+  "version": 2,
+  "status": "checked",
+  "summary": "Upright bar by value on the foot of its track, solid or in blocks.",
+  "use_when": "a small figure such as velocity",
+  "source": "crates/deck-ui/src/widgets/value_bar.rs#ValueBar",
+  "bounds": "rect",
+  "inputs": {
+    "value": {
+      "type": "integer",
+      "note": "percent of the track's height, or the number of blocks",
+      "range": [
+        0,
+        100
+      ]
+    },
+    "color": {
+      "type": "colour",
+      "note": "of the bar or the top block"
+    },
+    "blocks": {
+      "type": "list",
+      "note": "colours below the top block, upper then lower half",
+      "of": "colour",
+      "optional": true
+    }
+  },
+  "colours": [],
+  "composes": [
+    "rect"
+  ]
+}

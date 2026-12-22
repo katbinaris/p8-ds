@@ -1,0 +1,68 @@
+{
+ "id": "plot-line",
+ "body": [
+  {
+   "if": "baseline == null",
+   "then": [
+    {
+     "for": "i",
+     "from": "1",
+     "to": "len(points)",
+     "do": [
+      {
+       "op": "line",
+       "from": "points[i - 1]",
+       "to": "points[i]",
+       "color": "color"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "for": "p",
+     "in": "points",
+     "do": [
+      {
+       "let": {
+        "x": "p[0]",
+        "y": "p[1]"
+       }
+      },
+      {
+       "op": "rect",
+       "rect": [
+        "x",
+        "y - 1",
+        "1",
+        "3"
+       ],
+       "color": "color"
+      },
+      {
+       "let": {
+        "top": "y < baseline ? y + 2 : baseline + 1",
+        "len_": "y < baseline ? baseline - y - 2 : y - baseline - 2"
+       }
+      },
+      {
+       "if": "len_ > 0 && mod(x, 3) == 0",
+       "then": [
+        {
+         "op": "rect",
+         "rect": [
+          "x",
+          "top",
+          "1",
+          "len_"
+         ],
+         "color": "color"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

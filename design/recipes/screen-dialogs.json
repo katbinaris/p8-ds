@@ -1,0 +1,70 @@
+{
+  "id": "screen-dialogs",
+  "body": [
+    {
+      "if": "kind.type == 'sample'",
+      "then": [
+        {
+          "use": "sample-picker",
+          "with": {
+            "box": "rect(rect.x + div(rect.w - 560, 2), rect.y + 56, 560, rect.h - 80)",
+            "sounds": "kind.sounds",
+            "sound": "kind.sound",
+            "backdrop": "rect(rect.x, rect.y + t.header_h, rect.w, rect.h - t.header_h)",
+            "title": "title",
+            "open": "open",
+            "rows": "rows",
+            "selected": "selected",
+            "tag": "tag",
+            "muted": "muted",
+            "hints": "hints",
+            "time": "time"
+          }
+        }
+      ],
+      "else": [
+        {
+          "if": "kind.type == 'sound'",
+          "then": [
+            {
+              "use": "sound-picker",
+              "with": {
+                "box": "rect(rect.x + div(rect.w - 420, 2), rect.y + 100, 420, rect.h - 200)",
+                "note": "kind.note",
+                "note_ink": "kind.note_ink",
+                "backdrop": "rect(rect.x, rect.y + t.header_h, rect.w, rect.h - t.header_h)",
+                "title": "title",
+                "open": "open",
+                "rows": "rows",
+                "selected": "selected",
+                "tag": "tag",
+                "muted": "muted",
+                "hints": "hints",
+                "time": "time"
+              }
+            }
+          ],
+          "else": [
+            {
+              "use": "preset-picker",
+              "with": {
+                "box": "rect(rect.x + div(rect.w - 420, 2), rect.y + 100, 420, rect.h - 200)",
+                "note": "kind.note",
+                "note_ink": "kind.note_ink",
+                "backdrop": "rect(rect.x, rect.y + t.header_h, rect.w, rect.h - t.header_h)",
+                "title": "title",
+                "open": "open",
+                "rows": "rows",
+                "selected": "selected",
+                "tag": "tag",
+                "muted": "muted",
+                "hints": "hints",
+                "time": "time"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

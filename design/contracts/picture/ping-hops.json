@@ -1,0 +1,44 @@
+{
+  "id": "ping-hops",
+  "level": "picture",
+  "version": 2,
+  "status": "checked",
+  "summary": "Sound hopping from side to side.",
+  "use_when": "the ping-pong delay",
+  "source": "crates/deck-ui/src/widgets/ping_hops.rs#PingHops",
+  "bounds": "rect",
+  "inputs": {
+    "time": {
+      "type": "string"
+    },
+    "echoes": {
+      "type": "list",
+      "of": "list",
+      "note": "[seconds, strength] pairs in the order they are heard: left, right, left..."
+    },
+    "heard": {
+      "type": "record"
+    }
+  },
+  "colours": [],
+  "composes": [],
+  "records": {
+    "Heard": {
+      "source": "crates/deck-ui/src/widgets/pixel_grid.rs",
+      "fields": {
+        "sent": {
+          "type": "list",
+          "of": "number"
+        },
+        "left": {
+          "type": "list",
+          "of": "number"
+        },
+        "right": {
+          "type": "list",
+          "of": "number"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "id": "note-rows",
+  "level": "organism",
+  "version": 1,
+  "status": "checked",
+  "summary": "Piano roll notes inside a track row.",
+  "use_when": "over a step-matrix, rows that play notes",
+  "source": "crates/deck-ui/src/widgets/note_rows.rs#NoteRows",
+  "bounds": "rect",
+  "inputs": {
+    "strips": {
+      "type": "list",
+      "of": "record"
+    },
+    "rows": {
+      "type": "integer",
+      "note": "of the grid under it"
+    },
+    "cols": {
+      "type": "integer",
+      "note": "of the grid under it"
+    },
+    "playhead": {
+      "type": "integer",
+      "note": "step under the playhead",
+      "optional": true
+    }
+  },
+  "colours": [
+    "panel",
+    "line",
+    "accent"
+  ],
+  "composes": [
+    "frame",
+    "note-dash",
+    "rect"
+  ],
+  "records": {
+    "NoteStrip": {
+      "source": "crates/deck-ui/src/widgets/note_rows.rs",
+      "fields": {
+        "row": {
+          "type": "integer"
+        },
+        "focused": {
+          "type": "boolean",
+          "note": "the cursor is on it"
+        },
+        "notes": {
+          "type": "list",
+          "of": "record"
+        }
+      }
+    },
+    "RollNote": {
+      "source": "crates/deck-ui/src/widgets/piano_roll.rs",
+      "fields": {
+        "step": {
+          "type": "integer",
+          "note": "sixteenth it starts on"
+        },
+        "tick": {
+          "type": "integer",
+          "note": "sixteenths of a step after that"
+        },
+        "length": {
+          "type": "integer",
+          "note": "sixteenths held"
+        },
+        "pitch": {
+          "type": "integer",
+          "note": "semitones from the track's pitch"
+        },
+        "velocity": {
+          "type": "integer",
+          "note": "percent"
+        }
+      }
+    }
+  }
+}

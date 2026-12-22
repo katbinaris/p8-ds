@@ -1,0 +1,34 @@
+{
+  "id": "song-overview",
+  "level": "molecule",
+  "version": 2,
+  "status": "checked",
+  "summary": "Whole song as a strip with the visible window.",
+  "use_when": "a long timeline that scrolls",
+  "source": "crates/deck-ui/src/widgets/song_overview.rs#SongOverview",
+  "bounds": "rect",
+  "inputs": {
+    "bars": {
+      "type": "list",
+      "of": "string"
+    },
+    "first": {
+      "type": "number"
+    },
+    "shown": {
+      "type": "integer"
+    },
+    "position": {
+      "type": "number",
+      "optional": true
+    }
+  },
+  "colours": [],
+  "composes": [
+    "marker-line",
+    "frame"
+  ],
+  "size": {
+    "height": 12
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "help-popup",
+  "slot": "body == null ? null : [body[0], body[1] + 32, body[2], body[3] - 52]",
+  "body": [
+    {"use": "modal", "with": {"box": "box", "backdrop": "backdrop", "title": "title", "open": "open"}, "slot": "body"},
+    {"if": "body != null", "then": [{"use": "help-tabs", "with": {"rect": "rect(body[0], body[1], body[2], body[3])", "names": "tabs", "active": "active"}}, {"let": {"y": "body[1] + 32", "meaning_at": "keys ? 188 : 112"}}, {"for": "line", "in": "lines", "do": [{"use": "key-cap-tall", "with": {"x": "body[0]", "y": "y", "legend": "line[0]"}}, {"if": "keys", "then": [{"use": "label", "with": {"text": "line[1]", "size": "'tall'", "align": "'left'", "color": "4", "rect": "rect(body[0] + 112, y + 3, tall_width(line[1]), t.tall_h)"}}]}, {"use": "label", "with": {"text": "line[2]", "size": "'tall'", "align": "'left'", "color": "11", "rect": "rect(body[0] + meaning_at, y + 3, tall_width(line[2]), t.tall_h)"}}, {"let": {"y": "y + 23"}}]}, {"use": "hint-bar", "with": {"rect": "rect(body[0], body[1] + body[3] - 20, body[2], 22)", "hints": "hints", "time": "0"}}]}
+  ]
+}

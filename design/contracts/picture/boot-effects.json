@@ -1,0 +1,58 @@
+{
+  "id": "boot-effects",
+  "level": "picture",
+  "version": 1,
+  "status": "internal",
+  "summary": "Title lettering, bolt, sparks.",
+  "use_when": "only inside its parent picture",
+  "source": "crates/deck-ui/src/widgets/boot_fx.rs#slam_title",
+  "bounds": "rect",
+  "inputs": {
+    "time": {
+      "type": "number",
+      "note": "seconds since the screen began"
+    },
+    "strike": {
+      "type": "number",
+      "note": "when the bolt hits, or null for no bolt and its sparks"
+    },
+    "target": {
+      "type": "point",
+      "note": "the cell the bolt strikes"
+    },
+    "first": {
+      "type": "number",
+      "note": "when the first letter lands"
+    },
+    "step": {
+      "type": "number",
+      "note": "seconds between letters"
+    },
+    "top": {
+      "type": "number",
+      "note": "cell row of the letters at rest"
+    },
+    "size": {
+      "type": "number",
+      "note": "cells to a letter unit"
+    },
+    "glint": {
+      "type": "number",
+      "note": "column a shine is passing"
+    },
+    "bob": {
+      "type": "list",
+      "of": "number",
+      "note": "how far above its place each of the 7 letters is"
+    }
+  },
+  "colours": [],
+  "composes": [],
+  "motion": [
+    {
+      "driven_by": "time",
+      "what": "the strike and the letters",
+      "clock": 3
+    }
+  ]
+}

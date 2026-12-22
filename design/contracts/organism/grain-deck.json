@@ -1,0 +1,49 @@
+{
+  "id": "grain-deck",
+  "level": "organism",
+  "version": 2,
+  "status": "checked",
+  "summary": "A page of grain knobs with voice and page chips.",
+  "use_when": "the lower half of GRANULAR",
+  "source": "crates/deck-ui/src/widgets/grain_deck.rs#GrainDeck",
+  "bounds": "rect",
+  "inputs": {
+    "title": {
+      "type": "string"
+    },
+    "switches": {
+      "type": "list",
+      "of": "record",
+      "note": "each the inputs of grain-switches"
+    },
+    "knobs": {
+      "type": "list",
+      "of": "record",
+      "note": "each the inputs of knob"
+    },
+    "voices": {
+      "type": "list",
+      "of": "record",
+      "note": "each a chip's name, face and ink"
+    },
+    "pages": {
+      "type": "list",
+      "of": "string"
+    },
+    "page": {
+      "type": "integer"
+    }
+  },
+  "colours": [
+    "cell",
+    "label",
+    "value",
+    "canvas"
+  ],
+  "composes": [
+    "panel",
+    "grain-switches",
+    "knob",
+    "chip"
+  ]
+}

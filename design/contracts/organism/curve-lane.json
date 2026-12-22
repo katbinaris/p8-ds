@@ -1,0 +1,59 @@
+{
+  "id": "curve-lane",
+  "level": "organism",
+  "version": 3,
+  "status": "checked",
+  "summary": "One knob's offsets as a curve over the step columns.",
+  "use_when": "recorded motion, large",
+  "source": "crates/deck-ui/src/widgets/motion_trace.rs#CurveLane",
+  "bounds": "rect",
+  "inputs": {
+    "name": {
+      "type": "string"
+    },
+    "dimmed": {
+      "type": "boolean"
+    },
+    "name_width": {
+      "type": "integer",
+      "rust": "name_w"
+    },
+    "columns": {
+      "type": "integer"
+    },
+    "values": {
+      "type": "list",
+      "of": "integer",
+      "note": "0 is the set value"
+    },
+    "head": {
+      "type": "integer",
+      "optional": true
+    },
+    "marked": {
+      "type": "integer",
+      "note": "one bit a point"
+    },
+    "recording": {
+      "type": "boolean"
+    }
+  },
+  "colours": [
+    "cell",
+    "label",
+    "value",
+    "shade1",
+    "shade2",
+    "shade3",
+    "peak",
+    "motion",
+    "record"
+  ],
+  "composes": [
+    "label",
+    "pitch-cell",
+    "plot-line",
+    "marker-line",
+    "rect"
+  ]
+}

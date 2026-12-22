@@ -1,0 +1,15 @@
+{
+  "id": "list-picker",
+  "define": {
+    "text_y": "div(t.list_row_h - t.gap - t.tall_h, 2)",
+    "n": "len(rows)",
+    "visible": "max(div(rect.h, t.list_row_h), 1)",
+    "first": "min(max(selected - div(visible, 2), 0), max(n - visible, 0))",
+    "list_w": "rect.w - 8",
+    "chars": "max(div(list_w - 16, t.tall_advance), 1)"
+  },
+  "body": [
+    {"for": "line", "from": "0", "to": "visible", "do": [{"let": {"i": "first + line"}}, {"break_if": "i >= n"}, {"let": {"y": "rect.y + line * t.list_row_h", "chosen": "i == selected"}}, {"use": "list-row", "with": {"rect": "rect(rect.x, y, list_w, t.list_row_h - t.gap)", "face": "chosen ? 6 : null", "text": "take(rows[i], chars)", "size": "'tall'", "ink": "chosen ? 0 : muted == i ? 4 : 5", "at": "[8, text_y]"}}, {"if": "tag != null && tag[0] == i", "then": [{"use": "label", "with": {"text": "tag[1]", "size": "'tall'", "align": "'right'", "color": "chosen ? 0 : 6", "rect": "rect(rect.x, y + text_y, list_w - 8, t.tall_h)"}}]}]},
+    {"if": "n > visible", "then": [{"let": {"track_h": "visible * t.list_row_h"}}, {"let": {"thumb_h": "max(div(track_h * visible, n), 6)"}}, {"use": "track-bar", "with": {"rect": "rect(rect.x + rect.w - 3, rect.y, 3, track_h)", "track": "2", "fill": "4", "fraction": "0", "span": "[div((track_h - thumb_h) * first, n - visible), thumb_h]"}}]}
+  ]
+}

@@ -1,0 +1,114 @@
+{
+ "id": "screen-piano-roll",
+ "body": [
+  {
+   "op": "rect",
+   "rect": [
+    "rect.x",
+    "rect.y",
+    "rect.w",
+    "rect.h"
+   ],
+   "color": "0"
+  },
+  {
+   "use": "panel",
+   "slot": "body",
+   "with": {
+    "rect": "rect(rect.x + 8, rect.y + t.header_h + 4, rect.w - 16, rect.h - t.header_h - 4 - 44)",
+    "title": "title",
+    "active": "true"
+   }
+  },
+  {
+   "use": "piano-roll",
+   "with": {
+    "rect": "rect(body[0], body[1], body[2], body[3])",
+    "names": "roll.names",
+    "top": "roll.top",
+    "step": "roll.step",
+    "pitch": "roll.pitch",
+    "notes": "roll.notes",
+    "under": "roll.under",
+    "grid": "roll.grid",
+    "playhead": "roll.playhead",
+    "velocity_label": "roll.velocity_label"
+   }
+  },
+  {
+   "let": {
+    "y": "rect.y + rect.h - 40",
+    "px": "rect.x + 16"
+   }
+  },
+  {
+   "for": "figure",
+   "in": "figures",
+   "do": [
+    {
+     "let": {
+      "name": "figure[0]",
+      "value": "figure[1]"
+     }
+    },
+    {
+     "use": "label",
+     "with": {
+      "rect": "rect(px, y, tall_width(name), 14)",
+      "text": "name",
+      "size": "'tall'",
+      "align": "'left'",
+      "color": "11"
+     }
+    },
+    {
+     "use": "label",
+     "with": {
+      "rect": "rect(px + tall_width(name) + 8, y, tall_width(value), 14)",
+      "text": "value",
+      "size": "'tall'",
+      "align": "'left'",
+      "color": "6"
+     }
+    },
+    {
+     "let": {
+      "px": "px + tall_width(name) + 8 + tall_width(value) + 28"
+     }
+    }
+   ]
+  },
+  {
+   "if": "header != null",
+   "then": [
+    {
+     "use": "header-content",
+     "with": {
+      "rect": "rect(rect.x, rect.y, rect.w, t.header_h)",
+      "names": "header.names",
+      "active": "header.active",
+      "offset": "header.offset",
+      "path": "header.path",
+      "roll": "header.roll",
+      "filter_tip": "header.filter_tip",
+      "freeze": "header.freeze",
+      "controller": "header.controller",
+      "record": "header.record",
+      "transport": "header.transport",
+      "tempo": "header.tempo",
+      "pattern": "header.pattern",
+      "keys": "header.keys"
+     }
+    }
+   ]
+  },
+  {
+   "use": "hint-bar",
+   "with": {
+    "rect": "rect(rect.x, rect.y + rect.h - t.footer_h, rect.w, t.footer_h)",
+    "hints": "hints",
+    "time": "time"
+   }
+  }
+ ]
+}

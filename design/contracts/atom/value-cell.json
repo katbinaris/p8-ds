@@ -1,0 +1,33 @@
+{
+  "id": "value-cell",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "A step's signed value in a cell, up or down from the middle.",
+  "use_when": "one step of a per step value",
+  "source": "crates/deck-ui/src/widgets/value_cell.rs#ValueCell",
+  "bounds": "rect",
+  "inputs": {
+    "value": {
+      "type": "integer"
+    },
+    "range": {
+      "type": "integer",
+      "note": "full scale, above 0"
+    },
+    "ground": {
+      "type": "colour"
+    }
+  },
+  "colours": [
+    "line",
+    "label",
+    "value",
+    "accent"
+  ],
+  "composes": [
+    "soft-rect",
+    "soft-outline",
+    "rect"
+  ]
+}

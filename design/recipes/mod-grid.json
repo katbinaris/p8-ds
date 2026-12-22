@@ -1,0 +1,78 @@
+{
+ "id": "mod-grid",
+ "define": {
+  "rows": "min(len(names), len(values))",
+  "columns": "len(at(values, 0, []))"
+ },
+ "body": [
+  {
+   "if": "rows > 0 && columns > 0 && range > 0",
+   "then": [
+    {
+     "let": {
+      "cw": "div(rect.w - t.lane_name_w, columns)",
+      "ch": "div(rect.h, rows)"
+     }
+    },
+    {
+     "for": "r",
+     "from": "0",
+     "to": "rows",
+     "do": [
+      {
+       "let": {
+        "y": "rect.y + r * ch"
+       }
+      },
+      {
+       "use": "label",
+       "with": {
+        "text": "names[r]",
+        "size": "'tall'",
+        "align": "'left'",
+        "color": "r == cursor[0] ? 6 : 5",
+        "rect": "rect(rect.x, y, t.lane_name_w, ch)"
+       }
+      },
+      {
+       "for": "c",
+       "from": "0",
+       "to": "len(values[r])",
+       "do": [
+        {
+         "let": {
+          "x": "rect.x + t.lane_name_w + c * cw + 1",
+          "top": "y + 2",
+          "w": "cw - 2 - t.gap",
+          "h": "ch - 4 - t.gap"
+         }
+        },
+        {
+         "use": "value-cell",
+         "with": {
+          "rect": "rect(x, top, w, h)",
+          "value": "values[r][c]",
+          "range": "range",
+          "ground": "playhead == c ? 3 : mod(div(c, 4), 2) == 0 ? 2 : 8"
+         }
+        },
+        {
+         "if": "r == cursor[0] && c == cursor[1]",
+         "then": [
+          {
+           "use": "focus-ring",
+           "with": {
+            "rect": "rect(x, top, w, h)",
+            "color": "6"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

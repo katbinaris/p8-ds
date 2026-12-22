@@ -1,0 +1,6 @@
+target/
+.DS_Store
+node_modules/
+design/site/dist/
+.vercel
+__pycache__/

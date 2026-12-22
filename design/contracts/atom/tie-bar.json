@@ -1,0 +1,32 @@
+{
+  "id": "tie-bar",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "Low bar over a cell a held step still sounds in.",
+  "use_when": "showing that a note carries on",
+  "source": "crates/deck-ui/src/widgets/tie_bar.rs#TieBar",
+  "bounds": "rect",
+  "inputs": {
+    "muted": {
+      "type": "boolean"
+    },
+    "playing": {
+      "type": "boolean",
+      "note": "the playhead is on it"
+    }
+  },
+  "colours": [
+    "line",
+    "label",
+    "shade3"
+  ],
+  "composes": [
+    "rect"
+  ],
+  "states": [
+    "held",
+    "playing",
+    "muted"
+  ]
+}

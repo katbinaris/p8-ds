@@ -1,0 +1,95 @@
+{
+ "id": "routing-grid",
+ "body": [
+  {
+   "if": "len(channels) > 0 && len(columns) > 0",
+   "then": [
+    {
+     "let": {
+      "width": "div(rect.w - name_w, len(columns))",
+      "height": "div(rect.h - 20, len(channels))",
+      "by": "rect.y + 20"
+     }
+    },
+    {
+     "for": "c",
+     "from": "0",
+     "to": "len(columns)",
+     "do": [
+      {
+       "use": "label",
+       "with": {
+        "text": "columns[c]",
+        "size": "'tall'",
+        "align": "'centre'",
+        "color": "c == cursor[1] ? 6 : 11",
+        "rect": "rect(rect.x + name_w + c * width + 2, rect.y, width - 4 - 2 * t.gap, 18 - t.gap)"
+       }
+      }
+     ]
+    },
+    {
+     "for": "n",
+     "from": "0",
+     "to": "len(channels)",
+     "do": [
+      {
+       "let": {
+        "y": "by + n * height"
+       }
+      },
+      {
+       "use": "label",
+       "with": {
+        "text": "channels[n]",
+        "size": "'tall'",
+        "align": "'left'",
+        "color": "n == cursor[0] ? 6 : 5",
+        "rect": "rect(rect.x + 4, y, tall_width(channels[n]), height)"
+       }
+      },
+      {
+       "for": "c",
+       "from": "0",
+       "to": "len(columns)",
+       "do": [
+        {
+         "let": {
+          "cell": "cells[n * len(columns) + c]",
+          "at": "rect(rect.x + name_w + c * width + 2, y + 2, width - 4 - 2 * t.gap, height - 4 - t.gap)"
+         }
+        },
+        {
+         "use": "switch",
+         "with": {
+          "rect": "at",
+          "label": "cell.text",
+          "face": "cell.lit ? 6 : 2",
+          "ink": "cell.lit ? 0 : cell.send > 0 ? 6 : 10",
+          "ring": "null",
+          "rounded": "true",
+          "lift": "1",
+          "bar": "cell.send > 0 ? cell.send : null",
+          "bar_color": "6"
+         }
+        },
+        {
+         "if": "n == cursor[0] && c == cursor[1]",
+         "then": [
+          {
+           "use": "focus-ring",
+           "with": {
+            "rect": "at",
+            "color": "15"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

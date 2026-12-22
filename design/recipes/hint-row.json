@@ -1,0 +1,15 @@
+{
+  "id": "hint-row",
+  "helper": true,
+  "body": [
+    { "let": { "px": "x + 8" } },
+    { "for": "i", "from": "page[0]", "to": "page[1]", "do": [
+      { "let": { "key": "key_label(strip(hints[i][0], '[]'))", "action": "hints[i][1]" } },
+      { "let": { "cap_h": "t.tall_h + 4" } },
+      { "let": { "w": "len(key) == 1 ? cap_h : tall_width(key) + 10" } },
+      { "use": "hint-key", "with": { "x": "px", "y": "y - 1", "legend": "key" } },
+      { "use": "label", "with": { "text": "action", "size": "'tall'", "align": "'left'", "color": "11", "rect": "rect(px + w + 6, y + div(cap_h - t.tall_h, 2), tall_width(action), t.tall_h)" } },
+      { "let": { "px": "px + w + 6 + tall_width(action) + 18" } }
+    ] }
+  ]
+}

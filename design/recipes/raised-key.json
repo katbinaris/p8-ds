@@ -1,0 +1,7 @@
+{
+  "id": "raised-key",
+  "body": [
+    {"op": "soft-rect", "rect": ["rect.x", "rect.y", "rect.w", "rect.h"], "color": "edge"},
+    {"op": "soft-rect", "rect": ["rect.x", "rect.y", "rect.w", "rect.h - lip"], "color": "face"}
+  ]
+}

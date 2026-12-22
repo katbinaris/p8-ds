@@ -1,0 +1,92 @@
+{
+  "id": "screen-dialogs",
+  "level": "screen",
+  "version": 3,
+  "status": "checked",
+  "summary": "The open dialog over a screen: a sample picker, a sound list or a preset list.",
+  "use_when": "an overlay of this app that picks from a list",
+  "bounds": "screen",
+  "inputs": {
+    "kind": {
+      "type": "record",
+      "note": "a DialogKind: type is sample, sound or preset. A sample dialog also has sounds (the chips, up to two rows of five) and sound (the lit chip); sound and preset have note (the advice under the list) and note_ink (its palette index)"
+    },
+    "title": {
+      "type": "string"
+    },
+    "open": {
+      "type": "number",
+      "note": "0 to 1 as the box opens"
+    },
+    "rows": {
+      "type": "list",
+      "of": "string"
+    },
+    "selected": {
+      "type": "integer"
+    },
+    "tag": {
+      "type": "record",
+      "optional": true,
+      "note": "row index and short note"
+    },
+    "muted": {
+      "type": "integer",
+      "optional": true,
+      "note": "row drawn grey"
+    },
+    "hints": {
+      "type": "list",
+      "of": "record",
+      "note": "control and action pairs, in device names"
+    },
+    "time": {
+      "type": "number",
+      "note": "seconds; turns the hint pages"
+    }
+  },
+  "colours": [
+    "canvas"
+  ],
+  "composes": [
+    "sample-picker",
+    "sound-picker",
+    "preset-picker"
+  ],
+  "source": "crates/deck-ui/src/widgets/screen_dialogs.rs#ScreenDialogs",
+  "regions": [
+    {
+      "name": "header",
+      "height": 46,
+      "holds": []
+    },
+    {
+      "name": "backdrop",
+      "holds": [
+        "dim-backdrop"
+      ]
+    },
+    {
+      "name": "dialog",
+      "holds": [
+        "sample-picker",
+        "sound-picker",
+        "preset-picker"
+      ]
+    }
+  ],
+  "size": {
+    "screen": [
+      640,
+      480
+    ],
+    "also": [
+      720,
+      720
+    ]
+  },
+  "rules": [
+    "widths stay 560 (sample) and 420 (sound, preset), centred; a taller screen lengthens the lists",
+    "the sample dialog keeps 56 px above and 24 px below, the other two 100 px above and below"
+  ]
+}

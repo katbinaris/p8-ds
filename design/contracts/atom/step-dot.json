@@ -1,0 +1,19 @@
+{
+  "id": "step-dot",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "Small square mark on a step.",
+  "use_when": "flagging a step",
+  "source": "crates/deck-ui/src/widgets/step_dot.rs#StepDot",
+  "bounds": "rect",
+  "inputs": {
+    "color": {
+      "type": "colour"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "rect"
+  ]
+}

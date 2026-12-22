@@ -1,0 +1,38 @@
+{
+  "id": "pitch-cell",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "One step at one pitch in a note grid, whole or cut into finer keys.",
+  "use_when": "the ground of a note grid",
+  "source": "crates/deck-ui/src/widgets/pitch_cell.rs#PitchCell",
+  "bounds": "rect",
+  "inputs": {
+    "div": {
+      "type": "integer",
+      "note": "keys the step is cut into: 1, 2 or 4"
+    },
+    "playing": {
+      "type": "boolean",
+      "note": "the playhead is on the step"
+    },
+    "dark": {
+      "type": "boolean",
+      "note": "a black key"
+    },
+    "alternate": {
+      "type": "boolean",
+      "note": "every other group of four"
+    }
+  },
+  "colours": [
+    "panel",
+    "cell",
+    "line",
+    "shade1"
+  ],
+  "composes": [
+    "rect",
+    "soft-rect"
+  ]
+}

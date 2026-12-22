@@ -1,0 +1,68 @@
+{
+  "id": "cloud-readout",
+  "level": "molecule",
+  "version": 2,
+  "status": "checked",
+  "summary": "The cloud panel with its voice figures in a column at the right and the plot of recent grains under them.",
+  "use_when": "the upper half of GRANULAR",
+  "source": "crates/deck-ui/src/widgets/cloud_readout.rs#CloudReadout",
+  "bounds": "rect",
+  "inputs": {
+    "title": {
+      "type": "string"
+    },
+    "lanes": {
+      "type": "list",
+      "of": "record",
+      "note": "each a lane of pixel-cloud"
+    },
+    "yaw": {
+      "type": "number",
+      "note": "degrees"
+    },
+    "tilt": {
+      "type": "number",
+      "note": "degrees"
+    },
+    "harmonics": {
+      "type": "boolean"
+    },
+    "energy": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "time": {
+      "type": "number",
+      "note": "seconds"
+    },
+    "figures": {
+      "type": "list",
+      "of": "list",
+      "note": "name and value pairs, one line each"
+    },
+    "trail_title": {
+      "type": "string",
+      "note": "of the panel with the grains"
+    },
+    "strokes": {
+      "type": "list",
+      "of": "record",
+      "note": "each a stroke of grain-trail"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "panel",
+    "figure",
+    "pixel-cloud",
+    "grain-trail"
+  ],
+  "size": {
+    "side_width": 172,
+    "trail_height": 108,
+    "row_height": 16
+  }
+}

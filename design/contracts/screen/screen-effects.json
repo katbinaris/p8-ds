@@ -1,0 +1,199 @@
+{
+  "id": "screen-effects",
+  "level": "screen",
+  "version": 3,
+  "status": "checked",
+  "summary": "Effect picture over its knobs; a tall screen (720 x 720) shows the knobs of both effects.",
+  "use_when": "setting the delay or the reverb",
+  "bounds": "screen",
+  "inputs": {
+    "header": {
+      "type": "record",
+      "optional": true,
+      "note": "a HeaderContent; absent when the header is drawn by someone else"
+    },
+    "tabs": {
+      "type": "list",
+      "of": "string",
+      "note": "the pages"
+    },
+    "tab": {
+      "type": "integer",
+      "note": "the page shown: 0 delay, 1 reverb; with two rows, the row that has focus"
+    },
+    "picture": {
+      "type": "record",
+      "note": "an EffectPicture: kind tape, dual, ping or ridges, with the inputs of that picture"
+    },
+    "dials": {
+      "type": "list",
+      "of": "record",
+      "note": "the shown page's knobs, side by side in equal widths"
+    },
+    "other_dials": {
+      "type": "list",
+      "of": "record",
+      "optional": true,
+      "note": "the other page's knobs; drawn only on a tall screen, where the delay's row (tab 0) is above the reverb's"
+    },
+    "hints": {
+      "type": "list",
+      "of": "record",
+      "note": "control and action pairs, in device names"
+    },
+    "time": {
+      "type": "number",
+      "note": "seconds; turns the hint pages"
+    }
+  },
+  "colours": [
+    "canvas"
+  ],
+  "composes": [
+    "header-content",
+    "tab-row",
+    "card",
+    "tape-deck",
+    "dual-stream",
+    "ping-hops",
+    "reverb-ridges",
+    "knob",
+    "hint-bar",
+    "rect"
+  ],
+  "regions": [
+    {
+      "name": "header",
+      "height": 46,
+      "holds": [
+        "header",
+        "header-content"
+      ]
+    },
+    {
+      "name": "tabs",
+      "holds": [
+        "tab-row"
+      ]
+    },
+    {
+      "name": "picture",
+      "holds": [
+        "card",
+        "tape-deck",
+        "dual-stream",
+        "ping-hops",
+        "reverb-ridges"
+      ]
+    },
+    {
+      "name": "knobs",
+      "holds": [
+        "knob"
+      ]
+    },
+    {
+      "name": "footer",
+      "height": 22,
+      "holds": [
+        "hint-bar"
+      ]
+    }
+  ],
+  "size": {
+    "screen": [
+      640,
+      480
+    ],
+    "plus": [
+      720,
+      720
+    ]
+  },
+  "rules": [
+    "two rows of knobs where other_dials is given and the picture card keeps 240 px beside them (720 x 720); else one (640 x 480)",
+    "two rows: X steps through every knob, the delay's row then the reverb's; L2/R2 jumps between the rows",
+    "two rows: the selected effect (tab and picture) follows the focused row",
+    "A changes the delay mode while a delay knob is focused",
+    "hints: L2/R2 is ROW with two rows and PAGE with one; A DELAY MODE only while the delay is selected"
+  ],
+  "source": "crates/deck-ui/src/widgets/screen_effects.rs#ScreenEffects",
+  "records": {
+    "HeaderContent": {
+      "source": "crates/deck-ui/src/widgets/header_content.rs",
+      "fields": {
+        "names": {
+          "type": "list",
+          "of": "string"
+        },
+        "active": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "number"
+        },
+        "path": {
+          "type": "list",
+          "of": "string"
+        },
+        "roll": {
+          "type": "number"
+        },
+        "filter_tip": {
+          "type": "string",
+          "optional": true
+        },
+        "freeze": {
+          "type": "boolean"
+        },
+        "controller": {
+          "type": "boolean",
+          "optional": true
+        },
+        "record": {
+          "type": "boolean",
+          "optional": true
+        },
+        "transport": {
+          "type": "string"
+        },
+        "tempo": {
+          "type": "string"
+        },
+        "pattern": {
+          "type": "string"
+        },
+        "keys": {
+          "type": "list",
+          "of": "string"
+        }
+      }
+    },
+    "RotaryDial": {
+      "source": "crates/deck-ui/src/widgets/dial.rs",
+      "fields": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        },
+        "value_text": {
+          "type": "string"
+        },
+        "focused": {
+          "type": "boolean"
+        },
+        "dimmed": {
+          "type": "boolean"
+        },
+        "bipolar": {
+          "type": "boolean"
+        },
+        "pulse": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}

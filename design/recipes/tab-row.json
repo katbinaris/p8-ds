@@ -1,0 +1,11 @@
+{
+  "id": "tab-row",
+  "body": [
+    {"let": {"left": "x"}},
+    {"for": "i", "from": "0", "to": "len(names)", "do": [
+      {"let": {"w": "tall_width(names[i]) + 16"}},
+      {"use": "chip", "with": {"rect": "rect(left, y, w, t.tall_h + 4)", "name": "names[i]", "face": "i == active ? 5 : 2", "ink": "i == active ? 0 : 4"}},
+      {"let": {"left": "left + w + 6"}}
+    ]}
+  ]
+}

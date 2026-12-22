@@ -1,0 +1,57 @@
+{
+  "id": "synth-deck",
+  "level": "organism",
+  "version": 3,
+  "status": "checked",
+  "summary": "Knob page with page chips, equal where every name fits and sized to the names where not.",
+  "use_when": "a synth's knobs by page",
+  "source": "crates/deck-ui/src/widgets/synth_deck.rs#SynthDeck",
+  "bounds": "rect",
+  "inputs": {
+    "title": {
+      "type": "string"
+    },
+    "knobs": {
+      "type": "list",
+      "note": "those in view, each the inputs of motion-knob",
+      "of": "record"
+    },
+    "knob_w": {
+      "type": "integer"
+    },
+    "left": {
+      "type": "integer",
+      "note": "margin before the first"
+    },
+    "before": {
+      "type": "boolean",
+      "note": "knobs lie off the left"
+    },
+    "after": {
+      "type": "boolean",
+      "note": "knobs lie off the right"
+    },
+    "pages": {
+      "type": "list",
+      "note": "name and whether it holds motion",
+      "of": "record"
+    },
+    "page": {
+      "type": "integer"
+    }
+  },
+  "colours": [
+    "canvas",
+    "cell",
+    "shade4",
+    "accent",
+    "motion"
+  ],
+  "composes": [
+    "panel",
+    "motion-knob",
+    "scroll-arrow",
+    "chip",
+    "page-dot"
+  ]
+}

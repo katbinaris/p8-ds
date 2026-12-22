@@ -1,0 +1,29 @@
+{
+ "id": "grid-block",
+ "helper": true,
+ "body": [
+  {
+   "let": {
+    "x0": "max(x, 0)",
+    "y0": "max(y, 0)",
+    "x1": "min(x + wide, g.w)",
+    "y1": "min(y + tall, g.h)"
+   }
+  },
+  {
+   "if": "x1 > x0 && y1 > y0",
+   "then": [
+    {
+     "op": "rect",
+     "rect": [
+      "g.x + x0 * 3",
+      "g.y + y0 * 3",
+      "(x1 - x0) * 3",
+      "(y1 - y0) * 3"
+     ],
+     "color": "color"
+    }
+   ]
+  }
+ ]
+}

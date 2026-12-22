@@ -1,0 +1,25 @@
+{
+  "id": "frame",
+  "define": {
+    "small": "rect.w < 3 || rect.h < 3",
+    "box": "[rect.x, rect.y, rect.w, rect.h]"
+  },
+  "body": [
+    {"if": "shadow != null", "then": [
+      {"let": {"cast": "[rect.x + t.shadow_offset, rect.y + t.shadow_offset, rect.w, rect.h]"}},
+      {"if": "small",
+        "then": [{"op": "rect", "rect": "cast", "color": "shadow"}],
+        "else": [{"op": "rounded", "rect": "cast", "color": "shadow", "radius": "radius", "ring": "0"}]}
+    ]},
+    {"if": "ground != null", "then": [
+      {"if": "small",
+        "then": [{"op": "rect", "rect": "box", "color": "ground"}],
+        "else": [{"op": "rounded", "rect": "box", "color": "ground", "radius": "radius", "ring": "0"}]}
+    ]},
+    {"if": "ring != null", "then": [
+      {"if": "small",
+        "then": [{"op": "outline", "rect": "box", "color": "ring"}],
+        "else": [{"op": "rounded", "rect": "box", "color": "ring", "radius": "radius", "ring": "ring_w"}]}
+    ]}
+  ]
+}

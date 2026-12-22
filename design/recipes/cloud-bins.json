@@ -1,0 +1,89 @@
+{
+ "id": "cloud-bins",
+ "helper": true,
+ "define": {
+  "pushes": "zeros(192)",
+  "lights": "zeros(192)"
+ },
+ "body": [
+  {
+   "for": "mark",
+   "in": "marks",
+   "do": [
+    {
+     "let": {
+      "start": "mark[0]",
+      "bright": "mark[1]"
+     }
+    },
+    {
+     "let": {
+      "age": "1.0 - clamp(bright, 0.0, 1.0)",
+      "fade": "bright * bright"
+     }
+    },
+    {
+     "let": {
+      "head": "travel * min(age * 0.7 / max(secs, 0.001), 1.0)"
+     }
+    },
+    {
+     "for": "i",
+     "from": "0",
+     "to": "192",
+     "do": [
+      {
+       "let": {
+        "u": "(i + 0.5) / 192.0"
+       }
+      },
+      {
+       "let": {
+        "d": "u - start"
+       }
+      },
+      {
+       "let": {
+        "swell": "exp(-d * d / 0.0015) * fade"
+       }
+      },
+      {
+       "let": {
+        "push": "swell * 1.3 * abs(cos(age * 9.0))",
+        "light": "swell * 0.7",
+        "ahead": "rem(d, 1.0)"
+       }
+      },
+      {
+       "if": "ahead <= head",
+       "then": [
+        {
+         "let": {
+          "trail": "exp(-(head - ahead) / 0.035) * bright"
+         }
+        },
+        {
+         "let": {
+          "light": "light + trail * 1.3",
+          "push": "push + trail * 0.25"
+         }
+        }
+       ]
+      },
+      {
+       "put": "pushes",
+       "at": "i",
+       "to": "max(pushes[i], push)"
+      },
+      {
+       "put": "lights",
+       "at": "i",
+       "to": "max(lights[i], light)"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "slot": "[pushes, lights]"
+}

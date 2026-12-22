@@ -1,0 +1,24 @@
+{
+  "id": "drum-knobs",
+  "level": "organism",
+  "version": 3,
+  "status": "checked",
+  "summary": "Six knobs, three by two or in one row.",
+  "use_when": "a drum's parameters",
+  "source": "crates/deck-ui/src/widgets/knob_blocks.rs#DrumKnobs",
+  "bounds": "rect",
+  "inputs": {
+    "knobs": {
+      "type": "list",
+      "of": "record",
+      "note": "each the inputs of knob"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "knob"
+  ],
+  "rules": [
+    "two rows of three in 260 px of height; a rect under two rows of 130 px holds all six in one"
+  ]
+}

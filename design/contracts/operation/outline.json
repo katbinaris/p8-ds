@@ -1,0 +1,17 @@
+{
+  "id": "outline",
+  "level": "operation",
+  "version": 1,
+  "status": "checked",
+  "summary": "1 px rectangle.",
+  "use_when": "a square frame",
+  "source": "crates/deck-ui/src/draw.rs#draw_rect",
+  "bounds": "rect",
+  "inputs": {
+    "color": {
+      "type": "colour"
+    }
+  },
+  "colours": [],
+  "composes": []
+}

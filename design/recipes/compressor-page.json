@@ -1,0 +1,70 @@
+{
+ "id": "compressor-page",
+ "body": [
+  {
+   "let": {
+    "px": "rect.x",
+    "py": "rect.y + 4",
+    "pw": "rect.w",
+    "ph": "rect.h - 130 - 24 - 8",
+    "ky": "rect.y + rect.h - 130",
+    "width": "div(rect.w, max(len(knobs), 1))"
+   }
+  },
+  {
+   "use": "card",
+   "with": {
+    "rect": "rect(px, py, pw, ph)"
+   }
+  },
+  {
+   "use": "transfer-plot",
+   "with": {
+    "rect": "rect(px + 6, py + 6, pw - 12, ph - 12)",
+    "curve": "curve",
+    "threshold": "threshold",
+    "reduction": "reduction"
+   }
+  },
+  {
+   "use": "label",
+   "with": {
+    "text": "reducing",
+    "size": "'tall'",
+    "align": "'left'",
+    "color": "6",
+    "rect": "rect(px + 12, py + 8, tall_width(reducing), t.tall_h)"
+   }
+  },
+  {
+   "use": "label",
+   "with": {
+    "text": "note",
+    "size": "'tall'",
+    "align": "'centre'",
+    "color": "6",
+    "rect": "rect(rect.x, ky - 24, rect.w, 24)"
+   }
+  },
+  {
+   "for": "i",
+   "from": "0",
+   "to": "len(knobs)",
+   "do": [
+    {
+     "use": "knob",
+     "with": {
+      "rect": "rect(rect.x + width * i, ky, width, 130)",
+      "value": "knobs[i].value",
+      "label": "knobs[i].label",
+      "value_text": "knobs[i].value_text",
+      "focused": "i == focused",
+      "dimmed": "false",
+      "bipolar": "false",
+      "pulse": "pulse"
+     }
+    }
+   ]
+  }
+ ]
+}

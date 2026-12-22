@@ -1,0 +1,27 @@
+{
+  "id": "pattern-knobs",
+  "level": "organism",
+  "version": 2,
+  "status": "checked",
+  "summary": "A row of knobs that scrolls with the focus.",
+  "use_when": "more knobs than fit a row",
+  "source": "crates/deck-ui/src/widgets/pattern_knobs.rs#PatternKnobs",
+  "bounds": "rect",
+  "inputs": {
+    "dials": {
+      "type": "list",
+      "note": "one knob's inputs each",
+      "of": "record"
+    },
+    "glided": {
+      "type": "number",
+      "note": "the focused knob's place, fractional while gliding"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "knob",
+    "scroll-arrow",
+    "clip-shift"
+  ]
+}

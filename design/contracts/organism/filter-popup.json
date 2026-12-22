@@ -1,0 +1,77 @@
+{
+  "id": "filter-popup",
+  "level": "organism",
+  "version": 2,
+  "status": "checked",
+  "summary": "Track chips, response curve and knobs in a dialog.",
+  "use_when": "the quick filter",
+  "source": "crates/deck-ui/src/widgets/filter_popup.rs#FilterPopup",
+  "bounds": "rect",
+  "inputs": {
+    "title": {
+      "type": "string"
+    },
+    "open": {
+      "type": "number"
+    },
+    "backdrop": {
+      "type": "rect"
+    },
+    "tracks": {
+      "type": "list",
+      "of": "string"
+    },
+    "track": {
+      "type": "integer"
+    },
+    "filtered": {
+      "type": "list",
+      "of": "boolean"
+    },
+    "curve": {
+      "type": "list",
+      "of": "number 0..1"
+    },
+    "unity": {
+      "type": "number"
+    },
+    "marker": {
+      "type": "number",
+      "optional": true
+    },
+    "home": {
+      "type": "number",
+      "optional": true
+    },
+    "ticks": {
+      "type": "list",
+      "of": "record"
+    },
+    "knobs": {
+      "type": "list",
+      "of": "record"
+    },
+    "focused": {
+      "type": "integer"
+    },
+    "pulse": {
+      "type": "number"
+    },
+    "hints": {
+      "type": "list",
+      "of": "record"
+    },
+    "time": {
+      "type": "number"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "modal",
+    "chip",
+    "marker-line",
+    "response-plot",
+    "knob",
+    "hint-bar"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "list-row",
+  "define": {
+    "h": "size == 'small' ? t.glyph_h : size == 'tall' ? t.tall_h : t.glyph_h * size"
+  },
+  "body": [
+    {"if": "face != null", "then": [{"use": "frame", "with": {"rect": "rect", "ground": "face", "ring": "null", "radius": "t.radius", "ring_w": "1", "shadow": "null"}}]},
+    {"use": "label", "with": {"text": "text", "size": "size", "align": "'left'", "color": "ink", "rect": "rect(rect.x + at[0], rect.y + at[1], 0, h)"}}
+  ]
+}

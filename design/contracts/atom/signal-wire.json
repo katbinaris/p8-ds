@@ -1,0 +1,41 @@
+{
+  "id": "signal-wire",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "Dotted wire with a bright run while a signal is on it.",
+  "use_when": "joining two stages left to right",
+  "source": "crates/deck-ui/src/widgets/signal_wire.rs#SignalWire",
+  "bounds": "point",
+  "inputs": {
+    "from": {
+      "type": "point"
+    },
+    "to": {
+      "type": "point"
+    },
+    "live": {
+      "type": "boolean"
+    },
+    "phase": {
+      "type": "integer"
+    }
+  },
+  "colours": [
+    "line",
+    "accent"
+  ],
+  "composes": [
+    "rect"
+  ],
+  "states": [
+    "idle",
+    "live"
+  ],
+  "motion": [
+    {
+      "what": "bright run",
+      "driven_by": "phase"
+    }
+  ]
+}

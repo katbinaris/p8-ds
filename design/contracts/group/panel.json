@@ -1,0 +1,62 @@
+{
+  "id": "panel",
+  "level": "group",
+  "version": 1,
+  "status": "checked",
+  "summary": "Frame with a label in its top left corner and a slot for content.",
+  "use_when": "a region of a screen needs a name, and may take the D-pad",
+  "source": "crates/deck-ui/src/widgets/panel.rs#Panel",
+  "bounds": "rect",
+  "inputs": {
+    "title": {
+      "type": "string"
+    },
+    "active": {
+      "type": "boolean",
+      "note": "the region the D-pad works in"
+    }
+  },
+  "colours": [
+    "canvas",
+    "cell",
+    "line",
+    "label",
+    "value",
+    "shade4"
+  ],
+  "composes": [
+    "rect",
+    "frame",
+    "label"
+  ],
+  "states": [
+    "active",
+    "inactive"
+  ],
+  "size": {
+    "label_height": 18,
+    "radius": 8,
+    "border": 2
+  },
+  "slot": {
+    "name": "body",
+    "accepts": [
+      "organism",
+      "molecule",
+      "picture",
+      "group"
+    ],
+    "inset": {
+      "top": 20,
+      "left": 5,
+      "right": 5,
+      "bottom": 5
+    },
+    "note": "render returns this rectangle"
+  },
+  "rules": [
+    "Labels are upper case; parts are separated by two slashes.",
+    "The label is tall text if the panel is wide enough, else small.",
+    "Active: frame in label, title chip in value with canvas text. Inactive: frame in line, chip in cell with shade4 text."
+  ]
+}

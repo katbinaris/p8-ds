@@ -1,0 +1,56 @@
+{
+  "id": "synth-notes",
+  "level": "organism",
+  "version": 1,
+  "status": "checked",
+  "summary": "16-step note line.",
+  "use_when": "a monophonic line",
+  "source": "crates/deck-ui/src/widgets/synth_notes.rs#SynthNotes",
+  "bounds": "rect",
+  "inputs": {
+    "steps": {
+      "type": "list",
+      "of": "record"
+    },
+    "cursor": {
+      "type": "integer",
+      "note": "step"
+    },
+    "playhead": {
+      "type": "integer",
+      "note": "step under the playhead",
+      "optional": true
+    }
+  },
+  "colours": [
+    "canvas",
+    "label",
+    "value",
+    "accent",
+    "peak"
+  ],
+  "composes": [
+    "step-cell",
+    "raised-key",
+    "focus-ring",
+    "label"
+  ],
+  "records": {
+    "SynthStep": {
+      "source": "crates/deck-ui/src/widgets/synth_notes.rs",
+      "fields": {
+        "on": {
+          "type": "boolean"
+        },
+        "pitch": {
+          "type": "integer",
+          "note": "semitones from the root"
+        },
+        "name": {
+          "type": "string",
+          "note": "on the key"
+        }
+      }
+    }
+  }
+}

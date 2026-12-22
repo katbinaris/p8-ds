@@ -1,0 +1,45 @@
+{
+  "id": "row-label",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "Name at the left of a row, coloured by its state.",
+  "use_when": "naming a row of cells",
+  "source": "crates/deck-ui/src/widgets/row_label.rs#RowLabel",
+  "bounds": "rect",
+  "inputs": {
+    "text": {
+      "type": "string"
+    },
+    "selected": {
+      "type": "boolean",
+      "note": "the cursor is on the row"
+    },
+    "muted": {
+      "type": "boolean"
+    },
+    "sounding": {
+      "type": "boolean",
+      "note": "wins over selected and muted"
+    }
+  },
+  "colours": [
+    "line",
+    "value",
+    "accent",
+    "peak"
+  ],
+  "composes": [
+    "text",
+    "text-tall"
+  ],
+  "states": [
+    "rest",
+    "selected",
+    "muted",
+    "sounding"
+  ],
+  "size": {
+    "tall_from_height": 18
+  }
+}

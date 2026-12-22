@@ -1,0 +1,192 @@
+{
+ "id": "boot-screen",
+ "palette": "grey",
+ "body": [
+  {
+   "let": {
+    "down": "time < 0.66 ? 0 : min(int((time - 0.66) / 0.11) + 1, 7)"
+   }
+  },
+  {
+   "let": {
+    "beat": "time - (0.66 + 0.11 * (7 + 1))",
+    "pace": "time < 2.4 ? 0.11 : 0.25",
+    "idle": "max(time - 2.4, 0)"
+   }
+  },
+  {
+   "let": {
+    "ease": "min(idle / 0.8, 1)",
+    "fresh": "down > 0 && time - (0.66 + 0.11 * (down - 1)) < 0.11 ? down - 1 : null",
+    "run": "beat >= 0 ? mod(int(beat / pace), 8) : null"
+   }
+  },
+  {
+   "let": {
+    "bob": "[]",
+    "shake": "[0, 0]"
+   }
+  },
+  {
+   "for": "n",
+   "from": 0,
+   "to": 7,
+   "do": [
+    {
+     "push": "bob",
+     "item": "round(sin(idle * 4 - n * 0.7) * 1.6 * ease)"
+    }
+   ]
+  },
+  {
+   "let": {
+    "age": "time - 0.4"
+   }
+  },
+  {
+   "if": "age >= 0 && age < 0.18",
+   "then": [
+    {
+     "let": {
+      "amp": "3 * (1 - age / 0.18)"
+     }
+    },
+    {
+     "let": {
+      "flip": "mod(int(age * 30), 2) == 0 ? 1 : -1"
+     }
+    },
+    {
+     "let": {
+      "shake": "[round(amp * 0.5 * flip), round(amp * flip)]"
+     }
+    }
+   ]
+  },
+  {
+   "for": "n",
+   "from": 0,
+   "to": 7,
+   "do": [
+    {
+     "let": {
+      "age": "time - (0.66 + 0.11 * n)"
+     }
+    },
+    {
+     "if": "age >= 0 && age < 0.18",
+     "then": [
+      {
+       "let": {
+        "amp": "1.6 * (1 - age / 0.18)"
+       }
+      },
+      {
+       "let": {
+        "flip": "mod(int(age * 30), 2) == 0 ? 1 : -1"
+       }
+      },
+      {
+       "let": {
+        "shake": "[round(amp * 0.5 * flip), round(amp * flip)]"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "if": "idle >= 0.4",
+   "then": [
+    {
+     "let": {
+      "age": "time - (idle - rem(idle - 0.4, 7) + 3.5 + 2.4)"
+     }
+    },
+    {
+     "if": "age >= 0 && age < 0.18",
+     "then": [
+      {
+       "let": {
+        "amp": "2 * (1 - age / 0.18)"
+       }
+      },
+      {
+       "let": {
+        "flip": "mod(int(age * 30), 2) == 0 ? 1 : -1"
+       }
+      },
+      {
+       "let": {
+        "shake": "[round(amp * 0.5 * flip), round(amp * flip)]"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cells": "shake",
+   "do": [
+    {
+     "use": "boot-scene",
+     "with": {
+      "time": "time",
+      "flash": "(time >= 0.4 && time < 0.4 + 0.07) || (time >= 0.4 + 0.12 && time < 0.4 + 0.17)",
+      "down": "down",
+      "fresh": "fresh",
+      "run": "run",
+      "sway": "sin(idle * 1.6) * 0.45 * ease"
+     }
+    },
+    {
+     "use": "boot-effects",
+     "with": {
+      "time": "time",
+      "strike": "0.4",
+      "target": "[80, 76 - 34]",
+      "first": "0.66",
+      "step": "0.11",
+      "top": "6",
+      "size": "0.98",
+      "glint": "rem(max(time - 1.75, 0), 3.2) * 420 - 10",
+      "bob": "bob"
+     }
+    },
+    {
+     "if": "time >= 1.6 && fract(idle * 1.25) < 0.7",
+     "then": [
+      {
+       "use": "boot-prompt",
+       "with": {}
+      }
+     ]
+    },
+    {
+     "if": "idle > 0",
+     "then": [
+      {
+       "use": "boot-phrase",
+       "with": {
+        "idle": "idle"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "if": "key_label('START') != 'START' && time >= 1.6",
+   "then": [
+    {
+     "use": "key-cap-tall",
+     "with": {
+      "x": "600",
+      "y": "454",
+      "legend": "key_label('START')"
+     }
+    }
+   ]
+  }
+ ]
+}

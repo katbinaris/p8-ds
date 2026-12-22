@@ -1,0 +1,96 @@
+{
+  "id": "channel-strip",
+  "level": "molecule",
+  "version": 3,
+  "status": "checked",
+  "summary": "Mixer channel: pan, fader, mute and solo.",
+  "use_when": "one channel of a mixer",
+  "source": "crates/deck-ui/src/widgets/channel_strip.rs#ChannelStrip",
+  "bounds": "rect",
+  "inputs": {
+    "name": {
+      "type": "string"
+    },
+    "level": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "level_text": {
+      "type": "string"
+    },
+    "pan": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "note": "0.5 is the middle"
+    },
+    "pan_text": {
+      "type": "string"
+    },
+    "has_pan": {
+      "type": "boolean"
+    },
+    "muted": {
+      "type": "boolean"
+    },
+    "soloed": {
+      "type": "boolean"
+    },
+    "focus": {
+      "type": "enum",
+      "values": [
+        "level",
+        "pan",
+        "mute",
+        "solo"
+      ],
+      "optional": true,
+      "note": "absent when the cursor is elsewhere"
+    },
+    "pan_label": {
+      "type": "string",
+      "note": "word on a control"
+    },
+    "mute_label": {
+      "type": "string",
+      "note": "word on a control"
+    },
+    "solo_label": {
+      "type": "string",
+      "note": "word on a control"
+    }
+  },
+  "colours": [
+    "canvas",
+    "line",
+    "value",
+    "accent",
+    "shade2",
+    "shade3",
+    "shade4",
+    "peak"
+  ],
+  "composes": [
+    "knob",
+    "frame",
+    "label",
+    "track-bar",
+    "marker-line",
+    "switch"
+  ],
+  "states": [
+    "rest",
+    "focused",
+    "muted",
+    "soloed"
+  ],
+  "size": {
+    "knob_height": 96,
+    "switch_height": 22
+  }
+}

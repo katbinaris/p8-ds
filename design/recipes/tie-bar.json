@@ -1,0 +1,6 @@
+{
+  "id": "tie-bar",
+  "body": [
+    { "op": "rect", "rect": ["rect.x", "rect.y", "rect.w", "rect.h"], "color": "muted ? 3 : playing ? 10 : 4" }
+  ]
+}

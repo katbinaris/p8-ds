@@ -1,0 +1,19 @@
+{
+ "id": "loop-bracket",
+ "body": [
+  {
+   "use": "marker-line",
+   "with": {
+    "rect": "rect(rect.x, rect.y, 3, rect.h)",
+    "color": "color"
+   }
+  },
+  {
+   "use": "marker-line",
+   "with": {
+    "rect": "rect(rect.x + out, rect.y, 12, 3)",
+    "color": "color"
+   }
+  }
+ ]
+}

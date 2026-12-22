@@ -1,0 +1,17 @@
+{
+ "id": "grid-put",
+ "helper": true,
+ "body": [
+  {
+   "use": "grid-block",
+   "with": {
+    "g": "g",
+    "x": "x",
+    "y": "y",
+    "wide": "1",
+    "tall": "1",
+    "color": "color"
+   }
+  }
+ ]
+}

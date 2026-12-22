@@ -1,0 +1,88 @@
+{
+ "id": "screen-granular",
+ "body": [
+  {
+   "op": "rect",
+   "rect": [
+    "rect.x",
+    "rect.y",
+    "rect.w",
+    "rect.h"
+   ],
+   "color": 0
+  },
+  {
+   "let": {
+    "mx": "rect.x + 8",
+    "my": "rect.y + t.header_h + 4",
+    "mw": "rect.w - 16",
+    "mh": "rect.h - t.header_h - t.footer_h - 8"
+   }
+  },
+  {
+   "let": {
+    "up": "min(max(222, mh - 216), mh)"
+   }
+  },
+  {
+   "use": "cloud-readout",
+   "with": {
+    "rect": "rect(mx, my, mw, up)",
+    "title": "cloud.title",
+    "lanes": "cloud.lanes",
+    "yaw": "cloud.yaw",
+    "tilt": "cloud.tilt",
+    "harmonics": "cloud.harmonics",
+    "energy": "cloud.energy",
+    "time": "cloud.time",
+    "figures": "cloud.figures",
+    "trail_title": "cloud.trail_title",
+    "strokes": "cloud.strokes"
+   }
+  },
+  {
+   "use": "grain-deck",
+   "with": {
+    "rect": "rect(mx, my + up + 6, mw, mh - up - 6)",
+    "title": "deck.title",
+    "switches": "deck.switches",
+    "knobs": "deck.knobs",
+    "voices": "deck.voices",
+    "pages": "deck.pages",
+    "page": "deck.page"
+   }
+  },
+  {
+   "if": "header != null",
+   "then": [
+    {
+     "use": "header-content",
+     "with": {
+      "rect": "rect(rect.x, rect.y, rect.w, t.header_h)",
+      "names": "header.names",
+      "active": "header.active",
+      "offset": "header.offset",
+      "path": "header.path",
+      "roll": "header.roll",
+      "filter_tip": "header.filter_tip",
+      "freeze": "header.freeze",
+      "controller": "header.controller",
+      "record": "header.record",
+      "transport": "header.transport",
+      "tempo": "header.tempo",
+      "pattern": "header.pattern",
+      "keys": "header.keys"
+     }
+    }
+   ]
+  },
+  {
+   "use": "hint-bar",
+   "with": {
+    "rect": "rect(rect.x, rect.y + rect.h - t.footer_h, rect.w, t.footer_h)",
+    "hints": "hints",
+    "time": "time"
+   }
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "id": "value-bar",
+ "body": [
+  {
+   "if": "blocks == null",
+   "then": [
+    {
+     "let": {
+      "height": "div(value * rect.h, 100)"
+     }
+    },
+    {
+     "op": "rect",
+     "rect": [
+      "rect.x",
+      "rect.y + rect.h - height",
+      "rect.w",
+      "height"
+     ],
+     "color": "color"
+    }
+   ],
+   "else": [
+    {
+     "for": "step",
+     "from": "0",
+     "to": "value",
+     "do": [
+      {
+       "op": "rect",
+       "rect": [
+        "rect.x",
+        "rect.y + rect.h - (step + 1) * 4",
+        "3",
+        "3"
+       ],
+       "color": "step + 1 == value ? color : step * 2 > value ? blocks[0] : blocks[1]"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

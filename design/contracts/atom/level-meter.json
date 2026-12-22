@@ -1,0 +1,37 @@
+{
+  "id": "level-meter",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "Two columns of lamps filling from the bottom.",
+  "use_when": "showing output loudness",
+  "source": "crates/deck-ui/src/widgets/level_meter.rs#LevelMeter",
+  "bounds": "rect",
+  "inputs": {
+    "level": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "colours": [
+    "cell",
+    "value",
+    "accent",
+    "peak"
+  ],
+  "composes": [
+    "rounded"
+  ],
+  "states": [
+    "silent",
+    "part",
+    "full"
+  ],
+  "size": {
+    "lamp_width": 40,
+    "lamp_pitch": 11
+  }
+}

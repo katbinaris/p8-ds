@@ -1,0 +1,47 @@
+{
+  "id": "switch",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "An on/off cell with its word, square under a ring or rounded with a level bar.",
+  "use_when": "a switch or a send cell",
+  "source": "crates/deck-ui/src/widgets/switch.rs#Switch",
+  "bounds": "rect",
+  "inputs": {
+    "label": {
+      "type": "string"
+    },
+    "face": {
+      "type": "colour"
+    },
+    "ink": {
+      "type": "colour"
+    },
+    "ring": {
+      "type": "colour",
+      "optional": true
+    },
+    "rounded": {
+      "type": "boolean"
+    },
+    "lift": {
+      "type": "integer",
+      "note": "word above the middle"
+    },
+    "bar": {
+      "type": "number",
+      "optional": true
+    },
+    "bar_color": {
+      "type": "colour"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "rect",
+    "soft-rect",
+    "soft-outline",
+    "marker-line",
+    "label"
+  ]
+}

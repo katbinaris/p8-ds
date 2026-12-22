@@ -1,0 +1,68 @@
+{
+ "id": "cloud-readout",
+ "body": [
+  {
+   "use": "panel",
+   "with": {
+    "rect": "rect",
+    "title": "title",
+    "active": "true"
+   },
+   "slot": "body"
+  },
+  {
+   "let": {
+    "lw": "body[2] - 172",
+    "sw": "172"
+   }
+  },
+  {
+   "use": "pixel-cloud",
+   "with": {
+    "rect": "rect(body[0], body[1], lw, body[3])",
+    "lanes": "lanes",
+    "yaw": "yaw",
+    "tilt": "tilt",
+    "harmonics": "harmonics",
+    "energy": "energy",
+    "time": "time"
+   }
+  },
+  {
+   "for": "i",
+   "from": "0",
+   "to": "len(figures)",
+   "do": [
+    {
+     "use": "figure",
+     "with": {
+      "rect": "rect(body[0] + lw, body[1] + i * 16, sw, t.tall_h)",
+      "label": "figures[i][0]",
+      "value": "figures[i][1]"
+     }
+    }
+   ]
+  },
+  {
+   "let": {
+    "low": "min(108, body[3])"
+   }
+  },
+  {
+   "use": "panel",
+   "with": {
+    "rect": "rect(body[0] + lw, body[1] + body[3] - low, sw, low)",
+    "title": "trail_title",
+    "active": "false"
+   },
+   "slot": "inner"
+  },
+  {
+   "use": "grain-trail",
+   "with": {
+    "rect": "rect(inner[0], inner[1], inner[2], inner[3])",
+    "strokes": "strokes"
+   }
+  }
+ ]
+}

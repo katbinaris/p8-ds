@@ -1,0 +1,53 @@
+{
+  "id": "node-box",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "A box in a signal path: source chip, block or titled frame.",
+  "use_when": "a source, a processing stage or the output in a routing picture",
+  "source": "crates/deck-ui/src/widgets/node_box.rs#NodeBox",
+  "bounds": "rect",
+  "inputs": {
+    "kind": {
+      "type": "enum",
+      "values": [
+        "chip",
+        "block",
+        "titled"
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "detail": {
+      "type": "string",
+      "note": "block only"
+    },
+    "lit": {
+      "type": "boolean",
+      "note": "sounding, or in use"
+    }
+  },
+  "colours": [
+    "canvas",
+    "cell",
+    "line",
+    "value",
+    "accent",
+    "shade1",
+    "shade3"
+  ],
+  "composes": [
+    "soft-rect",
+    "soft-outline",
+    "text-tall",
+    "text-scaled"
+  ],
+  "states": [
+    "chip",
+    "chip lit",
+    "block",
+    "block lit",
+    "titled"
+  ]
+}

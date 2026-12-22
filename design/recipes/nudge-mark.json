@@ -1,0 +1,8 @@
+{
+  "id": "nudge-mark",
+  "body": [
+    {"let": {"foot": "rect.y + rect.h"}},
+    {"op": "rect", "rect": ["rect.x", "foot", "offset", "3"], "color": "6"},
+    {"op": "rect", "rect": ["rect.x", "foot - 4", "2", "7"], "color": "6"}
+  ]
+}

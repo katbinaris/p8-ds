@@ -1,0 +1,33 @@
+{
+  "id": "controller-overlay",
+  "level": "organism",
+  "version": 2,
+  "status": "checked",
+  "summary": "Controller strip, legend and tempo popover.",
+  "use_when": "a controller is in use",
+  "source": "crates/deck-ui/src/widgets/controller_overlay.rs#ControllerOverlay",
+  "bounds": "rect",
+  "inputs": {
+    "tempo": {
+      "type": "record",
+      "optional": true,
+      "note": "the inputs of popover"
+    },
+    "strip": {
+      "type": "record",
+      "optional": true,
+      "note": "the inputs of surface-strip"
+    },
+    "legend": {
+      "type": "record",
+      "optional": true,
+      "note": "the inputs of pad-legend; only with the strip"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "popover",
+    "surface-strip",
+    "pad-legend"
+  ]
+}

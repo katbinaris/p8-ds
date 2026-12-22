@@ -1,0 +1,30 @@
+{
+ "id": "drum-stick",
+ "helper": true,
+ "body": [
+  {
+   "op": "pen-line",
+   "grid": "g",
+   "pts": "[[from[0], from[1] + 1.5], [tip[0], tip[1] + 1.5]]",
+   "width": 2,
+   "color": 7
+  },
+  {
+   "op": "pen-line",
+   "grid": "g",
+   "pts": "[from, tip]",
+   "width": 2,
+   "color": 15
+  },
+  {
+   "use": "drum-blob",
+   "with": {
+    "g": "g",
+    "at": "tip",
+    "r": 2,
+    "color": 6,
+    "shine": 5
+   }
+  }
+ ]
+}

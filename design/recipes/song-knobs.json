@@ -1,0 +1,35 @@
+{
+ "id": "song-knobs",
+ "body": [
+  {
+   "let": {
+    "width": "div(rect.w, max(len(knobs), 1))"
+   }
+  },
+  {
+   "for": "i",
+   "from": "0",
+   "to": "len(knobs)",
+   "do": [
+    {
+     "let": {
+      "k": "knobs[i]"
+     }
+    },
+    {
+     "use": "knob",
+     "with": {
+      "rect": "rect(rect.x + width * i, rect.y, width, rect.h)",
+      "label": "k.label",
+      "value": "k.value",
+      "value_text": "k.value_text",
+      "focused": "k.focused",
+      "dimmed": "k.dimmed",
+      "bipolar": "k.bipolar",
+      "pulse": "k.pulse"
+     }
+    }
+   ]
+  }
+ ]
+}

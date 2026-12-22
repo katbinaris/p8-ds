@@ -1,0 +1,24 @@
+{
+  "id": "disc",
+  "level": "operation",
+  "version": 1,
+  "status": "checked",
+  "summary": "Smoothed filled circle.",
+  "use_when": "dots and knob caps",
+  "source": "crates/deck-ui/src/smooth.rs#disc",
+  "bounds": "point",
+  "inputs": {
+    "at": {
+      "type": "point"
+    },
+    "r": {
+      "type": "number"
+    },
+    "color": {
+      "type": "callback",
+      "note": "colour for a pixel position"
+    }
+  },
+  "colours": [],
+  "composes": []
+}

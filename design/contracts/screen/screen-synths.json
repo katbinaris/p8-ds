@@ -1,0 +1,544 @@
+{
+  "id": "screen-synths",
+  "level": "screen",
+  "version": 3,
+  "status": "checked",
+  "summary": "Line panel over the knob deck.",
+  "use_when": "playing a synth's line and setting its knobs",
+  "source": "crates/deck-ui/src/widgets/screen_synths.rs#ScreenSynths",
+  "bounds": "screen",
+  "inputs": {
+    "header": {
+      "type": "record",
+      "optional": true,
+      "note": "a HeaderContent; absent when the header is drawn by someone else"
+    },
+    "line": {
+      "type": "record",
+      "optional": true,
+      "note": "a SynthLine; absent on the arpeggiator page"
+    },
+    "arp": {
+      "type": "record",
+      "optional": true,
+      "note": "an ArpPage; takes the place of the line on the arpeggiator page"
+    },
+    "deck": {
+      "type": "record",
+      "note": "a SynthDeck"
+    },
+    "hints": {
+      "type": "list",
+      "of": "record",
+      "note": "control and action pairs, in device names"
+    },
+    "time": {
+      "type": "number",
+      "note": "seconds; turns the hint pages"
+    }
+  },
+  "records": {
+    "HeaderContent": {
+      "source": "crates/deck-ui/src/widgets/header_content.rs",
+      "fields": {
+        "names": {
+          "type": "list",
+          "of": "string"
+        },
+        "active": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "number"
+        },
+        "path": {
+          "type": "list",
+          "of": "string"
+        },
+        "roll": {
+          "type": "number"
+        },
+        "filter_tip": {
+          "type": "string",
+          "optional": true
+        },
+        "freeze": {
+          "type": "boolean"
+        },
+        "controller": {
+          "type": "boolean",
+          "optional": true
+        },
+        "record": {
+          "type": "boolean",
+          "optional": true
+        },
+        "transport": {
+          "type": "string"
+        },
+        "tempo": {
+          "type": "string"
+        },
+        "pattern": {
+          "type": "string"
+        },
+        "keys": {
+          "type": "list",
+          "of": "string"
+        }
+      }
+    },
+    "SynthLine": {
+      "source": "crates/deck-ui/src/widgets/screen_synths.rs",
+      "fields": {
+        "title": {
+          "type": "string",
+          "note": "on the panel"
+        },
+        "notes": {
+          "type": "record",
+          "optional": true,
+          "note": "a SynthNotes; absent when the line is rolled"
+        },
+        "roll": {
+          "type": "record",
+          "optional": true,
+          "note": "a SynthRollLine; absent when the steps are keys"
+        },
+        "slides": {
+          "type": "record",
+          "note": "a ModGrid"
+        },
+        "lane": {
+          "type": "record",
+          "note": "a MotionLane"
+        },
+        "readout": {
+          "type": "record",
+          "note": "a SynthReadout"
+        }
+      }
+    },
+    "SynthNotes": {
+      "source": "crates/deck-ui/src/widgets/synth_notes.rs",
+      "fields": {
+        "steps": {
+          "type": "list",
+          "of": "record"
+        },
+        "cursor": {
+          "type": "integer",
+          "note": "step"
+        },
+        "playhead": {
+          "type": "integer",
+          "note": "step under the playhead",
+          "optional": true
+        }
+      }
+    },
+    "SynthStep": {
+      "source": "crates/deck-ui/src/widgets/synth_notes.rs",
+      "fields": {
+        "on": {
+          "type": "boolean"
+        },
+        "pitch": {
+          "type": "integer",
+          "note": "semitones from the root"
+        },
+        "name": {
+          "type": "string",
+          "note": "on the key"
+        }
+      }
+    },
+    "SynthRollLine": {
+      "source": "crates/deck-ui/src/widgets/synth_roll_line.rs",
+      "fields": {
+        "notes": {
+          "type": "list",
+          "of": "record"
+        },
+        "playhead": {
+          "type": "integer",
+          "note": "step under the playhead",
+          "optional": true
+        }
+      }
+    },
+    "RollNote": {
+      "source": "crates/deck-ui/src/widgets/piano_roll.rs",
+      "fields": {
+        "step": {
+          "type": "integer",
+          "note": "sixteenth it starts on"
+        },
+        "tick": {
+          "type": "integer",
+          "note": "sixteenths of a step after that"
+        },
+        "length": {
+          "type": "integer",
+          "note": "sixteenths held"
+        },
+        "pitch": {
+          "type": "integer",
+          "note": "semitones from the track's pitch"
+        },
+        "velocity": {
+          "type": "integer",
+          "note": "percent"
+        }
+      }
+    },
+    "ModGrid": {
+      "source": "crates/deck-ui/src/widgets/mod_grid.rs",
+      "fields": {
+        "names": {
+          "type": "list",
+          "of": "string"
+        },
+        "values": {
+          "type": "list",
+          "of": "list"
+        },
+        "range": {
+          "type": "integer",
+          "note": "full scale"
+        },
+        "cursor": {
+          "type": "point",
+          "note": "row and step"
+        },
+        "playhead": {
+          "type": "integer",
+          "optional": true
+        }
+      }
+    },
+    "MotionLane": {
+      "source": "crates/deck-ui/src/widgets/motion_lane.rs",
+      "fields": {
+        "lane": {
+          "type": "record",
+          "note": "the inputs of curve-lane"
+        },
+        "tip": {
+          "type": "string",
+          "note": "shown over the lane",
+          "optional": true
+        }
+      }
+    },
+    "CurveLane": {
+      "source": "crates/deck-ui/src/widgets/motion_trace.rs",
+      "fields": {
+        "name": {
+          "type": "string"
+        },
+        "dimmed": {
+          "type": "boolean"
+        },
+        "name_width": {
+          "type": "integer",
+          "rust": "name_w"
+        },
+        "columns": {
+          "type": "integer"
+        },
+        "values": {
+          "type": "list",
+          "of": "integer",
+          "note": "0 is the set value"
+        },
+        "head": {
+          "type": "integer",
+          "optional": true
+        },
+        "marked": {
+          "type": "integer",
+          "note": "one bit a point"
+        },
+        "recording": {
+          "type": "boolean"
+        }
+      }
+    },
+    "SynthReadout": {
+      "source": "crates/deck-ui/src/widgets/synth_readout.rs",
+      "fields": {
+        "figures": {
+          "type": "list",
+          "note": "name and value pairs",
+          "of": "list"
+        },
+        "title": {
+          "type": "string",
+          "note": "of the scope's panel"
+        },
+        "points": {
+          "type": "list",
+          "note": "-1 to 1",
+          "of": "number"
+        }
+      }
+    },
+    "ArpPage": {
+      "source": "crates/deck-ui/src/widgets/arp_page.rs",
+      "fields": {
+        "title": {
+          "type": "string"
+        },
+        "held": {
+          "type": "list",
+          "of": "record"
+        },
+        "notes": {
+          "type": "list",
+          "of": "record"
+        },
+        "off": {
+          "type": "boolean"
+        }
+      }
+    },
+    "SynthDeck": {
+      "source": "crates/deck-ui/src/widgets/synth_deck.rs",
+      "fields": {
+        "title": {
+          "type": "string"
+        },
+        "knobs": {
+          "type": "list",
+          "note": "those in view, each the inputs of motion-knob",
+          "of": "record"
+        },
+        "knob_w": {
+          "type": "integer"
+        },
+        "left": {
+          "type": "integer",
+          "note": "margin before the first"
+        },
+        "before": {
+          "type": "boolean",
+          "note": "knobs lie off the left"
+        },
+        "after": {
+          "type": "boolean",
+          "note": "knobs lie off the right"
+        },
+        "pages": {
+          "type": "list",
+          "note": "name and whether it holds motion",
+          "of": "record"
+        },
+        "page": {
+          "type": "integer"
+        }
+      }
+    },
+    "MotionKnob": {
+      "source": "crates/deck-ui/src/widgets/motion_knob.rs",
+      "fields": {
+        "dial": {
+          "type": "record",
+          "note": "the inputs of knob"
+        },
+        "mark": {
+          "type": "enum",
+          "note": "beside the name",
+          "values": [
+            "motion",
+            "rec",
+            "erase"
+          ],
+          "optional": true
+        },
+        "trace": {
+          "type": "record",
+          "note": "the inputs of knob-trace",
+          "optional": true
+        },
+        "records": {
+          "type": "boolean",
+          "note": "leaves room for the trace"
+        }
+      }
+    },
+    "DeckPage": {
+      "source": "crates/deck-ui/src/widgets/synth_deck.rs",
+      "fields": {
+        "name": {
+          "type": "string"
+        },
+        "dot": {
+          "type": "boolean",
+          "note": "its knobs hold motion"
+        }
+      }
+    },
+    "RotaryDial": {
+      "source": "crates/deck-ui/src/widgets/dial.rs",
+      "fields": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        },
+        "value_text": {
+          "type": "string"
+        },
+        "focused": {
+          "type": "boolean"
+        },
+        "dimmed": {
+          "type": "boolean"
+        },
+        "bipolar": {
+          "type": "boolean"
+        },
+        "pulse": {
+          "type": "number"
+        }
+      }
+    },
+    "KnobTrace": {
+      "source": "crates/deck-ui/src/widgets/motion_trace.rs",
+      "fields": {
+        "values": {
+          "type": "list",
+          "of": "number"
+        },
+        "head": {
+          "type": "integer",
+          "optional": true
+        },
+        "recording": {
+          "type": "boolean"
+        },
+        "erased": {
+          "type": "integer",
+          "note": "one bit a point"
+        }
+      }
+    },
+    "HeldNote": {
+      "source": "crates/deck-ui/src/widgets/note_bar.rs",
+      "fields": {
+        "name": {
+          "type": "string"
+        },
+        "level": {
+          "type": "number",
+          "range": [
+            0.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "BarNote": {
+      "source": "crates/deck-ui/src/widgets/note_bar.rs",
+      "fields": {
+        "start": {
+          "type": "number",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "length": {
+          "type": "number",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "height": {
+          "type": "number",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "level": {
+          "type": "number",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "lit": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "colours": [
+    "canvas"
+  ],
+  "composes": [
+    "header-content",
+    "panel",
+    "synth-notes",
+    "synth-roll-line",
+    "mod-grid",
+    "motion-lane",
+    "synth-readout",
+    "arp-page",
+    "synth-deck",
+    "hint-bar",
+    "rect"
+  ],
+  "regions": [
+    {
+      "name": "header",
+      "height": 46,
+      "holds": [
+        "header",
+        "header-content"
+      ]
+    },
+    {
+      "name": "line",
+      "holds": [
+        "synth-notes",
+        "synth-roll-line",
+        "mod-grid",
+        "motion-lane",
+        "synth-readout",
+        "arp-page"
+      ]
+    },
+    {
+      "name": "deck",
+      "holds": [
+        "synth-deck"
+      ]
+    },
+    {
+      "name": "footer",
+      "height": 22,
+      "holds": [
+        "hint-bar"
+      ]
+    }
+  ],
+  "size": {
+    "screen": [
+      640,
+      480
+    ],
+    "also": [
+      720,
+      720
+    ]
+  },
+  "rules": [
+    "the deck takes 216 px at most, gap included; the panel over it takes the rest and is 222 px at least",
+    "the knob widths and the knobs in view are the caller's, fitted to the width"
+  ]
+}

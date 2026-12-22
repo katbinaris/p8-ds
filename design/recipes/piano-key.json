@@ -1,0 +1,8 @@
+{
+  "id": "piano-key",
+  "body": [
+    {"let": {"dark": "strip(name, '#') != name"}},
+    {"op": "soft-rect", "rect": ["rect.x", "rect.y", "rect.w", "rect.h"], "color": "here ? 6 : dark ? 2 : 5"},
+    {"if": "here || take(name, 1) == 'C' && !dark", "then": [{"use": "label", "with": {"rect": "rect(rect.x + 4, rect.y, rect.w, rect.h)", "text": "name", "size": "'tall'", "align": "'left'", "color": "0"}}]}
+  ]
+}

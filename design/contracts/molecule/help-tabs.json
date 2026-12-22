@@ -1,0 +1,31 @@
+{
+  "id": "help-tabs",
+  "level": "molecule",
+  "version": 2,
+  "status": "checked",
+  "summary": "Equal tabs across a box.",
+  "use_when": "pages of a dialog",
+  "source": "crates/deck-ui/src/widgets/help_tabs.rs#HelpTabs",
+  "bounds": "rect",
+  "inputs": {
+    "names": {
+      "type": "list",
+      "of": "string"
+    },
+    "active": {
+      "type": "integer"
+    }
+  },
+  "colours": [
+    "canvas",
+    "cell",
+    "value",
+    "accent"
+  ],
+  "composes": [
+    "chip"
+  ],
+  "size": {
+    "height": 22
+  }
+}

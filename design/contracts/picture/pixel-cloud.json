@@ -1,0 +1,87 @@
+{
+  "id": "pixel-cloud",
+  "level": "picture",
+  "version": 2,
+  "status": "checked",
+  "summary": "Grain sources as clouds of pixels, seen from a turnable viewpoint.",
+  "use_when": "the grain source",
+  "source": "crates/deck-ui/src/widgets/pixel_cloud.rs#PixelCloud",
+  "bounds": "rect",
+  "inputs": {
+    "lanes": {
+      "type": "list",
+      "of": "record"
+    },
+    "yaw": {
+      "type": "number",
+      "note": "degrees"
+    },
+    "tilt": {
+      "type": "number",
+      "note": "degrees"
+    },
+    "harmonics": {
+      "type": "boolean"
+    },
+    "energy": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "time": {
+      "type": "number"
+    }
+  },
+  "colours": [],
+  "composes": [],
+  "records": {
+    "CloudLane": {
+      "source": "crates/deck-ui/src/widgets/pixel_cloud.rs",
+      "fields": {
+        "heights": {
+          "type": "list",
+          "of": "number 0..1"
+        },
+        "cols": {
+          "type": "integer"
+        },
+        "rows": {
+          "type": "integer"
+        },
+        "head": {
+          "type": "number",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "window": {
+          "type": "number",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "marks": {
+          "type": "list",
+          "of": "list",
+          "note": "[position, brightness] pairs of recent triggers, both 0..1"
+        },
+        "travel": {
+          "type": "number"
+        },
+        "travel_secs": {
+          "type": "number"
+        },
+        "label": {
+          "type": "string"
+        },
+        "active": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

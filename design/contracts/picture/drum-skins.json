@@ -1,0 +1,65 @@
+{
+  "id": "drum-skins",
+  "level": "picture",
+  "version": 2,
+  "status": "internal",
+  "summary": "Kick, snare, rim and tom, without the floor shadow and the hit strokes.",
+  "use_when": "only inside its parent picture",
+  "source": "crates/deck-ui/src/widgets/drum_shells.rs#kick",
+  "bounds": "rect",
+  "inputs": {
+    "kind": {
+      "type": "enum",
+      "values": [
+        "kick",
+        "snare",
+        "rim",
+        "tom"
+      ]
+    },
+    "tune": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "decay": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "extra": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "tone": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "warmth": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "hit": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "colours": [],
+  "composes": []
+}

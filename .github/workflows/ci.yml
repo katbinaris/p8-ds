@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # macOS for `jsc`, which compares the recipes with the Rust widgets.
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: scripts/check.sh
+        shell: bash
+        run: |
+          scripts/check.sh 2>&1 | tee "$RUNNER_TEMP/check.log"
+          # check.sh passes when a comparison is skipped; CI must not.
+          if grep -q SKIPPED "$RUNNER_TEMP/check.log"; then
+            echo "::error::a check was skipped"
+            exit 1
+          fi
+
+  msrv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install 1.79 --profile minimal
+      - run: cargo +1.79 test --workspace --locked

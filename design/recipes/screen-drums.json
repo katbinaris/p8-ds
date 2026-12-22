@@ -1,0 +1,117 @@
+{
+ "id": "screen-drums",
+ "body": [
+  {
+   "op": "rect",
+   "rect": [
+    "rect.x",
+    "rect.y",
+    "rect.w",
+    "rect.h"
+   ],
+   "color": 0
+  },
+  {
+   "let": {
+    "top": "rect.y + t.header_h + 6"
+   }
+  },
+  {
+   "let": {
+    "under": "top + 96 + 8"
+   }
+  },
+  {
+   "let": {
+    "tall": "rect.h >= under - rect.y + 40 + 288 + 142 + t.footer_h"
+   }
+  },
+  {
+   "let": {
+    "side": "tall ? 288 : 210",
+    "text_x": "rect.x + (tall ? 16 : 28)"
+   }
+  },
+  {
+   "use": "drum-row",
+   "with": {
+    "rect": "rect(rect.x + (tall ? 8 : 9), top, rect.w - (tall ? 16 : 9), 96)",
+    "drums": "drums",
+    "chosen": "chosen",
+    "live_keys": "live_keys"
+   }
+  },
+  {
+   "use": "label",
+   "with": {
+    "text": "title",
+    "size": 3,
+    "align": "'left'",
+    "color": 5,
+    "rect": "rect(text_x, under + 10, 210, t.glyph_h * 3)"
+   }
+  },
+  {
+   "use": "drum-picture",
+   "with": {
+    "rect": "rect(rect.x + (tall ? div(rect.w - side, 2) : 20), under + 40, side, side)",
+    "kind": "picture.kind",
+    "tune": "picture.tune",
+    "decay": "picture.decay",
+    "extra": "picture.extra",
+    "tone": "picture.tone",
+    "warmth": "picture.warmth",
+    "hit": "picture.hit"
+   }
+  },
+  {
+   "use": "label",
+   "with": {
+    "text": "note",
+    "size": "'tall'",
+    "align": "'left'",
+    "color": 6,
+    "rect": "rect(text_x, tall ? under + 40 + side + 26 : rect.y + rect.h - 40, 210, t.tall_h)"
+   }
+  },
+  {
+   "use": "drum-knobs",
+   "with": {
+    "rect": "rect(rect.x + (tall ? 8 : 256), tall ? rect.y + rect.h - t.footer_h - 142 : under + 24, rect.w - (tall ? 16 : 264), tall ? 140 : 260)",
+    "knobs": "knobs"
+   }
+  },
+  {
+   "if": "header != null",
+   "then": [
+    {
+     "use": "header-content",
+     "with": {
+      "rect": "rect(rect.x, rect.y, rect.w, t.header_h)",
+      "names": "header.names",
+      "active": "header.active",
+      "offset": "header.offset",
+      "path": "header.path",
+      "roll": "header.roll",
+      "filter_tip": "header.filter_tip",
+      "freeze": "header.freeze",
+      "controller": "header.controller",
+      "record": "header.record",
+      "transport": "header.transport",
+      "tempo": "header.tempo",
+      "pattern": "header.pattern",
+      "keys": "header.keys"
+     }
+    }
+   ]
+  },
+  {
+   "use": "hint-bar",
+   "with": {
+    "rect": "rect(rect.x, rect.y + rect.h - t.footer_h, rect.w, t.footer_h)",
+    "hints": "hints",
+    "time": "time"
+   }
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "note-bar",
+  "level": "organism",
+  "version": 3,
+  "status": "checked",
+  "summary": "A bar of notes against its beats, with the held notes and their levels.",
+  "use_when": "showing what an arpeggiator will play",
+  "source": "crates/deck-ui/src/widgets/note_bar.rs#NoteBar",
+  "bounds": "rect",
+  "inputs": {
+    "held": {
+      "type": "list",
+      "of": "record"
+    },
+    "notes": {
+      "type": "list",
+      "of": "record"
+    },
+    "beats": {
+      "type": "integer"
+    },
+    "empty": {
+      "type": "string",
+      "note": "shown with no notes"
+    },
+    "held_label": {
+      "type": "string",
+      "note": "word before the held notes"
+    }
+  },
+  "colours": [
+    "line",
+    "label",
+    "value",
+    "accent",
+    "shade1",
+    "shade3",
+    "shade4",
+    "cell"
+  ],
+  "composes": [
+    "label",
+    "frame",
+    "track-bar",
+    "note-dash",
+    "rect"
+  ],
+  "records": {
+    "HeldNote": {
+      "source": "crates/deck-ui/src/widgets/note_bar.rs",
+      "fields": {
+        "name": {
+          "type": "string"
+        },
+        "level": {
+          "type": "number",
+          "range": [
+            0.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "BarNote": {
+      "source": "crates/deck-ui/src/widgets/note_bar.rs",
+      "fields": {
+        "start": {
+          "type": "number",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "length": {
+          "type": "number",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "height": {
+          "type": "number",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "level": {
+          "type": "number",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "lit": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

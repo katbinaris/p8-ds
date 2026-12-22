@@ -1,0 +1,86 @@
+{
+  "id": "tape-deck",
+  "level": "picture",
+  "version": 2,
+  "status": "checked",
+  "summary": "Reels with the sound travelling along the tape.",
+  "use_when": "the tape delay",
+  "source": "crates/deck-ui/src/widgets/tape_deck.rs#TapeDeck",
+  "bounds": "rect",
+  "inputs": {
+    "time": {
+      "type": "string"
+    },
+    "echoes": {
+      "type": "list",
+      "of": "list",
+      "note": "pairs of seconds and strength, soonest first"
+    },
+    "feedback": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "wow": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "drive": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "tone": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "level": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "every": {
+      "type": "number",
+      "note": "seconds between repeats"
+    },
+    "clock": {
+      "type": "number"
+    },
+    "heard": {
+      "type": "record"
+    }
+  },
+  "colours": [],
+  "composes": [],
+  "records": {
+    "Heard": {
+      "source": "crates/deck-ui/src/widgets/pixel_grid.rs",
+      "fields": {
+        "sent": {
+          "type": "list",
+          "of": "number"
+        },
+        "left": {
+          "type": "list",
+          "of": "number"
+        },
+        "right": {
+          "type": "list",
+          "of": "number"
+        }
+      }
+    }
+  }
+}

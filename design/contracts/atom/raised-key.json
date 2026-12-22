@@ -1,0 +1,27 @@
+{
+  "id": "raised-key",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "A face over a darker lip.",
+  "use_when": "a note or a key that stands up",
+  "source": "crates/deck-ui/src/widgets/raised_key.rs#RaisedKey",
+  "bounds": "rect",
+  "inputs": {
+    "face": {
+      "type": "colour"
+    },
+    "edge": {
+      "type": "colour",
+      "note": "the lip"
+    },
+    "lip": {
+      "type": "integer",
+      "note": "pixels: 4 in the roll, 2 on SYNTHS"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "soft-rect"
+  ]
+}

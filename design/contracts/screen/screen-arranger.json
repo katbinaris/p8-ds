@@ -1,0 +1,276 @@
+{
+  "id": "screen-arranger",
+  "level": "screen",
+  "version": 3,
+  "status": "checked",
+  "summary": "Overview, timeline and knobs.",
+  "use_when": "arranging patterns into a song",
+  "source": "crates/deck-ui/src/widgets/screen_arranger.rs#ScreenArranger",
+  "bounds": "screen",
+  "inputs": {
+    "header": {
+      "type": "record",
+      "optional": true,
+      "note": "a HeaderContent; absent when the header is drawn by someone else"
+    },
+    "overview": {
+      "type": "list",
+      "of": "enum",
+      "note": "one a bar: empty, used or outside"
+    },
+    "timeline": {
+      "type": "record",
+      "note": "a SongTimeline"
+    },
+    "tabs": {
+      "type": "list",
+      "of": "string"
+    },
+    "tab": {
+      "type": "integer"
+    },
+    "loop_text": {
+      "type": "string"
+    },
+    "knobs": {
+      "type": "list",
+      "of": "record",
+      "note": "one knob's inputs each"
+    },
+    "hints": {
+      "type": "list",
+      "of": "record",
+      "note": "control and action pairs, in device names"
+    },
+    "time": {
+      "type": "number",
+      "note": "seconds; turns the hint pages"
+    }
+  },
+  "records": {
+    "HeaderContent": {
+      "source": "crates/deck-ui/src/widgets/header_content.rs",
+      "fields": {
+        "names": {
+          "type": "list",
+          "of": "string"
+        },
+        "active": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "number"
+        },
+        "path": {
+          "type": "list",
+          "of": "string"
+        },
+        "roll": {
+          "type": "number"
+        },
+        "filter_tip": {
+          "type": "string",
+          "optional": true
+        },
+        "freeze": {
+          "type": "boolean"
+        },
+        "controller": {
+          "type": "boolean",
+          "optional": true
+        },
+        "record": {
+          "type": "boolean",
+          "optional": true
+        },
+        "transport": {
+          "type": "string"
+        },
+        "tempo": {
+          "type": "string"
+        },
+        "pattern": {
+          "type": "string"
+        },
+        "keys": {
+          "type": "list",
+          "of": "string"
+        }
+      }
+    },
+    "SongTimeline": {
+      "source": "crates/deck-ui/src/widgets/song_timeline.rs",
+      "fields": {
+        "bars": {
+          "type": "list",
+          "of": "record"
+        },
+        "tracks": {
+          "type": "list",
+          "of": "record"
+        },
+        "head": {
+          "type": "string"
+        },
+        "cursor_row": {
+          "type": "integer"
+        },
+        "shown": {
+          "type": "integer"
+        },
+        "scroll": {
+          "type": "number"
+        },
+        "loop_bars": {
+          "type": "list",
+          "of": "integer",
+          "optional": true
+        },
+        "position": {
+          "type": "number",
+          "optional": true
+        },
+        "name_w": {
+          "type": "integer"
+        }
+      }
+    },
+    "SongBar": {
+      "source": "crates/deck-ui/src/widgets/song_bar.rs",
+      "fields": {
+        "name": {
+          "type": "string"
+        },
+        "used": {
+          "type": "boolean"
+        },
+        "playing": {
+          "type": "boolean"
+        },
+        "inside_loop": {
+          "type": "boolean"
+        },
+        "progress": {
+          "type": "number"
+        },
+        "steps": {
+          "type": "integer"
+        },
+        "cells": {
+          "type": "list",
+          "of": "integer"
+        },
+        "cursor_row": {
+          "type": "integer",
+          "optional": true
+        }
+      }
+    },
+    "TrackName": {
+      "source": "crates/deck-ui/src/widgets/song_timeline.rs",
+      "fields": {
+        "name": {
+          "type": "string"
+        },
+        "hit": {
+          "type": "boolean"
+        },
+        "muted": {
+          "type": "boolean"
+        }
+      }
+    },
+    "RotaryDial": {
+      "source": "crates/deck-ui/src/widgets/dial.rs",
+      "fields": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        },
+        "value_text": {
+          "type": "string"
+        },
+        "focused": {
+          "type": "boolean"
+        },
+        "dimmed": {
+          "type": "boolean"
+        },
+        "bipolar": {
+          "type": "boolean"
+        },
+        "pulse": {
+          "type": "number"
+        }
+      }
+    }
+  },
+  "colours": [
+    "canvas",
+    "line",
+    "accent",
+    "shade3"
+  ],
+  "composes": [
+    "header-content",
+    "song-overview",
+    "song-timeline",
+    "tab-row",
+    "label",
+    "song-knobs",
+    "hint-bar",
+    "rect"
+  ],
+  "regions": [
+    {
+      "name": "header",
+      "height": 46,
+      "holds": [
+        "header",
+        "header-content"
+      ]
+    },
+    {
+      "name": "overview",
+      "holds": [
+        "song-overview"
+      ]
+    },
+    {
+      "name": "timeline",
+      "holds": [
+        "song-timeline"
+      ]
+    },
+    {
+      "name": "knobs",
+      "holds": [
+        "tab-row",
+        "song-knobs"
+      ]
+    },
+    {
+      "name": "footer",
+      "height": 22,
+      "holds": [
+        "hint-bar"
+      ]
+    }
+  ],
+  "size": {
+    "screen": [
+      640,
+      480
+    ],
+    "also": [
+      720,
+      720
+    ]
+  },
+  "rules": [
+    "the tabs and knobs keep 144 px at the bottom; the track rows have the height over them at 23 px each",
+    "10 tracks fill 640 x 480; 720 x 720 has room for 20"
+  ]
+}

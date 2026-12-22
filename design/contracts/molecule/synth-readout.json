@@ -1,0 +1,35 @@
+{
+  "id": "synth-readout",
+  "level": "molecule",
+  "version": 2,
+  "status": "checked",
+  "summary": "Label and value column beside the note line, over its scope.",
+  "use_when": "a synth line's figures",
+  "source": "crates/deck-ui/src/widgets/synth_readout.rs#SynthReadout",
+  "bounds": "rect",
+  "inputs": {
+    "figures": {
+      "type": "list",
+      "note": "name and value pairs",
+      "of": "list"
+    },
+    "title": {
+      "type": "string",
+      "note": "of the scope's panel"
+    },
+    "points": {
+      "type": "list",
+      "note": "-1 to 1",
+      "of": "number"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "figure",
+    "panel",
+    "synth-scope"
+  ],
+  "size": {
+    "row_height": 16
+  }
+}

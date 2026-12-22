@@ -1,0 +1,12 @@
+{
+  "id": "synth-notes",
+  "define": {"key_h": "t.tall_h + 4"},
+  "body": [
+    {"let": {"cw": "div(rect.w - t.lane_name_w, len(steps))"}},
+    {"let": {"low": "0"}},
+    {"let": {"high": "12"}},
+    {"for": "s", "in": "steps", "do": [{"if": "s.on", "then": [{"let": {"low": "min(low, s.pitch)"}}, {"let": {"high": "max(high, s.pitch)"}}]}]},
+    {"use": "label", "with": {"rect": "rect(rect.x, rect.y + div(rect.h, 2) - div(t.tall_h, 2), t.lane_name_w, t.tall_h)", "text": "'NOTE'", "size": "'tall'", "align": "'left'", "color": "5"}},
+    {"for": "i", "from": "0", "to": "len(steps)", "do": [{"let": {"s": "steps[i]"}}, {"let": {"cx": "rect.x + t.lane_name_w + i * cw + 1"}}, {"use": "step-cell", "with": {"rect": "rect(cx, rect.y, cw - 2 - t.gap, rect.h - 2)", "on": "false", "playing": "playhead == i", "muted": "false", "alternate": "mod(div(i, 4), 2) != 0", "pulse": "0"}}, {"let": {"ky": "rect.y + rect.h - 2 - key_h - (s.on ? div((s.pitch - low) * (rect.h - 2 - key_h), high - low) : 0)"}}, {"if": "s.on", "then": [{"use": "raised-key", "with": {"rect": "rect(cx, ky, cw - 2 - t.gap, key_h)", "face": "playhead == i ? 15 : 5", "edge": "4", "lip": "t.synth_lip"}}, {"use": "label", "with": {"rect": "rect(cx, ky + div(key_h - t.synth_lip - t.tall_h, 2), cw - 2 - t.gap, t.tall_h)", "text": "s.name", "size": "'tall'", "align": "'centre'", "color": "0"}}]}, {"if": "i == cursor", "then": [{"use": "focus-ring", "with": {"rect": "rect(cx, ky, cw - 2 - t.gap, key_h)", "color": "6"}}]}]}
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "plot-area",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "A filled curve under a 3 px edge.",
+  "use_when": "an area under a curve, one column a pixel",
+  "source": "crates/deck-ui/src/widgets/plot_area.rs#PlotArea",
+  "bounds": "none",
+  "inputs": {
+    "x": {
+      "type": "integer"
+    },
+    "tops": {
+      "type": "list",
+      "of": "integer",
+      "note": "top row of each column"
+    },
+    "base": {
+      "type": "integer"
+    },
+    "fill": {
+      "type": "colour"
+    },
+    "edge": {
+      "type": "colour"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "rect",
+    "stroke"
+  ]
+}

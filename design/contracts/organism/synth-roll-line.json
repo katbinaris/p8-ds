@@ -1,0 +1,57 @@
+{
+  "id": "synth-roll-line",
+  "level": "organism",
+  "version": 1,
+  "status": "checked",
+  "summary": "Note line for a piano roll track.",
+  "use_when": "the same place when the track has roll notes",
+  "source": "crates/deck-ui/src/widgets/synth_roll_line.rs#SynthRollLine",
+  "bounds": "rect",
+  "inputs": {
+    "notes": {
+      "type": "list",
+      "of": "record"
+    },
+    "playhead": {
+      "type": "integer",
+      "note": "step under the playhead",
+      "optional": true
+    }
+  },
+  "colours": [
+    "label",
+    "value"
+  ],
+  "composes": [
+    "step-cell",
+    "raised-key",
+    "label"
+  ],
+  "records": {
+    "RollNote": {
+      "source": "crates/deck-ui/src/widgets/piano_roll.rs",
+      "fields": {
+        "step": {
+          "type": "integer",
+          "note": "sixteenth it starts on"
+        },
+        "tick": {
+          "type": "integer",
+          "note": "sixteenths of a step after that"
+        },
+        "length": {
+          "type": "integer",
+          "note": "sixteenths held"
+        },
+        "pitch": {
+          "type": "integer",
+          "note": "semitones from the track's pitch"
+        },
+        "velocity": {
+          "type": "integer",
+          "note": "percent"
+        }
+      }
+    }
+  }
+}

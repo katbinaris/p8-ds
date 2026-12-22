@@ -1,0 +1,25 @@
+{
+  "id": "page-dot",
+  "level": "atom",
+  "version": 2,
+  "status": "checked",
+  "summary": "Dot on a chip that holds motion.",
+  "use_when": "a chip stands for something that holds motion",
+  "source": "crates/deck-ui/src/widgets/page_dot.rs#PageDot",
+  "bounds": "rect",
+  "inputs": {
+    "color": {
+      "type": "colour"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "soft-rect"
+  ],
+  "size": {
+    "size": [
+      6,
+      6
+    ]
+  }
+}

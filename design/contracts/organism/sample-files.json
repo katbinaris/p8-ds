@@ -1,0 +1,48 @@
+{
+  "id": "sample-files",
+  "level": "organism",
+  "version": 2,
+  "status": "checked",
+  "summary": "File list over a message box.",
+  "use_when": "choosing a file",
+  "source": "crates/deck-ui/src/widgets/file_list.rs#FileList",
+  "bounds": "rect",
+  "inputs": {
+    "title": {
+      "type": "string"
+    },
+    "files": {
+      "type": "list",
+      "of": "string"
+    },
+    "selected": {
+      "type": "integer"
+    },
+    "empty": {
+      "type": "list",
+      "of": "string"
+    },
+    "message": {
+      "type": "string"
+    },
+    "caption": {
+      "type": "string"
+    },
+    "path": {
+      "type": "string"
+    }
+  },
+  "colours": [
+    "canvas",
+    "value",
+    "accent",
+    "label",
+    "shade1",
+    "shade4"
+  ],
+  "composes": [
+    "list-row",
+    "card",
+    "label"
+  ]
+}

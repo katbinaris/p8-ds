@@ -1,0 +1,36 @@
+{
+ "id": "synth-readout",
+ "body": [
+  {
+   "for": "i",
+   "from": "0",
+   "to": "len(figures)",
+   "do": [
+    {
+     "use": "figure",
+     "with": {
+      "rect": "rect(rect.x, rect.y + i * 16, rect.w, t.tall_h)",
+      "label": "figures[i][0]",
+      "value": "figures[i][1]"
+     }
+    }
+   ]
+  },
+  {
+   "use": "panel",
+   "with": {
+    "rect": "rect(rect.x, rect.y + rect.h - 108, rect.w, 108)",
+    "title": "title",
+    "active": "false"
+   },
+   "slot": "inner"
+  },
+  {
+   "use": "synth-scope",
+   "with": {
+    "rect": "rect(inner[0], inner[1], inner[2], inner[3])",
+    "points": "points"
+   }
+  }
+ ]
+}

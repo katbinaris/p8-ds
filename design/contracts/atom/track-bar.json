@@ -1,0 +1,34 @@
+{
+  "id": "track-bar",
+  "level": "atom",
+  "version": 2,
+  "status": "checked",
+  "summary": "Flat track filled to a fraction, or over a span down it.",
+  "use_when": "a place in a range, read at a glance",
+  "source": "crates/deck-ui/src/widgets/track_bar.rs#TrackBar",
+  "bounds": "rect",
+  "inputs": {
+    "track": {
+      "type": "colour"
+    },
+    "fill": {
+      "type": "colour"
+    },
+    "fraction": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "span": {
+      "type": "record",
+      "optional": true,
+      "note": "(from, length) down the track, in place of fraction"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "rect"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "routing-grid",
+  "level": "organism",
+  "version": 2,
+  "status": "checked",
+  "summary": "Channels by destinations.",
+  "use_when": "switches and send levels in a table",
+  "source": "crates/deck-ui/src/widgets/routing_grid.rs#RoutingGrid",
+  "bounds": "rect",
+  "inputs": {
+    "channels": {
+      "type": "list",
+      "of": "string"
+    },
+    "columns": {
+      "type": "list",
+      "of": "string"
+    },
+    "cells": {
+      "type": "list",
+      "of": "record",
+      "note": "lit, send and text, row by row"
+    },
+    "cursor": {
+      "type": "record",
+      "note": "(channel, column)"
+    },
+    "name_w": {
+      "type": "integer"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "label",
+    "switch",
+    "focus-ring"
+  ]
+}

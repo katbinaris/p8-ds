@@ -1,0 +1,27 @@
+{
+ "id": "drum-turn",
+ "helper": true,
+ "define": {
+  "out": "[]"
+ },
+ "body": [
+  {
+   "for": "i",
+   "from": "0",
+   "to": "len(pts)",
+   "do": [
+    {
+     "let": {
+      "q": "pts[i]"
+     }
+    },
+    {
+     "let": {
+      "out": "append(out, [cx + (q[0] * cos(turn) + q[1] * sin(turn)) * size, cy + (-q[0] * sin(turn) + q[1] * cos(turn)) * size])"
+     }
+    }
+   ]
+  }
+ ],
+ "slot": "out"
+}

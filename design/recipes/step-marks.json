@@ -1,0 +1,72 @@
+{
+ "id": "step-marks",
+ "body": [
+  {
+   "let": {
+    "cw": "div(rect.w - t.row_name_w, cols)"
+   }
+  },
+  {
+   "let": {
+    "row_h": "div(rect.h, rows)"
+   }
+  },
+  {
+   "for": "mark",
+   "in": "marks",
+   "do": [
+    {
+     "let": {
+      "x": "rect.x + t.row_name_w + mark.col * cw + 1"
+     }
+    },
+    {
+     "let": {
+      "y": "rect.y + mark.row * row_h + 1"
+     }
+    },
+    {
+     "if": "len(mark.name) > 0",
+     "then": [
+      {
+       "use": "label",
+       "with": {
+        "rect": "rect(x, y + div(row_h - 1, 2) - div(t.tall_h, 2), cw - 2, t.tall_h)",
+        "text": "mark.name",
+        "size": "'tall'",
+        "align": "'centre'",
+        "color": "0"
+       }
+      }
+     ]
+    },
+    {
+     "if": "mark.velocity < 100",
+     "then": [
+      {
+       "use": "value-bar",
+       "with": {
+        "rect": "rect(x + 2, y + 3, 2, row_h - 9)",
+        "value": "mark.velocity",
+        "color": "10",
+        "blocks": "null"
+       }
+      }
+     ]
+    },
+    {
+     "if": "mark.chance < 100",
+     "then": [
+      {
+       "use": "step-dot",
+       "with": {
+        "rect": "rect(x + cw - 8, y + 2, 4, 4)",
+        "color": "7"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

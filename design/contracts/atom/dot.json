@@ -1,0 +1,22 @@
+{
+  "id": "dot",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "Round dot.",
+  "use_when": "a lamp or a mark",
+  "source": "crates/deck-ui/src/widgets/dot.rs#Dot",
+  "bounds": "point",
+  "inputs": {
+    "radius": {
+      "type": "number"
+    },
+    "color": {
+      "type": "colour"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "disc"
+  ]
+}

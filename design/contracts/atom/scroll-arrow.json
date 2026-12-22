@@ -1,0 +1,26 @@
+{
+  "id": "scroll-arrow",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "Chevron beside a row that scrolls.",
+  "use_when": "more lies off the side of a row",
+  "source": "crates/deck-ui/src/widgets/scroll_arrow.rs#ScrollArrow",
+  "bounds": "point",
+  "inputs": {
+    "left": {
+      "type": "boolean"
+    },
+    "tall": {
+      "type": "boolean",
+      "note": "the readable size"
+    }
+  },
+  "colours": [
+    "accent"
+  ],
+  "composes": [
+    "text",
+    "text-tall"
+  ]
+}

@@ -1,0 +1,12 @@
+/* A code block: a header with the file name and a copy button, then the coloured text. */
+.code { min-width: 0; margin: 0 0 24px; border: 1px solid var(--line); border-radius: 8px; background: var(--code); overflow: hidden; }
+.code figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 8px 6px 16px; border-bottom: 1px solid var(--line); }
+.code figcaption > code { color: var(--dim); overflow-wrap: anywhere; }
+.code figcaption button { flex: none; font-size: 12px; border-color: var(--line); background: var(--bg); }
+.code figcaption button:hover { background: var(--panel); }
+.code pre { margin: 0; padding: 16px; overflow-x: auto; tab-size: 4; }
+.t-key { color: var(--t-key); }
+.t-str { color: var(--t-str); }
+.t-num { color: var(--t-num); }
+.t-fn { color: var(--t-fn); }
+.t-com { color: var(--t-com); font-style: italic; }

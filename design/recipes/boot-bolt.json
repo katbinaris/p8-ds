@@ -1,0 +1,90 @@
+{
+ "id": "boot-bolt",
+ "helper": true,
+ "body": [
+  {
+   "let": {
+    "points": "[]"
+   }
+  },
+  {
+   "for": "i",
+   "from": 0,
+   "to": 10,
+   "do": [
+    {
+     "let": {
+      "u": "i / 9",
+      "jag": "i == 0 || i == 9 ? 0 : (noise_px(seed + i) - 0.5) * 18"
+     }
+    },
+    {
+     "push": "points",
+     "item": "[a[0] + (b[0] - a[0]) * u + jag, a[1] + (b[1] - a[1]) * u]"
+    }
+   ]
+  },
+  {
+   "for": "pass",
+   "in": "[[wide + 2, 7], [wide, 6], [wide / 2, 5]]",
+   "do": [
+    {
+     "let": {
+      "extra": "pass[0]",
+      "color": "pass[1]"
+     }
+    },
+    {
+     "for": "i",
+     "from": 0,
+     "to": 9,
+     "do": [
+      {
+       "op": "cell-line",
+       "from": "points[i]",
+       "to": "points[i + 1]",
+       "width": "extra",
+       "color": "color"
+      }
+     ]
+    },
+    {
+     "for": "k",
+     "in": "[3, 6]",
+     "do": [
+      {
+       "let": {
+        "root": "points[k]",
+        "side": "noise_px(seed + 40 + k) > 0.5 ? 1 : -1"
+       }
+      },
+      {
+       "let": {
+        "elbow": "[root[0] + side * 9, root[1] + 6]"
+       }
+      },
+      {
+       "let": {
+        "end": "[elbow[0] + side * 4, elbow[1] + 10]"
+       }
+      },
+      {
+       "op": "cell-line",
+       "from": "root",
+       "to": "elbow",
+       "width": "extra * 0.55",
+       "color": "color"
+      },
+      {
+       "op": "cell-line",
+       "from": "elbow",
+       "to": "end",
+       "width": "extra * 0.4",
+       "color": "color"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,477 @@
+{
+ "id": "drum-metals",
+ "define": {
+  "n": "min(div(min(rect.w, rect.h), 3), 96)",
+  "g": "rect(rect.x + div(rect.w - n * 3, 2), rect.y + div(rect.h - n * 3, 2), n, n)",
+  "size": "1.12 - 0.28 * tune",
+  "drop": "hit * 2.5",
+  "shell": "[[10, 3, 9], [6, 7, 12], [15, 6, 7]][min(int(warmth * 3), 2)]",
+  "head": "[[10, 3, 9], [4, 10, 3], [5, 11, 4]][min(int(tone * 3), 2)]"
+ },
+ "body": [
+  {
+   "if": "kind == 'closedhat' || kind == 'openhat'",
+   "then": [
+    {
+     "let": {
+      "rx": "40 * size",
+      "ry": "rx * 0.27",
+      "opn": "kind == 'openhat' ? 12 + 14 * decay : 4 + 5 * decay"
+     }
+    },
+    {
+     "let": {
+      "gap": "opn * (1 - hit * 0.6)"
+     }
+    },
+    {
+     "let": {
+      "low": "58 + gap / 2",
+      "high": "56 - gap / 2 + drop"
+     }
+    },
+    {
+     "let": {
+      "brass": "[[7, 12, 9], [6, 7, 12], [15, 6, 7]][min(int((tone + warmth) / 2 * 3), 2)]"
+     }
+    },
+    {
+     "op": "pen-line",
+     "grid": "g",
+     "pts": "[[50, 58], [50, 90]]",
+     "width": 2,
+     "color": 4
+    },
+    {
+     "for": "sx",
+     "in": "[32, 68]",
+     "do": [
+      {
+       "op": "pen-line",
+       "grid": "g",
+       "pts": "[[50, 82], [sx, 93]]",
+       "width": 2,
+       "color": 4
+      }
+     ]
+    },
+    {
+     "op": "pen-lit",
+     "grid": "g",
+     "pts": "oval(50, low, rx, ry)",
+     "from": "50 - rx",
+     "to": "50 + rx",
+     "ramp": "brass",
+     "ink": 5
+    },
+    {
+     "op": "pen-line",
+     "grid": "g",
+     "pts": "[[50, high], [50, low]]",
+     "width": 2,
+     "color": 4
+    },
+    {
+     "op": "pen-lit",
+     "grid": "g",
+     "pts": "oval(50, high, rx, ry)",
+     "from": "50 - rx",
+     "to": "50 + rx",
+     "ramp": "brass",
+     "ink": 5
+    },
+    {
+     "op": "pen-line",
+     "grid": "g",
+     "pts": "arc(50, high, rx * 0.66, ry * 0.62, 0, 0.05, 0.45)",
+     "width": 1,
+     "color": "brass[2]"
+    },
+    {
+     "op": "pen-line",
+     "grid": "g",
+     "pts": "arc(50, high, rx * 0.82, ry * 0.75, 0, 0.54, 0.7)",
+     "width": 1,
+     "color": 5
+    },
+    {
+     "op": "pen-lit",
+     "grid": "g",
+     "pts": "join(arc(50, high - 1, 10, 8, 0, 0.5, 1), arc(50, high - 1, 10, 3, 0, 0, 0.5))",
+     "from": 40,
+     "to": 60,
+     "ramp": "[5, brass[0], brass[1]]",
+     "ink": 5
+    },
+    {
+     "op": "pen-line",
+     "grid": "g",
+     "pts": "[[50, high - 10], [50, high - 26]]",
+     "width": 2,
+     "color": 4
+    },
+    {
+     "use": "drum-blob",
+     "with": {
+      "g": "g",
+      "at": "[50, high - 27]",
+      "r": 2,
+      "color": 4,
+      "shine": 5
+     }
+    },
+    {
+     "let": {
+      "scale": "g.w / 100"
+     }
+    },
+    {
+     "for": "k",
+     "from": "0",
+     "to": "int(extra * 16)",
+     "do": [
+      {
+       "let": {
+        "angle": "k * 2.4",
+        "reach": "0.74 + 0.18 * fract(k * 0.618)"
+       }
+      },
+      {
+       "use": "grid-put",
+       "with": {
+        "g": "g",
+        "x": "floor((50 + rx * reach * cos(angle)) * scale)",
+        "y": "floor((high + ry * reach * sin(angle)) * scale)",
+        "color": 5
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "if": "kind == 'cowbell'",
+   "then": [
+    {
+     "let": {
+      "long": "0.82 + 0.3 * decay"
+     }
+    },
+    {
+     "op": "pen-line",
+     "grid": "g",
+     "pts": "[[50 + ((42) - 52) * size * long, 50 + drop + ((58) - 46) * size], [50 + ((42) - 52) * size * long, 92]]",
+     "width": 2,
+     "color": 4
+    },
+    {
+     "op": "pen-area",
+     "grid": "g",
+     "pts": "[[50 + ((34) - 52) * size * long, 50 + drop + ((60) - 46) * size], [50 + ((51) - 52) * size * long, 50 + drop + ((58) - 46) * size], [50 + ((51) - 52) * size * long, 50 + drop + ((66) - 46) * size], [50 + ((34) - 52) * size * long, 50 + drop + ((68) - 46) * size]]",
+     "color": 10,
+     "ink": 5
+    },
+    {
+     "use": "drum-blob",
+     "with": {
+      "g": "g",
+      "at": "[50 + ((54) - 52) * size * long, 50 + drop + ((62) - 46) * size]",
+      "r": 2,
+      "color": 4,
+      "shine": 5
+     }
+    },
+    {
+     "op": "pen-area",
+     "grid": "g",
+     "pts": "[[50 + ((13) - 52) * size * long, 50 + drop + ((36) - 46) * size], [50 + ((25) - 52) * size * long, 50 + drop + ((27) - 46) * size], [50 + ((80) - 52) * size * long, 50 + drop + ((15) - 46) * size], [50 + ((72) - 52) * size * long, 50 + drop + ((25) - 46) * size]]",
+     "color": "shell[0]",
+     "ink": 5
+    },
+    {
+     "op": "pen-lit",
+     "grid": "g",
+     "pts": "[[50 + ((13) - 52) * size * long, 50 + drop + ((36) - 46) * size], [50 + ((72) - 52) * size * long, 50 + drop + ((25) - 46) * size], [50 + ((78) - 52) * size * long, 50 + drop + ((70) - 46) * size], [50 + ((15) - 52) * size * long, 50 + drop + ((57) - 46) * size]]",
+     "from": "50 + ((13) - 52) * size * long",
+     "to": "50 + ((84) - 52) * size * long",
+     "ramp": "shell",
+     "ink": 5
+    },
+    {
+     "op": "pen-area",
+     "grid": "g",
+     "pts": "[[50 + ((72) - 52) * size * long, 50 + drop + ((25) - 46) * size], [50 + ((80) - 52) * size * long, 50 + drop + ((15) - 46) * size], [50 + ((91) - 52) * size * long, 50 + drop + ((34) - 46) * size], [50 + ((91) - 52) * size * long, 50 + drop + ((56) - 46) * size], [50 + ((78) - 52) * size * long, 50 + drop + ((70) - 46) * size]]",
+     "color": "shell[2]",
+     "ink": 5
+    },
+    {
+     "op": "pen-area",
+     "grid": "g",
+     "pts": "[[50 + ((75.5) - 52) * size * long, 50 + drop + ((27) - 46) * size], [50 + ((80.5) - 52) * size * long, 50 + drop + ((21) - 46) * size], [50 + ((87.5) - 52) * size * long, 50 + drop + ((36) - 46) * size], [50 + ((87.5) - 52) * size * long, 50 + drop + ((54) - 46) * size], [50 + ((79.5) - 52) * size * long, 50 + drop + ((63) - 46) * size]]",
+     "color": 0,
+     "ink": "shell[1]"
+    },
+    {
+     "op": "pen-line",
+     "grid": "g",
+     "pts": "[[50 + ((18) - 52) * size * long, 50 + drop + ((39) - 46) * size], [50 + ((66) - 52) * size * long, 50 + drop + ((30) - 46) * size]]",
+     "width": 1,
+     "color": 5
+    },
+    {
+     "op": "pen-line",
+     "grid": "g",
+     "pts": "[[50 + ((18) - 52) * size * long, 50 + drop + ((52) - 46) * size], [50 + ((73) - 52) * size * long, 50 + drop + ((63) - 46) * size]]",
+     "width": 1,
+     "color": "shell[2]"
+    },
+    {
+     "let": {
+      "back": "16 * extra * (1 - hit)"
+     }
+    },
+    {
+     "use": "drum-stick",
+     "with": {
+      "g": "g",
+      "from": "[50 + ((6) - 52) * size * long, 50 + drop + ((8 - back) - 46) * size]",
+      "tip": "[50 + ((38 - back) - 52) * size * long, 50 + drop + ((29 - back) - 46) * size]"
+     }
+    }
+   ]
+  },
+  {
+   "if": "kind == 'clap'",
+   "then": [
+    {
+     "let": {
+      "apart": "6 * extra * (1 - hit)",
+      "turn": "0.62",
+      "raw": "[[-9, 22], [-12, 8], [-13, -8], [-13, -20], [-11.5, -23], [-9, -23.5], [-7.5, -21], [-7, -17], [-6.5, -27], [-4.5, -30], [-2, -30], [-0.8, -27], [-0.3, -21], [0.2, -30.5], [2, -33.5], [4.8, -33.5], [6.2, -30.5], [6.6, -22], [7.2, -28.5], [9, -31], [11.8, -30.5], [13, -27], [12.6, -8], [13.5, -9], [15.5, -14.5], [18, -15.5], [19.5, -13], [19, -5], [16, 5], [13, 12], [11, 16], [9, 22], [4, 23], [-4, 23]]"
+     }
+    },
+    {
+     "let": {
+      "skin": "[[[11, 4, 10], [5, 11, 4], [5, 5, 11]][min(int(tone * 3), 2)], [4, 10, 3]]"
+     }
+    },
+    {
+     "for": "pass",
+     "in": "[[false, 1], [true, -1]]",
+     "do": [
+      {
+       "let": {
+        "front": "pass[0]",
+        "dir": "pass[1]"
+       }
+      },
+      {
+       "let": {
+        "cx": "49 + dir * (7 * size + apart * 0.6)",
+        "cy": "52 + drop - dir * (3.5 * size + apart * 0.4)"
+       }
+      },
+      {
+       "let": {
+        "shape": "[]"
+       }
+      },
+      {
+       "for": "i",
+       "from": "0",
+       "to": "len(raw)",
+       "do": [
+        {
+         "let": {
+          "q": "raw[i]"
+         }
+        },
+        {
+         "let": {
+          "shape": "append(shape, !front && q[0] > 13 ? [13, max(q[1], -6) + 4] : q)"
+         }
+        }
+       ]
+      },
+      {
+       "use": "drum-turn",
+       "with": {
+        "pts": "shape",
+        "cx": "cx",
+        "cy": "cy",
+        "size": "size",
+        "turn": "turn"
+       },
+       "slot": "turned"
+      },
+      {
+       "let": {
+        "hand": "turned",
+        "lo": "100",
+        "hi": "0"
+       }
+      },
+      {
+       "for": "i",
+       "from": "0",
+       "to": "len(hand)",
+       "do": [
+        {
+         "let": {
+          "lo": "min(lo, hand[i][0])",
+          "hi": "max(hi, hand[i][0])"
+         }
+        }
+       ]
+      },
+      {
+       "let": {
+        "ramp": "front ? skin[0] : skin[1]"
+       }
+      },
+      {
+       "use": "drum-turn",
+       "with": {
+        "pts": "[[-10.5, 24], [10, 24], [12, 39], [-13, 39]]",
+        "cx": "cx",
+        "cy": "cy",
+        "size": "size",
+        "turn": "turn"
+       },
+       "slot": "turned"
+      },
+      {
+       "op": "pen-lit",
+       "grid": "g",
+       "pts": "turned",
+       "from": "lo",
+       "to": "hi",
+       "ramp": "shell",
+       "ink": 5
+      },
+      {
+       "use": "drum-turn",
+       "with": {
+        "pts": "[[-10, 21], [9.5, 21], [10, 26], [-10.5, 26]]",
+        "cx": "cx",
+        "cy": "cy",
+        "size": "size",
+        "turn": "turn"
+       },
+       "slot": "turned"
+      },
+      {
+       "op": "pen-area",
+       "grid": "g",
+       "pts": "turned",
+       "color": "ramp[1]",
+       "ink": 5
+      },
+      {
+       "if": "front",
+       "then": [
+        {
+         "let": {
+          "around": "append(shape, shape[0])"
+         }
+        },
+        {
+         "for": "shift",
+         "in": "[[1.6, 0], [-1.6, 0], [0, 1.6], [0, -1.6], [2.4, 0], [0.8, -0.8]]",
+         "do": [
+          {
+           "use": "drum-turn",
+           "with": {
+            "pts": "around",
+            "cx": "cx",
+            "cy": "cy",
+            "size": "size",
+            "turn": "turn"
+           },
+           "slot": "turned"
+          },
+          {
+           "let": {
+            "moved": "[]"
+           }
+          },
+          {
+           "for": "i",
+           "from": "0",
+           "to": "len(turned)",
+           "do": [
+            {
+             "let": {
+              "moved": "append(moved, [turned[i][0] + shift[0], turned[i][1] + shift[1]])"
+             }
+            }
+           ]
+          },
+          {
+           "op": "pen-line",
+           "grid": "g",
+           "pts": "moved",
+           "width": 1,
+           "color": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "pen-lit",
+       "grid": "g",
+       "pts": "hand",
+       "from": "lo",
+       "to": "hi",
+       "ramp": "ramp",
+       "ink": 5
+      },
+      {
+       "for": "pair",
+       "in": "[[[-7, -17], [-7, -4]], [[-0.3, -21], [-0.3, -5]], [[6.6, -22], [6.4, -6]]]",
+       "do": [
+        {
+         "use": "drum-turn",
+         "with": {
+          "pts": "pair",
+          "cx": "cx",
+          "cy": "cy",
+          "size": "size",
+          "turn": "turn"
+         },
+         "slot": "turned"
+        },
+        {
+         "op": "pen-line",
+         "grid": "g",
+         "pts": "turned",
+         "width": 1,
+         "color": 10
+        }
+       ]
+      },
+      {
+       "use": "drum-turn",
+       "with": {
+        "pts": "[[12.6, -8], [9, 3], [3, 9]]",
+        "cx": "cx",
+        "cy": "cy",
+        "size": "size",
+        "turn": "turn"
+       },
+       "slot": "turned"
+      },
+      {
+       "op": "pen-line",
+       "grid": "g",
+       "pts": "turned",
+       "width": 1,
+       "color": 10
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

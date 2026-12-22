@@ -1,0 +1,13 @@
+{
+ "id": "cloud-ink",
+ "helper": true,
+ "define": {
+  "gap": "abs(u - lane.head)",
+  "inside": "min(gap, 1.0 - gap) <= clamp(lane.window, 0.0, 1.0) / 2.0",
+  "ramp": "inside && lane.active ? [12, 12, 7, 7, 6, 6, 15] : [8, 2, 9, 3, 10, 4, 11, 5, 15]",
+  "dim": "lane.active ? 1.0 : inside ? 0.8 : 0.55",
+  "lit": "min(clamp(shade, 0.0, 1.0) * dim + light * 0.8, 1.0)"
+ },
+ "body": [],
+ "slot": "light > 0.75 ? 15 : light > 0.4 && lane.active ? 15 : ramp[round(lit * (len(ramp) - 1))]"
+}

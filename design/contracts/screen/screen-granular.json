@@ -1,0 +1,213 @@
+{
+  "id": "screen-granular",
+  "level": "screen",
+  "version": 3,
+  "status": "checked",
+  "summary": "The source cloud with the voice's figures and grains over a page of grain knobs, the four voices and the pages.",
+  "use_when": "shaping a grain voice",
+  "bounds": "screen",
+  "inputs": {
+    "header": {
+      "type": "record",
+      "optional": true,
+      "note": "a HeaderContent; absent when the header is drawn by someone else"
+    },
+    "cloud": {
+      "type": "record",
+      "note": "a CloudReadout: the upper half"
+    },
+    "deck": {
+      "type": "record",
+      "note": "a GrainDeck: a page of knobs, the voices and the pages"
+    },
+    "hints": {
+      "type": "list",
+      "of": "record",
+      "note": "control and action pairs, in device names"
+    },
+    "time": {
+      "type": "number",
+      "note": "seconds; turns the hint pages"
+    }
+  },
+  "colours": [
+    "canvas"
+  ],
+  "composes": [
+    "header-content",
+    "cloud-readout",
+    "grain-deck",
+    "hint-bar",
+    "rect"
+  ],
+  "regions": [
+    {
+      "name": "header",
+      "height": 46,
+      "holds": [
+        "header",
+        "header-content"
+      ]
+    },
+    {
+      "name": "cloud",
+      "holds": [
+        "cloud-readout"
+      ]
+    },
+    {
+      "name": "deck",
+      "holds": [
+        "grain-deck"
+      ]
+    },
+    {
+      "name": "footer",
+      "height": 22,
+      "holds": [
+        "hint-bar"
+      ]
+    }
+  ],
+  "size": {
+    "screen": [
+      640,
+      480
+    ],
+    "also": [
+      720,
+      720
+    ],
+    "margin": [
+      8,
+      4
+    ],
+    "cloud_height": 222,
+    "gap": 6
+  },
+  "source": "crates/deck-ui/src/widgets/screen_granular.rs#ScreenGranular",
+  "records": {
+    "HeaderContent": {
+      "source": "crates/deck-ui/src/widgets/header_content.rs",
+      "fields": {
+        "names": {
+          "type": "list",
+          "of": "string"
+        },
+        "active": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "number"
+        },
+        "path": {
+          "type": "list",
+          "of": "string"
+        },
+        "roll": {
+          "type": "number"
+        },
+        "filter_tip": {
+          "type": "string",
+          "optional": true
+        },
+        "freeze": {
+          "type": "boolean"
+        },
+        "controller": {
+          "type": "boolean",
+          "optional": true
+        },
+        "record": {
+          "type": "boolean",
+          "optional": true
+        },
+        "transport": {
+          "type": "string"
+        },
+        "tempo": {
+          "type": "string"
+        },
+        "pattern": {
+          "type": "string"
+        },
+        "keys": {
+          "type": "list",
+          "of": "string"
+        }
+      }
+    },
+    "CloudReadout": {
+      "source": "crates/deck-ui/src/widgets/cloud_readout.rs",
+      "fields": {
+        "title": {
+          "type": "string"
+        },
+        "lanes": {
+          "type": "list",
+          "of": "record"
+        },
+        "yaw": {
+          "type": "number"
+        },
+        "tilt": {
+          "type": "number"
+        },
+        "harmonics": {
+          "type": "boolean"
+        },
+        "energy": {
+          "type": "number",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "time": {
+          "type": "number"
+        },
+        "figures": {
+          "type": "list",
+          "of": "list"
+        },
+        "trail_title": {
+          "type": "string"
+        },
+        "strokes": {
+          "type": "list",
+          "of": "record"
+        }
+      }
+    },
+    "GrainDeck": {
+      "source": "crates/deck-ui/src/widgets/grain_deck.rs",
+      "fields": {
+        "title": {
+          "type": "string"
+        },
+        "switches": {
+          "type": "list",
+          "of": "record"
+        },
+        "knobs": {
+          "type": "list",
+          "of": "record"
+        },
+        "voices": {
+          "type": "list",
+          "of": "record"
+        },
+        "pages": {
+          "type": "list",
+          "of": "string"
+        },
+        "page": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  "rules": [
+    "the deck takes 216 px at most, gap included; the cloud panel takes the rest and is 222 px at least"
+  ]
+}

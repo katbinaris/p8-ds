@@ -1,0 +1,44 @@
+{
+  "id": "key-cap",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "Button name in a raised cap.",
+  "use_when": "naming a control inline",
+  "source": "crates/deck-ui/src/widgets/status_bar.rs#key_cap",
+  "bounds": "point",
+  "inputs": {
+    "x": {
+      "type": "integer"
+    },
+    "y": {
+      "type": "integer"
+    },
+    "legend": {
+      "type": "string"
+    },
+    "lit": {
+      "type": "boolean"
+    }
+  },
+  "colours": [
+    "canvas",
+    "label",
+    "value",
+    "accent",
+    "trail"
+  ],
+  "composes": [
+    "soft-rect",
+    "text"
+  ],
+  "states": [
+    "rest",
+    "lit"
+  ],
+  "size": {
+    "height": 14,
+    "min_width": 13
+  },
+  "returns": "width used"
+}

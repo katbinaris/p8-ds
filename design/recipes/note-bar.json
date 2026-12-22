@@ -1,0 +1,205 @@
+{
+ "id": "note-bar",
+ "define": {
+  "chip_h": "t.tall_h + 8",
+  "held_at": "tall_width(held_label) + 22"
+ },
+ "body": [
+  {
+   "use": "label",
+   "with": {
+    "text": "held_label",
+    "size": "'tall'",
+    "align": "'left'",
+    "color": "11",
+    "rect": "rect(rect.x + 2, rect.y + 4, tall_width(held_label), t.tall_h)"
+   }
+  },
+  {
+   "let": {
+    "step": "min(div(rect.w - held_at, max(len(held), 1)), 108)"
+   }
+  },
+  {
+   "for": "i",
+   "from": "0",
+   "to": "len(held)",
+   "do": [
+    {
+     "let": {
+      "note": "held[i]",
+      "x": "rect.x + held_at + i * step",
+      "w": "step - 6"
+     }
+    },
+    {
+     "use": "frame",
+     "with": {
+      "rect": "rect(x, rect.y, w, chip_h)",
+      "ground": "2",
+      "ring": "null",
+      "radius": "t.radius",
+      "ring_w": "1",
+      "shadow": "null"
+     }
+    },
+    {
+     "use": "label",
+     "with": {
+      "text": "note.name",
+      "size": "'tall'",
+      "align": "'left'",
+      "color": "5",
+      "rect": "rect(x + 4, rect.y + div(chip_h - t.tall_h, 2), tall_width(note.name), t.tall_h)"
+     }
+    },
+    {
+     "let": {
+      "from": "x + 8 + tall_width(note.name)"
+     }
+    },
+    {
+     "let": {
+      "width": "x + w - 4 - from"
+     }
+    },
+    {
+     "if": "width > 3",
+     "then": [
+      {
+       "use": "track-bar",
+       "with": {
+        "rect": "rect(from, rect.y + div(chip_h - 6, 2), width, 6)",
+        "track": "3",
+        "fill": "6",
+        "fraction": "note.level",
+        "span": "null"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "let": {
+    "px": "rect.x",
+    "py": "rect.y + chip_h + 8",
+    "pw": "rect.w",
+    "ph": "rect.h - chip_h - 8"
+   }
+  },
+  {
+   "use": "frame",
+   "with": {
+    "rect": "rect(px, py, pw, ph)",
+    "ground": "8",
+    "ring": "null",
+    "radius": "t.radius",
+    "ring_w": "1",
+    "shadow": "null"
+   }
+  },
+  {
+   "let": {
+    "count": "max(beats, 1)"
+   }
+  },
+  {
+   "for": "beat",
+   "from": "0",
+   "to": "count",
+   "do": [
+    {
+     "let": {
+      "x": "px + div(beat * pw, count)"
+     }
+    },
+    {
+     "if": "beat > 0",
+     "then": [
+      {
+       "op": "rect",
+       "rect": [
+        "x",
+        "py",
+        "1",
+        "ph"
+       ],
+       "color": "3"
+      }
+     ]
+    },
+    {
+     "let": {
+      "number": "str(beat + 1)"
+     }
+    },
+    {
+     "use": "label",
+     "with": {
+      "text": "number",
+      "size": "'small'",
+      "align": "'left'",
+      "color": "10",
+      "rect": "rect(x + 4, py + 3, text_width(number), t.glyph_h)"
+     }
+    }
+   ]
+  },
+  {
+   "if": "len(notes) == 0",
+   "then": [
+    {
+     "use": "label",
+     "with": {
+      "text": "empty",
+      "size": "'tall'",
+      "align": "'left'",
+      "color": "4",
+      "rect": "rect(px + div(pw - tall_width(empty), 2), py + div(ph, 2) - div(t.tall_h, 2), tall_width(empty), t.tall_h)"
+     }
+    }
+   ]
+  },
+  {
+   "let": {
+    "travel": "max(ph - 20 - t.glyph_h - 13, 0)"
+   }
+  },
+  {
+   "for": "note",
+   "in": "notes",
+   "do": [
+    {
+     "let": {
+      "x": "px + 2 + int(clamp(note.start, 0, 1) * pw)"
+     }
+    },
+    {
+     "let": {
+      "w": "min(max(int(note.length * pw) - 1, 3), px + pw - x - 2)"
+     }
+    },
+    {
+     "if": "w > 0",
+     "then": [
+      {
+       "let": {
+        "bottom": "py + ph - 6 - int(clamp(note.height, 0, 1) * travel)",
+        "h": "6 + int(clamp(note.level, 0, 1) * 14)"
+       }
+      },
+      {
+       "use": "note-dash",
+       "with": {
+        "rect": "rect(x, bottom - h, w, h)",
+        "focused": "note.lit",
+        "soft": "true"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

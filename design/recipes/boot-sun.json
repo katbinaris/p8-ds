@@ -1,0 +1,127 @@
+{
+ "id": "boot-sun",
+ "helper": true,
+ "body": [
+  {
+   "let": {
+    "low_t": "1 - min(time / 0.45, 1)"
+   }
+  },
+  {
+   "let": {
+    "centre": "76 + int(low_t * low_t * 30)"
+   }
+  },
+  {
+   "for": "h",
+   "in": "[[17, 12, 4], [10, 7, 4], [4, 7, 9]]",
+   "do": [
+    {
+     "sheet": "halo",
+     "do": [
+      {
+       "op": "cell-ellipse",
+       "at": [
+        80,
+        "centre"
+       ],
+       "r": [
+        "34 + h[0]",
+        "34 + h[0]"
+       ],
+       "color": "h[1]"
+      },
+      {
+       "op": "rect",
+       "rect": [
+        0,
+        76,
+        160,
+        44
+       ],
+       "color": 255
+      }
+     ]
+    },
+    {
+     "op": "cell-lay",
+     "source": "halo",
+     "at": [
+      0,
+      0
+     ],
+     "tint": "h[1]",
+     "level": "h[2]"
+    }
+   ]
+  },
+  {
+   "for": "y",
+   "from": "centre - 34",
+   "to": 76,
+   "do": [
+    {
+     "let": {
+      "dy": "centre - y"
+     }
+    },
+    {
+     "let": {
+      "half": "int(sqrt(34 * 34 - dy * dy))",
+      "low": "y - 56"
+     }
+    },
+    {
+     "if": "low >= 0 && mod(low + 24 - mod(int(time * 8), 6), 6) < 1 + div(low, 8)",
+     "then": [
+      {
+       "op": "rect",
+       "rect": [
+        "80 - half",
+        "y",
+        "half * 2",
+        1
+       ],
+       "color": 8
+      }
+     ],
+     "else": [
+      {
+       "let": {
+        "down": "(y - (centre - 34)) / 34"
+       }
+      },
+      {
+       "for": "x",
+       "from": "80 - half",
+       "to": "80 + half",
+       "do": [
+        {
+         "let": {
+          "even": "mod(x + y, 2) == 0"
+         }
+        },
+        {
+         "let": {
+          "v": "down + (even ? 0.04 : -0.04)",
+          "limb": "half > 0 && x - 80 > div(half * 7, 10) && even"
+         }
+        },
+        {
+         "op": "rect",
+         "rect": [
+          "x",
+          "y",
+          1,
+          1
+         ],
+         "color": "v < 0.22 ? (limb ? 15 : 5) : v < 0.40 ? (limb ? 6 : 15) : v < 0.68 ? (limb ? 7 : 6) : (limb ? 12 : 7)"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

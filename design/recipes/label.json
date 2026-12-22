@@ -1,0 +1,12 @@
+{
+  "id": "label",
+  "define": {
+    "width": "size == 'small' ? text_width(text) : size == 'tall' ? tall_width(text) : text_width(text) * size",
+    "height": "size == 'small' ? t.glyph_h : size == 'tall' ? t.tall_h : t.glyph_h * size",
+    "x": "align == 'left' ? rect.x : align == 'centre' ? rect.x + div(rect.w - width, 2) : rect.x + rect.w - width",
+    "y": "rect.y + div(rect.h - height, 2)"
+  },
+  "body": [
+    {"if": "size == 'small'", "then": [{"op": "text", "at": ["x", "y"], "text": "text", "color": "color"}], "else": [{"if": "size == 'tall'", "then": [{"op": "text-tall", "at": ["x", "y"], "text": "text", "color": "color"}], "else": [{"op": "text-scaled", "at": ["x", "y"], "text": "text", "color": "color", "scale": "size"}]}]}
+  ]
+}

@@ -1,0 +1,589 @@
+{
+ "id": "pixel-cloud",
+ "body": [
+  {
+   "if": "len(lanes) > 0 && rect.w >= 80 && rect.h >= 60",
+   "then": [
+    {
+     "use": "cloud-fit",
+     "with": {
+      "yaw": "yaw",
+      "tilt": "tilt",
+      "rect": "rect"
+     },
+     "slot": "view"
+    },
+    {
+     "let": {
+      "count": "len(lanes)",
+      "width": "1.0 / count",
+      "depths": "[]"
+     }
+    },
+    {
+     "for": "i",
+     "from": "0",
+     "to": "11",
+     "do": [
+      {
+       "use": "cloud-point",
+       "with": {
+        "view": "view",
+        "u": "i / 10.0",
+        "w": "0.0",
+        "h": "0.0"
+       },
+       "slot": "a"
+      },
+      {
+       "use": "cloud-point",
+       "with": {
+        "view": "view",
+        "u": "i / 10.0",
+        "w": "1.0",
+        "h": "0.0"
+       },
+       "slot": "b"
+      },
+      {
+       "op": "line",
+       "from": "[int(a[0]), int(a[1])]",
+       "to": "[int(b[0]), int(b[1])]",
+       "color": 8
+      }
+     ]
+    },
+    {
+     "for": "i",
+     "from": "0",
+     "to": "count + 1",
+     "do": [
+      {
+       "use": "cloud-point",
+       "with": {
+        "view": "view",
+        "u": "0.0",
+        "w": "i * width",
+        "h": "0.0"
+       },
+       "slot": "a"
+      },
+      {
+       "use": "cloud-point",
+       "with": {
+        "view": "view",
+        "u": "1.0",
+        "w": "i * width",
+        "h": "0.0"
+       },
+       "slot": "b"
+      },
+      {
+       "op": "line",
+       "from": "[int(a[0]), int(a[1])]",
+       "to": "[int(b[0]), int(b[1])]",
+       "color": 9
+      }
+     ]
+    },
+    {
+     "for": "i",
+     "from": "0",
+     "to": "count",
+     "do": [
+      {
+       "use": "cloud-depth",
+       "with": {
+        "view": "view",
+        "u": "0.5",
+        "w": "(i + 0.5) * width"
+       },
+       "slot": "far"
+      },
+      {
+       "push": "depths",
+       "item": "far"
+      }
+     ]
+    },
+    {
+     "let": {
+      "by_depth": "order(depths)"
+     }
+    },
+    {
+     "for": "i",
+     "in": "by_depth",
+     "do": [
+      {
+       "let": {
+        "lane": "lanes[i]",
+        "mid": "(i + 0.5) * width"
+       }
+      },
+      {
+       "use": "cloud-bins",
+       "with": {
+        "marks": "lane.marks",
+        "travel": "lane.travel",
+        "secs": "lane.travel_secs"
+       },
+       "slot": "bins"
+      },
+      {
+       "if": "harmonics",
+       "then": [
+        {
+         "let": {
+          "dots": "[]"
+         }
+        },
+        {
+         "let": {
+          "per": "max(div(lane.rows, 6), 1)"
+         }
+        },
+        {
+         "for": "band",
+         "from": "0",
+         "to": "6",
+         "do": [
+          {
+           "let": {
+            "upto": "max(lane.rows - band * per, 0)",
+            "w": "mid + ((band + 0.5) / 6.0 - 0.5) * width * 0.8"
+           }
+          },
+          {
+           "let": {
+            "from_row": "max(upto - per, 0)"
+           }
+          },
+          {
+           "for": "c",
+           "from": "0",
+           "to": "126",
+           "do": [
+            {
+             "let": {
+              "u": "c / 125.0"
+             }
+            },
+            {
+             "let": {
+              "b": "min(int(u * 192.0), 191)"
+             }
+            },
+            {
+             "use": "cloud-rows",
+             "with": {
+              "lane": "lane",
+              "u": "u",
+              "first": "from_row",
+              "last": "upto"
+             },
+             "slot": "sum"
+            },
+            {
+             "let": {
+              "wave": "1.0 + 0.12 * sin(u * 17.0 - time * 4.0 + band)",
+              "ends": "min(min(0.25 + u * 6.0, 0.25 + (1.0 - u) * 6.0), 1.0)"
+             }
+            },
+            {
+             "let": {
+              "top": "sum / per * wave * (1.0 + bins[0][b] * 0.5) * (38.0 + 14.0 * clamp(energy, 0.0, 1.0)) * ends"
+             }
+            },
+            {
+             "let": {
+              "h": "0.0"
+             }
+            },
+            {
+             "for": "k",
+             "from": "0",
+             "to": "400",
+             "do": [
+              {
+               "break_if": "h > top"
+              },
+              {
+               "let": {
+                "part": "h / max(top, 1.0)",
+                "cap": "h + 4.0 > top"
+               }
+              },
+              {
+               "if": "cap || noise3(c, band, int(h)) <= 0.25 + part * 0.7",
+               "then": [
+                {
+                 "let": {
+                  "shade": "cap ? 0.5 + top / 110.0 : part * part * 0.5"
+                 }
+                },
+                {
+                 "use": "cloud-point",
+                 "with": {
+                  "view": "view",
+                  "u": "u",
+                  "w": "w",
+                  "h": "h"
+                 },
+                 "slot": "q"
+                },
+                {
+                 "use": "cloud-depth",
+                 "with": {
+                  "view": "view",
+                  "u": "u",
+                  "w": "w"
+                 },
+                 "slot": "far"
+                },
+                {
+                 "use": "cloud-ink",
+                 "with": {
+                  "lane": "lane",
+                  "u": "u",
+                  "shade": "shade",
+                  "light": "bins[1][b]"
+                 },
+                 "slot": "ink"
+                },
+                {
+                 "push": "dots",
+                 "item": "[far, q[0], q[1], ink]"
+                }
+               ]
+              },
+              {
+               "let": {
+                "h": "h + 4.0"
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "for": "dot",
+         "in": "sorted(dots)",
+         "do": [
+          {
+           "use": "cloud-dot",
+           "with": {
+            "area": "rect",
+            "x": "dot[1]",
+            "y": "dot[2]",
+            "color": "dot[3]"
+           }
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "let": {
+          "cols": "div(rect.w, 4) + 2",
+          "rows": "div(rect.h, 4) + 2"
+         }
+        },
+        {
+         "let": {
+          "dens": "zeros(cols * rows)",
+          "last": "zeros(cols * rows)",
+          "lit": "zeros(cols * rows)",
+          "swell": "0.9 + 0.3 * clamp(energy, 0.0, 1.0)",
+          "sizes": "[]",
+          "sins": "[]",
+          "coss": "[]"
+         }
+        },
+        {
+         "for": "s",
+         "from": "0",
+         "to": "128",
+         "do": [
+          {
+           "let": {
+            "u": "(s + 0.5) / 128.0"
+           }
+          },
+          {
+           "use": "cloud-rows",
+           "with": {
+            "lane": "lane",
+            "u": "u",
+            "first": "0",
+            "last": "lane.rows"
+           },
+           "slot": "sum"
+          },
+          {
+           "let": {
+            "wobble": "1.0 + 0.22 * sin(u * 9.0 + 1.0) * sin(u * 3.3) + 0.14 * sin(u * 23.0 + time * 0.7)",
+            "ends": "min(min(0.25 + u * 6.0, 0.25 + (1.0 - u) * 6.0), 1.0)",
+            "turn": "sin(time * 0.5 + u * 5.0) * 0.6"
+           }
+          },
+          {
+           "push": "sizes",
+           "item": "clamp(pow(sum / max(lane.rows, 1), 1.4) * 1.6 * wobble * swell, 0.08, 1.0) * ends"
+          },
+          {
+           "push": "sins",
+           "item": "sin(turn)"
+          },
+          {
+           "push": "coss",
+           "item": "cos(turn)"
+          }
+         ]
+        },
+        {
+         "for": "p",
+         "from": "0",
+         "to": "4500",
+         "do": [
+          {
+           "let": {
+            "angle": "noise3(p, 2, i) * 6.2831855",
+            "u": "noise3(p, 1, i)",
+            "core": "pow(noise3(p, 3, i), 0.85) * (noise3(p, 4, i) > 0.94 ? 1.5 : 1.0)"
+           }
+          },
+          {
+           "let": {
+            "s": "min(int(u * 128.0), 127)",
+            "b": "min(int(u * 192.0), 191)"
+           }
+          },
+          {
+           "let": {
+            "radius": "core * (1.0 + bins[0][b])"
+           }
+          },
+          {
+           "let": {
+            "across": "(cos(angle) * coss[s] - sin(angle) * sins[s]) * radius * sizes[s]",
+            "up": "(sin(angle) * coss[s] + cos(angle) * sins[s]) * radius * sizes[s]"
+           }
+          },
+          {
+           "use": "cloud-point",
+           "with": {
+            "view": "view",
+            "u": "u",
+            "w": "mid + across * 0.68 * width",
+            "h": "34.0 + up * 48.0"
+           },
+           "slot": "q"
+          },
+          {
+           "let": {
+            "cx": "div(int(q[0]) - rect.x, 4)",
+            "cy": "div(int(q[1]) - rect.y, 4)"
+           }
+          },
+          {
+           "if": "cx >= 0 && cy >= 0 && cx < cols && cy < rows",
+           "then": [
+            {
+             "let": {
+              "n": "cy * cols + cx"
+             }
+            },
+            {
+             "put": "dens",
+             "at": "n",
+             "to": "dens[n] + max(1.1 - core * 0.7, 0.12) * 0.13"
+            },
+            {
+             "put": "last",
+             "at": "n",
+             "to": "u"
+            },
+            {
+             "put": "lit",
+             "at": "n",
+             "to": "max(lit[n], bins[1][b])"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "for": "n",
+         "from": "0",
+         "to": "cols * rows",
+         "do": [
+          {
+           "if": "dens[n] > 0.0",
+           "then": [
+            {
+             "let": {
+              "cx": "mod(n, cols)",
+              "cy": "div(n, cols)"
+             }
+            },
+            {
+             "let": {
+              "grain": "(noise3(cx, cy, 7) - 0.5) * 0.18"
+             }
+            },
+            {
+             "use": "cloud-ink",
+             "with": {
+              "lane": "lane",
+              "u": "last[n]",
+              "shade": "pow(dens[n], 0.8) * 0.7 + grain",
+              "light": "lit[n]"
+             },
+             "slot": "ink"
+            },
+            {
+             "use": "cloud-dot",
+             "with": {
+              "area": "rect",
+              "x": "rect.x + cx * 4 + 1",
+              "y": "rect.y + cy * 4 + 1",
+              "color": "ink"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "for": "i",
+     "in": "by_depth",
+     "do": [
+      {
+       "let": {
+        "lane": "lanes[i]",
+        "mid": "(i + 0.5) * width"
+       }
+      },
+      {
+       "let": {
+        "color": "lane.active ? 6 : 10",
+        "a": "mid - width / 2.0",
+        "b": "mid + width / 2.0",
+        "head": "clamp(lane.head, 0.0, 1.0)"
+       }
+      },
+      {
+       "let": {
+        "ws": "[a, a, b, b, a]",
+        "hs": "[0.0, 58.0, 58.0, 0.0, 0.0]",
+        "corners": "[]"
+       }
+      },
+      {
+       "for": "k",
+       "from": "0",
+       "to": "5",
+       "do": [
+        {
+         "use": "cloud-point",
+         "with": {
+          "view": "view",
+          "u": "head",
+          "w": "ws[k]",
+          "h": "hs[k]"
+         },
+         "slot": "q"
+        },
+        {
+         "push": "corners",
+         "item": "q"
+        }
+       ]
+      },
+      {
+       "for": "k",
+       "from": "0",
+       "to": "4",
+       "do": [
+        {
+         "let": {
+          "from_": "corners[k]",
+          "to_": "corners[k + 1]"
+         }
+        },
+        {
+         "let": {
+          "steps": "int(max(ceil(hypot(to_[0] - from_[0], to_[1] - from_[1]) / 3.0), 1.0))"
+         }
+        },
+        {
+         "for": "s",
+         "from": "0",
+         "to": "steps + 1",
+         "do": [
+          {
+           "let": {
+            "t": "s / steps"
+           }
+          },
+          {
+           "op": "rect",
+           "rect": [
+            "round(from_[0] + (to_[0] - from_[0]) * t)",
+            "round(from_[1] + (to_[1] - from_[1]) * t)",
+            1,
+            1
+           ],
+           "color": "color"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "use": "cloud-point",
+       "with": {
+        "view": "view",
+        "u": "0.0",
+        "w": "mid",
+        "h": "0.0"
+       },
+       "slot": "left"
+      },
+      {
+       "use": "cloud-point",
+       "with": {
+        "view": "view",
+        "u": "1.0",
+        "w": "mid",
+        "h": "0.0"
+       },
+       "slot": "right"
+      },
+      {
+       "let": {
+        "end": "left[0] < right[0] ? left : right"
+       }
+      },
+      {
+       "op": "text",
+       "at": [
+        "int(end[0]) - 30",
+        "int(end[1]) - 3"
+       ],
+       "text": "lane.label",
+       "color": "lane.active ? 6 : 4"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

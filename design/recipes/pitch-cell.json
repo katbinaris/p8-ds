@@ -1,0 +1,7 @@
+{
+  "id": "pitch-cell",
+  "body": [
+    {"let": {"shade": "playing ? 3 : dark ? 1 : alternate ? 8 : 2"}},
+    {"if": "div == 1", "then": [{"op": "soft-rect", "rect": ["rect.x", "rect.y", "rect.w", "rect.h"], "color": "shade"}], "else": [{"let": {"w": "div(rect.w + t.gap + 1, div)"}}, {"for": "i", "from": "0", "to": "div", "do": [{"op": "rect", "rect": ["rect.x + i * w", "rect.y", "w - (i == div - 1 ? t.gap + 1 : 1)", "rect.h"], "color": "dark && !playing ? 1 : max(shade, 2)"}]}]}
+  ]
+}

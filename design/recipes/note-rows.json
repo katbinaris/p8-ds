@@ -1,0 +1,8 @@
+{
+  "id": "note-rows",
+  "body": [
+    {"let": {"cw": "div(rect.w - t.row_name_w, cols)"}},
+    {"let": {"row_h": "div(rect.h, rows)"}},
+    {"for": "strip", "in": "strips", "do": [{"let": {"sx": "rect.x + t.row_name_w + 1"}}, {"let": {"sy": "rect.y + strip.row * row_h + 1"}}, {"let": {"sw": "cols * cw - 2"}}, {"let": {"sh": "row_h - 2"}}, {"use": "frame", "with": {"rect": "rect(sx, sy, sw, sh)", "ground": "1", "ring": "strip.focused ? 6 : 3", "radius": "t.radius", "ring_w": "1", "shadow": "null"}}, {"for": "beat", "from": "1", "to": "div(cols, 4)", "do": [{"op": "rect", "rect": ["rect.x + t.row_name_w + beat * 4 * cw", "sy + 1", "1", "sh - 2"], "color": "3"}]}, {"if": "playhead != null", "then": [{"op": "rect", "rect": ["rect.x + t.row_name_w + playhead * cw", "sy + 1", "2", "sh - 2"], "color": "6"}]}, {"let": {"none": "len(strip.notes) == 0"}}, {"let": {"low": "none ? 0 : 999"}}, {"let": {"high": "none ? 0 : 0 - 999"}}, {"for": "n", "in": "strip.notes", "do": [{"let": {"low": "min(low, n.pitch)"}}, {"let": {"high": "max(high, n.pitch)"}}]}, {"let": {"span": "max(high - low, 12)"}}, {"for": "n", "in": "strip.notes", "do": [{"let": {"x": "sx + n.step * cw + 2"}}, {"use": "note-dash", "with": {"rect": "rect(x, sy + sh - 5 - div((n.pitch - low) * (sh - 8), span), min(n.length * cw - 4, sx + sw - x - 1), 3)", "focused": "strip.focused", "soft": "false"}}]}]}
+  ]
+}

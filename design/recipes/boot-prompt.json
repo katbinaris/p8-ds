@@ -1,0 +1,50 @@
+{
+ "id": "boot-prompt",
+ "helper": true,
+ "body": [
+  {
+   "sheet": "words",
+   "do": [
+    {
+     "op": "text-scaled",
+     "at": [
+      "div(160 - (11 * 6 - 1), 2)",
+      100
+     ],
+     "text": "'PRESS START'",
+     "color": 5,
+     "scale": 1
+    }
+   ]
+  },
+  {
+   "op": "cell-lay",
+   "source": "words",
+   "at": [
+    1,
+    2
+   ],
+   "tint": 0,
+   "level": 16
+  },
+  {
+   "op": "cell-lay",
+   "source": "words",
+   "at": [
+    2,
+    2
+   ],
+   "tint": 0,
+   "level": 16
+  },
+  {
+   "op": "cell-rimmed",
+   "source": "words",
+   "at": [
+    0,
+    0
+   ],
+   "rim": 0
+  }
+ ]
+}

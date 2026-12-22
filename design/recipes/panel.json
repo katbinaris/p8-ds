@@ -1,0 +1,16 @@
+{
+  "id": "panel",
+  "define": {
+    "large": "tall_width(title) + 16 <= rect.w",
+    "width": "large ? tall_width(title) : text_width(title)",
+    "face": "active ? 5 : 2",
+    "ink": "active ? 0 : 11"
+  },
+  "slot": "[rect.x + 5, rect.y + t.tall_h + 6, max(rect.w - 10, 0), max(rect.h - t.tall_h - 11, 0)]",
+  "body": [
+    { "op": "rect", "rect": ["rect.x", "rect.y", "rect.w", "rect.h"], "color": "0" },
+    {"use": "frame", "with": {"rect": "rect", "ground": "null", "ring": "active ? 4 : 3", "radius": "t.radius + 2", "ring_w": "t.ring_w", "shadow": "null"}},
+    {"use": "frame", "with": {"rect": "rect(rect.x, rect.y, min(width + 16, rect.w), t.tall_h + 4)", "ground": "face", "ring": "null", "radius": "t.radius", "ring_w": "1", "shadow": "null"}},
+    {"use": "label", "with": {"text": "title", "size": "large ? 'tall' : 'small'", "align": "'left'", "color": "ink", "rect": "rect(rect.x + 8, rect.y, width, t.tall_h + 4)"}}
+  ]
+}

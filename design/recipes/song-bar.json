@@ -1,0 +1,68 @@
+{
+ "id": "song-bar",
+ "body": [
+  {
+   "let": {
+    "face": "cursor_row != null ? 6 : playing ? 5 : used ? 2 : 8",
+    "step_w": "div(rect.w - 8, max(steps, 1))",
+    "done": "playing ? min(int(progress * steps) + 1, steps) : 0"
+   }
+  },
+  {
+   "use": "frame",
+   "with": {
+    "rect": "rect(rect.x + 1, rect.y, rect.w - 3 - t.gap, 20)",
+    "ground": "face",
+    "ring": "null",
+    "radius": "t.radius",
+    "ring_w": "1",
+    "shadow": "null"
+   }
+  },
+  {
+   "use": "label",
+   "with": {
+    "text": "name",
+    "size": "'tall'",
+    "align": "'centre'",
+    "color": "face == 5 || face == 6 ? 0 : used ? 5 : 10",
+    "rect": "rect(rect.x, rect.y, rect.w, 20)"
+   }
+  },
+  {
+   "for": "n",
+   "from": "0",
+   "to": "len(cells)",
+   "do": [
+    {
+     "let": {
+      "at": "rect(rect.x + 1, rect.y + 24 + n * 23, rect.w - 3 - t.gap, 23 - 2 - t.gap)"
+     }
+    },
+    {
+     "use": "bar-cell",
+     "with": {
+      "rect": "at",
+      "face": "!used ? 8 : cells[n] == 0 ? 2 : inside_loop ? 5 : 10",
+      "marks": "cells[n] != 0 ? cells[n] : null",
+      "steps": "steps",
+      "step_w": "step_w",
+      "done": "done"
+     }
+    },
+    {
+     "if": "cursor_row == n",
+     "then": [
+      {
+       "use": "focus-ring",
+       "with": {
+        "rect": "at",
+        "color": "6"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

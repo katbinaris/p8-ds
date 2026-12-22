@@ -1,0 +1,257 @@
+{
+  "id": "screen-drums",
+  "level": "screen",
+  "version": 4,
+  "status": "checked",
+  "summary": "Drum row, the chosen drum large, and its knobs.",
+  "use_when": "choosing a drum and shaping its sound",
+  "bounds": "screen",
+  "inputs": {
+    "header": {
+      "type": "record",
+      "optional": true,
+      "note": "a HeaderContent; absent when the header is drawn by someone else"
+    },
+    "drums": {
+      "type": "list",
+      "of": "record",
+      "note": "name and kind of each drum, eight in the row"
+    },
+    "chosen": {
+      "type": "integer",
+      "note": "the drum framed in the row"
+    },
+    "live_keys": {
+      "type": "boolean",
+      "note": "the pads are live: each drum shows its button"
+    },
+    "title": {
+      "type": "string",
+      "note": "the chosen drum's name, large"
+    },
+    "picture": {
+      "type": "record",
+      "note": "a DrumIcon: the chosen drum and its knobs"
+    },
+    "note": {
+      "type": "string",
+      "note": "a message, where the drum plays, or LIVE PADS"
+    },
+    "knobs": {
+      "type": "list",
+      "of": "record",
+      "note": "the drum's six knobs, in the order up and down step them"
+    },
+    "hints": {
+      "type": "list",
+      "of": "record",
+      "note": "control and action pairs, in device names"
+    },
+    "time": {
+      "type": "number",
+      "note": "seconds; turns the hint pages"
+    }
+  },
+  "colours": [
+    "canvas",
+    "value",
+    "accent"
+  ],
+  "composes": [
+    "header-content",
+    "drum-row",
+    "label",
+    "drum-picture",
+    "drum-knobs",
+    "hint-bar",
+    "rect"
+  ],
+  "regions": [
+    {
+      "name": "header",
+      "height": 46,
+      "holds": [
+        "header",
+        "header-content"
+      ]
+    },
+    {
+      "name": "row",
+      "holds": [
+        "drum-row"
+      ]
+    },
+    {
+      "name": "picture",
+      "holds": [
+        "drum-picture"
+      ]
+    },
+    {
+      "name": "knobs",
+      "holds": [
+        "drum-knobs"
+      ]
+    },
+    {
+      "name": "footer",
+      "height": 22,
+      "holds": [
+        "hint-bar"
+      ]
+    }
+  ],
+  "size": {
+    "screen": [
+      640,
+      480
+    ],
+    "also": [
+      720,
+      720
+    ]
+  },
+  "source": "crates/deck-ui/src/widgets/screen_drums.rs#ScreenDrums",
+  "records": {
+    "HeaderContent": {
+      "source": "crates/deck-ui/src/widgets/header_content.rs",
+      "fields": {
+        "names": {
+          "type": "list",
+          "of": "string"
+        },
+        "active": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "number"
+        },
+        "path": {
+          "type": "list",
+          "of": "string"
+        },
+        "roll": {
+          "type": "number"
+        },
+        "filter_tip": {
+          "type": "string",
+          "optional": true
+        },
+        "freeze": {
+          "type": "boolean"
+        },
+        "controller": {
+          "type": "boolean",
+          "optional": true
+        },
+        "record": {
+          "type": "boolean",
+          "optional": true
+        },
+        "transport": {
+          "type": "string"
+        },
+        "tempo": {
+          "type": "string"
+        },
+        "pattern": {
+          "type": "string"
+        },
+        "keys": {
+          "type": "list",
+          "of": "string"
+        }
+      }
+    },
+    "RotaryDial": {
+      "source": "crates/deck-ui/src/widgets/dial.rs",
+      "fields": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        },
+        "value_text": {
+          "type": "string"
+        },
+        "focused": {
+          "type": "boolean"
+        },
+        "dimmed": {
+          "type": "boolean"
+        },
+        "bipolar": {
+          "type": "boolean"
+        },
+        "pulse": {
+          "type": "number"
+        }
+      }
+    },
+    "DrumIcon": {
+      "source": "crates/deck-ui/src/widgets/drum_icon.rs",
+      "fields": {
+        "kind": {
+          "type": "enum",
+          "values": [
+            "kick",
+            "snare",
+            "clap",
+            "rim",
+            "closedhat",
+            "openhat",
+            "tom",
+            "cowbell"
+          ]
+        },
+        "tune": {
+          "type": "number",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "decay": {
+          "type": "number",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "extra": {
+          "type": "number",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "tone": {
+          "type": "number",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "warmth": {
+          "type": "number",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "hit": {
+          "type": "number",
+          "range": [
+            0.0,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "rules": [
+    "where the large drum at 288 px fits over a knob row (720 x 720), it is centred and the six knobs are one row over the hint bar; else it is 210 px at the left with the knobs beside it",
+    "the D-pad is the same at both sizes: left and right pick the drum, up and down step the knobs"
+  ]
+}

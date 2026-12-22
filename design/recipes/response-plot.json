@@ -1,0 +1,36 @@
+{
+  "id": "response-plot",
+  "define": { "base": "rect.y + rect.h - t.glyph_h - 5", "high": "base - rect.y - 2", "span": "rect.w - 1", "last": "max(len(curve) - 1, 0)" },
+  "body": [
+    { "op": "rect", "rect": ["rect.x", "rect.y", "rect.w", "rect.h"], "color": "1" },
+    { "for": "tick", "in": "ticks", "do": [
+      { "let": { "x": "rect.x + int(clamp(tick[0], 0, 1) * span)" } },
+      { "op": "rect", "rect": ["x", "rect.y", "1", "base - rect.y"], "color": "2" },
+      {"use": "label", "with": {"text": "tick[1]", "size": "'small'", "align": "'left'", "color": "4", "rect": "rect(x - div(text_width(tick[1]), 2), base + 3, text_width(tick[1]), t.glyph_h)"}}
+    ] },
+    { "for": "x", "from": "rect.x", "to": "rect.x + rect.w", "step": "4", "do": [
+      { "op": "rect", "rect": ["x", "base - int(clamp(unity, 0, 1) * high)", "1", "1"], "color": "10" }
+    ] },
+    { "if": "last != 0", "then": [
+      { "let": { "ys": "[]" } },
+      { "for": "x", "from": "rect.x", "to": "rect.x + rect.w", "do": [
+        { "let": { "t": "(x - rect.x) / max(span, 1) * last" } },
+        { "let": { "i": "min(int(t), last - 1)" } },
+        { "let": { "ys": "append(ys, base - int(clamp(curve[i] + (curve[i + 1] - curve[i]) * (t - i), 0, 1) * high))" } }
+      ] },
+      { "use": "plot-area", "with": { "x": "rect.x", "tops": "ys", "base": "base", "fill": "12", "edge": "6" } },
+      { "if": "home != null", "then": [
+        { "let": { "x": "rect.x + int(clamp(home, 0, 1) * span)" } },
+        { "for": "up", "from": "0", "to": "6", "do": [
+          { "use": "marker-line", "with": { "rect": "rect(x - (5 - up), base - 1 - up, 11 - 2 * up, 1)", "color": "5" } }
+        ] }
+      ] },
+      { "if": "marker != null", "then": [
+        { "let": { "x": "rect.x + int(clamp(marker, 0, 1) * span)" } },
+        { "for": "y", "from": "rect.y", "to": "base", "step": "5", "do": [
+          { "use": "marker-line", "with": { "rect": "rect(x, y, 1, 2)", "color": "15" } }
+        ] }
+      ] }
+    ] }
+  ]
+}

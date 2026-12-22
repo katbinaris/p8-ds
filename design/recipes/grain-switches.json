@@ -1,0 +1,13 @@
+{
+  "id": "grain-switches",
+  "body": [
+    {"for": "s", "in": "switches", "do": [
+      {"let": {"width": "text_width(s.name) + 4 * t.advance"}},
+      {"let": {"x": "x - width - 30"}},
+      {"use": "key-cap", "with": {"x": "x", "y": "y", "legend": "s.key", "lit": "false"}},
+      {"use": "label", "with": {"text": "'<'", "size": "'small'", "align": "'left'", "color": "s.ink", "rect": "rect(x + 20, y + 2, t.advance, t.glyph_h)"}},
+      {"use": "label", "with": {"text": "s.name", "size": "'small'", "align": "'left'", "color": "s.ink", "rect": "rect(x + 20 + 2 * t.advance, y + 2, text_width(s.name), t.glyph_h)"}},
+      {"use": "label", "with": {"text": "'>'", "size": "'small'", "align": "'left'", "color": "s.ink", "rect": "rect(x + 20 + width - t.advance, y + 2, t.advance, t.glyph_h)"}}
+    ]}
+  ]
+}

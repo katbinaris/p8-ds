@@ -1,0 +1,183 @@
+{
+  "id": "screen-samples",
+  "level": "screen",
+  "version": 3,
+  "status": "checked",
+  "summary": "Sounds on the left, files on the right.",
+  "use_when": "giving each sound a sample file",
+  "source": "crates/deck-ui/src/widgets/screen_samples.rs#ScreenSamples",
+  "bounds": "screen",
+  "inputs": {
+    "header": {
+      "type": "record",
+      "optional": true,
+      "note": "a HeaderContent; absent when the header is drawn by someone else"
+    },
+    "slots": {
+      "type": "record",
+      "note": "a SlotList"
+    },
+    "files": {
+      "type": "record",
+      "note": "a FileList"
+    },
+    "hints": {
+      "type": "list",
+      "of": "record",
+      "note": "control and action pairs, in device names"
+    },
+    "time": {
+      "type": "number",
+      "note": "seconds; turns the hint pages"
+    }
+  },
+  "records": {
+    "HeaderContent": {
+      "source": "crates/deck-ui/src/widgets/header_content.rs",
+      "fields": {
+        "names": {
+          "type": "list",
+          "of": "string"
+        },
+        "active": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "number"
+        },
+        "path": {
+          "type": "list",
+          "of": "string"
+        },
+        "roll": {
+          "type": "number"
+        },
+        "filter_tip": {
+          "type": "string",
+          "optional": true
+        },
+        "freeze": {
+          "type": "boolean"
+        },
+        "controller": {
+          "type": "boolean",
+          "optional": true
+        },
+        "record": {
+          "type": "boolean",
+          "optional": true
+        },
+        "transport": {
+          "type": "string"
+        },
+        "tempo": {
+          "type": "string"
+        },
+        "pattern": {
+          "type": "string"
+        },
+        "keys": {
+          "type": "list",
+          "of": "string"
+        }
+      }
+    },
+    "SlotList": {
+      "source": "crates/deck-ui/src/widgets/slot_list.rs",
+      "fields": {
+        "slots": {
+          "type": "list",
+          "of": "record",
+          "note": "name and content, content may be absent"
+        },
+        "selected": {
+          "type": "integer"
+        },
+        "empty": {
+          "type": "string"
+        }
+      }
+    },
+    "FileList": {
+      "source": "crates/deck-ui/src/widgets/file_list.rs",
+      "fields": {
+        "title": {
+          "type": "string"
+        },
+        "files": {
+          "type": "list",
+          "of": "string"
+        },
+        "selected": {
+          "type": "integer"
+        },
+        "empty": {
+          "type": "list",
+          "of": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "colours": [
+    "canvas"
+  ],
+  "composes": [
+    "header-content",
+    "sample-slots",
+    "sample-files",
+    "hint-bar",
+    "rect"
+  ],
+  "regions": [
+    {
+      "name": "header",
+      "height": 46,
+      "holds": [
+        "header",
+        "header-content"
+      ]
+    },
+    {
+      "name": "slots",
+      "holds": [
+        "sample-slots"
+      ]
+    },
+    {
+      "name": "files",
+      "holds": [
+        "sample-files"
+      ]
+    },
+    {
+      "name": "footer",
+      "height": 22,
+      "holds": [
+        "hint-bar"
+      ]
+    }
+  ],
+  "size": {
+    "screen": [
+      640,
+      480
+    ],
+    "also": [
+      720,
+      720
+    ]
+  },
+  "rules": [
+    "the file list takes the height and shows more rows: 10 at 640 x 480, 18 at 720 x 720",
+    "the sounds keep their width and row height; the files take the extra width"
+  ]
+}

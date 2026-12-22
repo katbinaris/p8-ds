@@ -1,0 +1,72 @@
+{
+  "id": "dual-stream",
+  "level": "picture",
+  "version": 2,
+  "status": "checked",
+  "summary": "Sound going out from the middle both ways.",
+  "use_when": "the dual delay",
+  "source": "crates/deck-ui/src/widgets/dual_stream.rs#DualStream",
+  "bounds": "rect",
+  "inputs": {
+    "time": {
+      "type": "string"
+    },
+    "echoes": {
+      "type": "list",
+      "of": "list",
+      "note": "left and right, each a list of [seconds, strength] pairs, soonest first"
+    },
+    "ms": {
+      "type": "list",
+      "of": "number"
+    },
+    "wow": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "drive": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "tone": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "clock": {
+      "type": "number"
+    },
+    "heard": {
+      "type": "record"
+    }
+  },
+  "colours": [],
+  "composes": [],
+  "records": {
+    "Heard": {
+      "source": "crates/deck-ui/src/widgets/pixel_grid.rs",
+      "fields": {
+        "sent": {
+          "type": "list",
+          "of": "number"
+        },
+        "left": {
+          "type": "list",
+          "of": "number"
+        },
+        "right": {
+          "type": "list",
+          "of": "number"
+        }
+      }
+    }
+  }
+}

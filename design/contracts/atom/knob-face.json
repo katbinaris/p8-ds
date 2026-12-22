@@ -1,0 +1,46 @@
+{
+  "id": "knob-face",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "The round part of a knob: lip, cap, value arc and pointer.",
+  "use_when": "the face of a knob without its texts",
+  "source": "crates/deck-ui/src/widgets/knob_face.rs#KnobFace",
+  "bounds": "point",
+  "inputs": {
+    "value": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "focused": {
+      "type": "boolean"
+    },
+    "dimmed": {
+      "type": "boolean",
+      "note": "has no effect just now"
+    },
+    "bipolar": {
+      "type": "boolean",
+      "note": "arc lit from the middle"
+    }
+  },
+  "colours": [
+    "canvas",
+    "cell",
+    "line",
+    "value",
+    "accent",
+    "shade1",
+    "shade2",
+    "shade3",
+    "peak"
+  ],
+  "composes": [
+    "disc",
+    "shape",
+    "sprite-cache"
+  ]
+}

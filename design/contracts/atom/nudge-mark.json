@@ -1,0 +1,22 @@
+{
+  "id": "nudge-mark",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "Line under a note that sits past its step, back to the step's start.",
+  "use_when": "showing a nudged note's offset",
+  "source": "crates/deck-ui/src/widgets/nudge_mark.rs#NudgeMark",
+  "bounds": "rect",
+  "inputs": {
+    "offset": {
+      "type": "integer",
+      "note": "pixels past the step"
+    }
+  },
+  "colours": [
+    "accent"
+  ],
+  "composes": [
+    "rect"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "chip",
+  "body": [
+    {"op": "soft-rect", "rect": ["rect.x", "rect.y", "rect.w", "rect.h"], "color": "face"},
+    {"use": "label", "with": {"text": "name", "size": "'tall'", "align": "'centre'", "color": "ink", "rect": "rect"}}
+  ]
+}

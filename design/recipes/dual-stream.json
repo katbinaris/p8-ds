@@ -1,0 +1,345 @@
+{
+ "id": "dual-stream",
+ "body": [
+  {
+   "let": {
+    "n": "div(rect.w, 3) - 1"
+   }
+  },
+  {
+   "let": {
+    "w": "n + 1 - mod(n, 2)"
+   }
+  },
+  {
+   "let": {
+    "g": "rect(rect.x + div(rect.w - w * 3, 2), rect.y, w, div(rect.h, 3))",
+    "mid": "div(w, 2)",
+    "h": "div(rect.h, 3)"
+   }
+  },
+  {
+   "let": {
+    "reach": "mid - 10 - 10",
+    "e0": "len(echoes[0]) > 0 ? echoes[0][0][0] : 0",
+    "e1": "len(echoes[1]) > 0 ? echoes[1][0][0] : 0"
+   }
+  },
+  {
+   "let": {
+    "span": "max(1.6, max(e0, e1) * 2.2)",
+    "hits": "hits(heard.sent)"
+   }
+  },
+  {
+   "for": "side",
+   "from": "0",
+   "to": "2",
+   "do": [
+    {
+     "let": {
+      "sign": "side == 0 ? -1 : 1",
+      "list": "under(echoes[side], span, 1000)"
+     }
+    },
+    {
+     "for": "d",
+     "from": "10 + 3",
+     "to": "mid - 4",
+     "do": [
+      {
+       "use": "grid-put",
+       "with": {
+        "g": "g",
+        "x": "mid + sign * d",
+        "y": "42",
+        "color": "3"
+       }
+      }
+     ],
+     "step": "3"
+    },
+    {
+     "for": "hit",
+     "in": "under(hits, span, 3)",
+     "do": [
+      {
+       "let": {
+        "front": "10 + 4 + round(hit[0] / span * reach)",
+        "half": "3.0 + hit[1] * 9.0"
+       }
+      },
+      {
+       "for": "back",
+       "from": "0",
+       "to": "16",
+       "do": [
+        {
+         "let": {
+          "d": "front - back"
+         }
+        },
+        {
+         "break_if": "d <= 10 + 1"
+        },
+        {
+         "let": {
+          "tall": "int(half * (1.0 - back / 20.0))"
+         }
+        },
+        {
+         "for": "y",
+         "from": "-tall",
+         "to": "tall + 1",
+         "do": [
+          {
+           "let": {
+            "x": "mid + sign * (d - div(abs(y), 3))"
+           }
+          },
+          {
+           "if": "back == 0",
+           "then": [
+            {
+             "use": "grid-put",
+             "with": {
+              "g": "g",
+              "x": "x",
+              "y": "42 + y",
+              "color": "5"
+             }
+            }
+           ],
+           "else": [
+            {
+             "if": "mod(d + y, 2) == 0 && back < 4 + mod(y, 2) * 2",
+             "then": [
+              {
+               "use": "grid-put",
+               "with": {
+                "g": "g",
+                "x": "x",
+                "y": "42 + y",
+                "color": "6"
+               }
+              }
+             ],
+             "else": [
+              {
+               "if": "mod(d * 3 + y * 5, 7) == 0",
+               "then": [
+                {
+                 "use": "grid-put",
+                 "with": {
+                  "g": "g",
+                  "x": "x",
+                  "y": "42 + y",
+                  "color": "7"
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "for": "n",
+     "from": "0",
+     "to": "len(list)",
+     "do": [
+      {
+       "let": {
+        "echo": "list[n]",
+        "since": "since(hits, echo[0])"
+       }
+      },
+      {
+       "let": {
+        "flash": "max(1.0 - since / 0.3, 0.0)",
+        "color": "since < 0.09 ? 5 : since < 0.2 ? 15 : since < 0.3 ? 6 : 7"
+       }
+      },
+      {
+       "let": {
+        "half": "3 + round(echo[1] * 27.0 + flash * 4.0)",
+        "at": "10 + 4 + round(echo[0] / span * reach)"
+       }
+      },
+      {
+       "for": "y",
+       "from": "-half",
+       "to": "half + 1",
+       "do": [
+        {
+         "let": {
+          "end": "abs(y) / half"
+         }
+        },
+        {
+         "let": {
+          "shiver": "round(wow * 2.2 * end * sin(clock * 9.0 + y * 0.35 + n))"
+         }
+        },
+        {
+         "for": "dx",
+         "from": "-2",
+         "to": "3",
+         "do": [
+          {
+           "let": {
+            "core": "abs(dx) <= 1"
+           }
+          },
+          {
+           "let": {
+            "soft": "end > 0.35 + tone * 0.65 || !core"
+           }
+          },
+          {
+           "if": "!(soft && mod(at + dx + y, 2) != 0)",
+           "then": [
+            {
+             "use": "grid-put",
+             "with": {
+              "g": "g",
+              "x": "mid + sign * (at + dx + shiver)",
+              "y": "42 + y",
+              "color": "core ? color : flash > 0 ? 6 : 12"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "if": "drive > 0.15",
+       "then": [
+        {
+         "let": {
+          "cap": "1 + int(drive * 2.0)"
+         }
+        },
+        {
+         "for": "y",
+         "in": "[42 - half - 2 - cap, 42 + half + 3]",
+         "do": [
+          {
+           "for": "dy",
+           "from": "0",
+           "to": "cap",
+           "do": [
+            {
+             "use": "grid-block",
+             "with": {
+              "g": "g",
+              "x": "mid + sign * at - 1",
+              "y": "y + dy",
+              "wide": "3",
+              "tall": "1",
+              "color": "flash > 0 ? 5 : 6"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "let": {
+    "dry": "heard(heard.sent, 0.0)"
+   }
+  },
+  {
+   "use": "grid-disc",
+   "with": {
+    "g": "g",
+    "cx": "mid",
+    "cy": "42",
+    "r": "10",
+    "color": "0"
+   }
+  },
+  {
+   "use": "grid-ring",
+   "with": {
+    "g": "g",
+    "cx": "mid",
+    "cy": "42",
+    "r": "10",
+    "color": "4",
+    "dotted": "false"
+   }
+  },
+  {
+   "use": "grid-ring",
+   "with": {
+    "g": "g",
+    "cx": "mid",
+    "cy": "42",
+    "r": "10 - 3",
+    "color": "dry > 0.1 ? 6 : 3",
+    "dotted": "false"
+   }
+  },
+  {
+   "use": "grid-disc",
+   "with": {
+    "g": "g",
+    "cx": "mid",
+    "cy": "42",
+    "r": "3 + round(dry * 3.0)",
+    "color": "dry > 0.1 ? 15 : 5"
+   }
+  },
+  {
+   "for": "side",
+   "from": "0",
+   "to": "2",
+   "do": [
+    {
+     "let": {
+      "label": "(side == 0 ? 'L ' : 'R ') + str(round(ms[side])) + 'MS'"
+     }
+    },
+    {
+     "let": {
+      "x": "side == 0 ? 3 : w - 3 - text_width(label)",
+      "hot": "heard(side == 0 ? heard.left : heard.right, 0.0)"
+     }
+    },
+    {
+     "use": "grid-text",
+     "with": {
+      "g": "g",
+      "x": "x",
+      "y": "h - 8",
+      "text": "label",
+      "color": "hot > 0.1 ? 6 : 5"
+     }
+    }
+   ]
+  },
+  {
+   "use": "grid-head",
+   "with": {
+    "g": "g",
+    "mode": "'DUAL'",
+    "time": "time"
+   }
+  }
+ ]
+}

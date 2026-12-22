@@ -1,0 +1,27 @@
+{
+  "id": "cloud-hits",
+  "level": "picture",
+  "version": 2,
+  "status": "internal",
+  "summary": "What recent triggers do along a lane: the material swells and flashes where each one starts, and a playhead runs on from there leaving a fading trail. 192 places along the lane, the strongest trigger at each. The recipe draws the swell as bars and the light as a strip.",
+  "use_when": "only inside its parent picture",
+  "source": "crates/deck-ui/src/widgets/cloud_hits.rs#Hits",
+  "bounds": "rect",
+  "inputs": {
+    "marks": {
+      "type": "list",
+      "of": "list",
+      "note": "[start, brightness] of each trigger, both 0..1; brightness falls from 1 to 0 over 0.7 s"
+    },
+    "travel": {
+      "type": "number",
+      "note": "how far along the lane the playhead reads, as a fraction"
+    },
+    "travel_secs": {
+      "type": "number",
+      "note": "how long that takes"
+    }
+  },
+  "colours": [],
+  "composes": []
+}

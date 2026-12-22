@@ -1,0 +1,6 @@
+{
+  "id": "focus-ring",
+  "body": [
+    { "op": "rounded", "rect": ["rect.x - 1", "rect.y - 1", "max(rect.w + 2, 0)", "max(rect.h + 2, 0)"], "color": "color", "radius": "t.radius + 1", "ring": "t.ring_w" }
+  ]
+}

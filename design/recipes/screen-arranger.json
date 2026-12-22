@@ -1,0 +1,137 @@
+{
+ "id": "screen-arranger",
+ "body": [
+  {
+   "op": "rect",
+   "rect": [
+    "rect.x",
+    "rect.y",
+    "rect.w",
+    "rect.h"
+   ],
+   "color": "0"
+  },
+  {
+   "let": {
+    "mx": "rect.x + 8",
+    "my": "rect.y + t.header_h + 2",
+    "mw": "rect.w - 16",
+    "mh": "rect.h - t.header_h - t.footer_h - 2"
+   }
+  },
+  {
+   "let": {
+    "over_h": "min(12, mh)"
+   }
+  },
+  {
+   "let": {
+    "gy": "my + over_h"
+   }
+  },
+  {
+   "let": {
+    "gh": "max(min(24 + len(timeline.tracks) * 23, mh - over_h - 144), 0)"
+   }
+  },
+  {
+   "let": {
+    "by": "my + mh - 144",
+    "bh": "144"
+   }
+  },
+  {
+   "use": "song-overview",
+   "with": {
+    "rect": "rect(mx + timeline.name_w, my, mw - timeline.name_w, over_h)",
+    "bars": "overview",
+    "first": "timeline.scroll",
+    "shown": "timeline.shown",
+    "position": "timeline.position"
+   }
+  },
+  {
+   "use": "song-timeline",
+   "with": {
+    "rect": "rect(mx, gy, mw, gh)",
+    "bars": "timeline.bars",
+    "tracks": "timeline.tracks",
+    "head": "timeline.head",
+    "cursor_row": "timeline.cursor_row",
+    "shown": "timeline.shown",
+    "scroll": "timeline.scroll",
+    "loop_bars": "timeline.loop_bars",
+    "position": "timeline.position",
+    "name_w": "timeline.name_w"
+   }
+  },
+  {
+   "op": "rect",
+   "rect": [
+    "mx",
+    "by + 1",
+    "mw",
+    "1"
+   ],
+   "color": "3"
+  },
+  {
+   "use": "tab-row",
+   "with": {
+    "x": "mx",
+    "y": "by + 4",
+    "names": "tabs",
+    "active": "tab"
+   }
+  },
+  {
+   "use": "label",
+   "with": {
+    "rect": "rect(mx + mw - tall_width(loop_text), by + 6, tall_width(loop_text), t.tall_h)",
+    "text": "loop_text",
+    "size": "'tall'",
+    "align": "'left'",
+    "color": "timeline.loop_bars != null ? 6 : 10"
+   }
+  },
+  {
+   "use": "song-knobs",
+   "with": {
+    "rect": "rect(mx, by + 23, mw, bh - 23)",
+    "knobs": "knobs"
+   }
+  },
+  {
+   "if": "header != null",
+   "then": [
+    {
+     "use": "header-content",
+     "with": {
+      "rect": "rect(rect.x, rect.y, rect.w, t.header_h)",
+      "names": "header.names",
+      "active": "header.active",
+      "offset": "header.offset",
+      "path": "header.path",
+      "roll": "header.roll",
+      "filter_tip": "header.filter_tip",
+      "freeze": "header.freeze",
+      "controller": "header.controller",
+      "record": "header.record",
+      "transport": "header.transport",
+      "tempo": "header.tempo",
+      "pattern": "header.pattern",
+      "keys": "header.keys"
+     }
+    }
+   ]
+  },
+  {
+   "use": "hint-bar",
+   "with": {
+    "rect": "rect(rect.x, rect.y + rect.h - t.footer_h, rect.w, t.footer_h)",
+    "hints": "hints",
+    "time": "time"
+   }
+  }
+ ]
+}

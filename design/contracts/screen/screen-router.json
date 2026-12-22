@@ -1,0 +1,208 @@
+{
+  "id": "screen-router",
+  "level": "screen",
+  "version": 3,
+  "status": "checked",
+  "summary": "Routing grid, or the compressor.",
+  "use_when": "sending sounds to the key, delay and reverb, or setting the compressor",
+  "source": "crates/deck-ui/src/widgets/screen_router.rs#ScreenRouter",
+  "bounds": "screen",
+  "inputs": {
+    "header": {
+      "type": "record",
+      "optional": true,
+      "note": "a HeaderContent; absent when the header is drawn by someone else"
+    },
+    "tabs": {
+      "type": "list",
+      "of": "string",
+      "note": "the pages"
+    },
+    "tab": {
+      "type": "integer",
+      "note": "the page in view"
+    },
+    "routing": {
+      "type": "record",
+      "optional": true,
+      "note": "a RoutingGrid; the routing page, absent on the compressor"
+    },
+    "compressor": {
+      "type": "record",
+      "optional": true,
+      "note": "a CompressorPage; the compressor page, absent on the routing"
+    },
+    "hints": {
+      "type": "list",
+      "of": "record",
+      "note": "control and action pairs, in device names"
+    },
+    "time": {
+      "type": "number",
+      "note": "seconds; turns the hint pages"
+    }
+  },
+  "records": {
+    "HeaderContent": {
+      "source": "crates/deck-ui/src/widgets/header_content.rs",
+      "fields": {
+        "names": {
+          "type": "list",
+          "of": "string"
+        },
+        "active": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "number"
+        },
+        "path": {
+          "type": "list",
+          "of": "string"
+        },
+        "roll": {
+          "type": "number"
+        },
+        "filter_tip": {
+          "type": "string",
+          "optional": true
+        },
+        "freeze": {
+          "type": "boolean"
+        },
+        "controller": {
+          "type": "boolean",
+          "optional": true
+        },
+        "record": {
+          "type": "boolean",
+          "optional": true
+        },
+        "transport": {
+          "type": "string"
+        },
+        "tempo": {
+          "type": "string"
+        },
+        "pattern": {
+          "type": "string"
+        },
+        "keys": {
+          "type": "list",
+          "of": "string"
+        }
+      }
+    },
+    "RoutingGrid": {
+      "source": "crates/deck-ui/src/widgets/routing_grid.rs",
+      "fields": {
+        "channels": {
+          "type": "list",
+          "of": "string"
+        },
+        "columns": {
+          "type": "list",
+          "of": "string"
+        },
+        "cells": {
+          "type": "list",
+          "of": "record",
+          "note": "lit, send and text, row by row"
+        },
+        "cursor": {
+          "type": "record",
+          "note": "(channel, column)"
+        },
+        "name_w": {
+          "type": "integer"
+        }
+      }
+    },
+    "CompressorPage": {
+      "source": "crates/deck-ui/src/widgets/compressor_page.rs",
+      "fields": {
+        "curve": {
+          "type": "list",
+          "of": "number 0..1"
+        },
+        "threshold": {
+          "type": "number"
+        },
+        "reduction": {
+          "type": "number"
+        },
+        "reducing": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "knobs": {
+          "type": "list",
+          "of": "record"
+        },
+        "focused": {
+          "type": "integer"
+        },
+        "pulse": {
+          "type": "number"
+        }
+      }
+    }
+  },
+  "colours": [
+    "canvas"
+  ],
+  "composes": [
+    "header-content",
+    "tab-row",
+    "routing-grid",
+    "compressor-page",
+    "hint-bar",
+    "rect"
+  ],
+  "regions": [
+    {
+      "name": "header",
+      "height": 46,
+      "holds": [
+        "header",
+        "header-content"
+      ]
+    },
+    {
+      "name": "tabs",
+      "holds": [
+        "tab-row"
+      ]
+    },
+    {
+      "name": "body",
+      "holds": [
+        "routing-grid",
+        "compressor-page"
+      ]
+    },
+    {
+      "name": "footer",
+      "height": 22,
+      "holds": [
+        "hint-bar"
+      ]
+    }
+  ],
+  "size": {
+    "screen": [
+      640,
+      480
+    ],
+    "also": [
+      720,
+      720
+    ]
+  },
+  "rules": [
+    "the grid and the compressor page take the height: grid rows are 36 px at 640 x 480 and 60 px at 720 x 720",
+    "two pages at both sizes"
+  ]
+}

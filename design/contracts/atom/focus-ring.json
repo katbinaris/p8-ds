@@ -1,0 +1,26 @@
+{
+  "id": "focus-ring",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "2 px ring round the focused cell.",
+  "use_when": "marking what the D-pad is on",
+  "source": "crates/deck-ui/src/draw.rs#focus_ring",
+  "bounds": "rect",
+  "inputs": {
+    "color": {
+      "type": "colour"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "rounded"
+  ],
+  "size": {
+    "border": 2,
+    "outset": 1
+  },
+  "rules": [
+    "Always one ring, in the accent colour (peak where the cell itself is accent)."
+  ]
+}

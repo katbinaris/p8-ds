@@ -1,0 +1,50 @@
+{
+  "id": "hint-bar",
+  "level": "organism",
+  "version": 2,
+  "status": "checked",
+  "summary": "Button hints along the bottom, turning through pages.",
+  "use_when": "the foot of every screen and dialog",
+  "source": "crates/deck-ui/src/widgets/status_bar.rs#HintBar",
+  "bounds": "rect",
+  "inputs": {
+    "hints": {
+      "type": "list",
+      "of": "record",
+      "note": "control and action pairs, in device names"
+    },
+    "time": {
+      "type": "number",
+      "note": "seconds; 0 holds the first page"
+    }
+  },
+  "colours": [
+    "canvas",
+    "line",
+    "label",
+    "value",
+    "accent",
+    "shade4"
+  ],
+  "composes": [
+    "hint-key",
+    "label",
+    "step-dot",
+    "clip-shift",
+    "rect"
+  ],
+  "size": {
+    "height": 22
+  },
+  "motion": [
+    {
+      "what": "page turns",
+      "seconds": 3.5,
+      "roll_seconds": 0.25
+    }
+  ],
+  "rules": [
+    "Name device buttons (A, L2, SEL+B); the desktop build shows its own keys.",
+    "Upper case. Put the most used first."
+  ]
+}

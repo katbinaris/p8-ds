@@ -1,0 +1,40 @@
+{
+  "id": "list-row",
+  "level": "molecule",
+  "version": 1,
+  "status": "checked",
+  "summary": "Rounded face with a name placed in it.",
+  "use_when": "one row of a list",
+  "source": "crates/deck-ui/src/widgets/list_row.rs#ListRow",
+  "bounds": "rect",
+  "inputs": {
+    "face": {
+      "type": "colour",
+      "optional": true,
+      "note": "no face when absent"
+    },
+    "text": {
+      "type": "string"
+    },
+    "size": {
+      "type": "enum",
+      "values": [
+        "small",
+        "tall",
+        "scaled"
+      ]
+    },
+    "ink": {
+      "type": "colour"
+    },
+    "at": {
+      "type": "point",
+      "note": "of the text, in the row"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "frame",
+    "label"
+  ]
+}

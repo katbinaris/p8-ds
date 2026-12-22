@@ -1,0 +1,13 @@
+{
+  "id": "dither-fade",
+  "body": [
+    { "for": "dx", "from": "0", "to": "rect.w", "step": "2", "do": [
+      { "let": { "u": "dx / rect.w" } },
+      { "let": { "keep": "u * u * (3 - 2 * u)" } },
+      { "for": "dy", "from": "0", "to": "rect.h", "step": "2", "do": [
+        { "if": "(bayer4(div(dx, 2), div(dy, 2)) + 0.5) / 16 > keep", "then": [
+          { "op": "rect", "rect": ["from_right ? rect.x + rect.w - 2 - dx : rect.x + dx", "rect.y + dy", "2", "2"], "color": "color" } ] }
+      ] }
+    ] }
+  ]
+}

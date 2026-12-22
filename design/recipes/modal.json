@@ -1,0 +1,17 @@
+{
+  "id": "modal",
+  "define": {
+    "o": "clamp(open, 0, 1)",
+    "h": "int(box.h * (0.6 + 0.4 * o))",
+    "y": "box.y + int((1 - o) * 24) + div(box.h - h, 2)",
+    "x": "box.x",
+    "w": "box.w"
+  },
+  "slot": "o > 0.7 ? [x + 8, y + t.tall_h + 14, max(w - 16, 0), max(h - t.tall_h - 22, 0)] : null",
+  "body": [
+    { "use": "dim-backdrop", "with": { "rect": "backdrop", "amount": "o * 0.8125" } },
+    {"use": "frame", "with": {"rect": "rect(x, y, w, h)", "ground": "0", "ring": "o >= 1 ? 4 : 3", "radius": "t.box_radius", "ring_w": "t.ring_w", "shadow": "0"}},
+    {"use": "label", "with": {"text": "title", "size": "'tall'", "align": "'left'", "color": "5", "rect": "rect(x + 16, y + 5, tall_width(title), t.tall_h)"}},
+    { "op": "rect", "rect": ["x + 8", "y + 5 + t.tall_h", "w - 16", "1"], "color": "3" }
+  ]
+}

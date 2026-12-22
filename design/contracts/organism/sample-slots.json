@@ -1,0 +1,34 @@
+{
+  "id": "sample-slots",
+  "level": "organism",
+  "version": 2,
+  "status": "checked",
+  "summary": "Named slots and what fills each.",
+  "use_when": "choosing which sound to replace",
+  "source": "crates/deck-ui/src/widgets/slot_list.rs#SlotList",
+  "bounds": "rect",
+  "inputs": {
+    "slots": {
+      "type": "list",
+      "of": "record",
+      "note": "name and content, content may be absent"
+    },
+    "selected": {
+      "type": "integer"
+    },
+    "empty": {
+      "type": "string"
+    }
+  },
+  "colours": [
+    "canvas",
+    "value",
+    "accent",
+    "label",
+    "shade1"
+  ],
+  "composes": [
+    "list-row",
+    "label"
+  ]
+}

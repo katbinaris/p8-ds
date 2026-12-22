@@ -1,0 +1,12 @@
+{
+  "id": "header-tab",
+  "helper": true,
+  "body": [
+    { "let": { "w": "tall_width(name) + 24", "left": "middle - div(w, 2)" } },
+    { "if": "!(left + w <= lo || left >= hi)", "then": [
+      { "use": "chip", "with": { "rect": "rect(max(left, lo), y, min(left + w, hi) - max(left, lo), t.tall_h + 6)", "name": "''", "face": "active ? 6 : 8", "ink": "active ? 6 : 8" } },
+      { "if": "left + 12 >= lo && left + 12 + tall_width(name) <= hi", "then": [
+        { "use": "label", "with": { "text": "name", "size": "'tall'", "align": "'left'", "color": "active ? 0 : 4", "rect": "rect(left + 12, y + div(t.tall_h + 6 - t.tall_h, 2), tall_width(name), t.tall_h)" } } ] }
+    ] }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+ "id": "figure",
+ "body": [
+  {
+   "use": "label",
+   "with": {
+    "text": "label",
+    "size": "'tall'",
+    "align": "'left'",
+    "color": "11",
+    "rect": "rect(rect.x + 4, rect.y, rect.w - 8, rect.h)"
+   }
+  },
+  {
+   "use": "label",
+   "with": {
+    "text": "value",
+    "size": "'tall'",
+    "align": "'right'",
+    "color": "6",
+    "rect": "rect(rect.x + 4, rect.y, rect.w - 8, rect.h)"
+   }
+  }
+ ]
+}

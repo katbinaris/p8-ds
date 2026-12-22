@@ -1,0 +1,47 @@
+{
+ "id": "cloud-hits",
+ "body": [
+  {
+   "use": "cloud-bins",
+   "with": {
+    "marks": "marks",
+    "travel": "travel",
+    "secs": "travel_secs"
+   },
+   "slot": "bins"
+  },
+  {
+   "for": "i",
+   "from": "0",
+   "to": "192",
+   "do": [
+    {
+     "let": {
+      "tall": "min(int(bins[0][i] * 40.0), 60)",
+      "light": "bins[1][i]"
+     }
+    },
+    {
+     "op": "rect",
+     "rect": [
+      "rect.x + i * 2",
+      "rect.y + rect.h - 16 - tall",
+      "2",
+      "tall"
+     ],
+     "color": 6
+    },
+    {
+     "op": "rect",
+     "rect": [
+      "rect.x + i * 2",
+      "rect.y + rect.h - 12",
+      "2",
+      "8"
+     ],
+     "color": "light > 0.75 ? 15 : light > 0.4 ? 6 : light > 0.15 ? 7 : 3"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "marker-line",
+  "level": "atom",
+  "version": 2,
+  "status": "checked",
+  "summary": "A solid mark across a plot.",
+  "use_when": "a playhead or an underline in a plot",
+  "source": "crates/deck-ui/src/widgets/marker_line.rs#MarkerLine",
+  "bounds": "rect",
+  "inputs": {
+    "color": {
+      "type": "colour"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "rect"
+  ]
+}

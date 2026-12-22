@@ -1,0 +1,41 @@
+{
+  "id": "surface-strip",
+  "level": "organism",
+  "version": 2,
+  "status": "checked",
+  "summary": "Controller state in place of the hint bar.",
+  "use_when": "a control surface mode is held",
+  "source": "crates/deck-ui/src/widgets/surface_strip.rs#SurfaceStrip",
+  "bounds": "rect",
+  "inputs": {
+    "name": {
+      "type": "string"
+    },
+    "link": {
+      "type": "string"
+    },
+    "held": {
+      "type": "list",
+      "of": "string"
+    },
+    "flash": {
+      "type": "string"
+    },
+    "pads": {
+      "type": "string"
+    }
+  },
+  "colours": [
+    "canvas",
+    "value",
+    "accent",
+    "shade1",
+    "shade4"
+  ],
+  "composes": [
+    "key-cap",
+    "chip",
+    "label",
+    "rect"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sample-files",
+  "body": [
+    {"let": {"list_h": "rect.h - 76", "info_y": "rect.y + rect.h - 76"}},
+    {"use": "label", "with": {"text": "title", "size": "'tall'", "align": "'left'", "color": "11", "rect": "rect(rect.x + 4, rect.y + 2, tall_width(title), t.tall_h)"}},
+    {"let": {"top": "rect.y + 22", "visible": "max(div(list_h - 22, t.file_row_h), 1)"}},
+    {"let": {"first": "max(selected - (visible - 1), 0)"}},
+    {"for": "line", "from": "0", "to": "visible", "do": [{"let": {"i": "first + line"}}, {"break_if": "i >= len(files)"}, {"use": "list-row", "with": {"rect": "rect(rect.x, top + line * t.file_row_h, rect.w, t.file_row_h - 3 - t.gap)", "face": "i == selected ? 5 : 8", "text": "take(files[i], 44)", "size": "'tall'", "ink": "i == selected ? 0 : 5", "at": "[8, 7]"}}]},
+    {"if": "len(files) == 0", "then": [{"for": "i", "from": "0", "to": "len(empty)", "do": [{"use": "label", "with": {"text": "empty[i]", "size": "'tall'", "align": "'left'", "color": "4", "rect": "rect(rect.x + 8, top + 8 + i * 20, tall_width(empty[i]), t.tall_h)"}}]}]},
+    {"let": {"bx": "rect.x", "by": "info_y + 4"}},
+    {"use": "card", "with": {"rect": "rect(bx, by, rect.w, 72)"}},
+    {"use": "label", "with": {"text": "take(message, 44)", "size": "'tall'", "align": "'left'", "color": "6", "rect": "rect(bx + 8, by + 10, tall_width(take(message, 44)), t.tall_h)"}},
+    {"use": "label", "with": {"text": "caption", "size": "'tall'", "align": "'left'", "color": "4", "rect": "rect(bx + 8, by + 32, tall_width(caption), t.tall_h)"}},
+    {"use": "label", "with": {"text": "tail(path, 58)", "size": "'small'", "align": "'left'", "color": "11", "rect": "rect(bx + 8, by + 54, text_width(tail(path, 58)), t.glyph_h)"}}
+  ]
+}

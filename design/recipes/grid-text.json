@@ -1,0 +1,16 @@
+{
+ "id": "grid-text",
+ "helper": true,
+ "body": [
+  {
+   "op": "text-scaled",
+   "at": [
+    "g.x + x * 3",
+    "g.y + y * 3"
+   ],
+   "text": "text",
+   "color": "color",
+   "scale": "3"
+  }
+ ]
+}

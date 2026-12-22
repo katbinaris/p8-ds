@@ -1,0 +1,85 @@
+{
+  "id": "screen-help",
+  "level": "screen",
+  "version": 3,
+  "status": "checked",
+  "summary": "The help dialog over a screen: the controls on two tabs, and a settings tab with the themes.",
+  "use_when": "showing what the buttons do and the settings",
+  "bounds": "screen",
+  "inputs": {
+    "title": {
+      "type": "string"
+    },
+    "open": {
+      "type": "number",
+      "note": "0 to 1 as the box opens"
+    },
+    "tabs": {
+      "type": "list",
+      "of": "string",
+      "note": "the current screen's name, EVERY SCREEN, SETTINGS"
+    },
+    "active": {
+      "type": "integer"
+    },
+    "lines": {
+      "type": "list",
+      "of": "record",
+      "note": "button, key and meaning; empty on the settings tab"
+    },
+    "keys": {
+      "type": "boolean",
+      "note": "show the key column: only where there is a keyboard"
+    },
+    "settings": {
+      "type": "record",
+      "optional": true,
+      "note": "a TitledList (theme-settings) for the settings tab; absent on the others"
+    },
+    "hints": {
+      "type": "list",
+      "of": "record",
+      "note": "control and action pairs, in device names"
+    }
+  },
+  "colours": [
+    "canvas"
+  ],
+  "composes": [
+    "help-popup",
+    "theme-settings"
+  ],
+  "source": "crates/deck-ui/src/widgets/screen_help.rs#ScreenHelp",
+  "regions": [
+    {
+      "name": "header",
+      "height": 46,
+      "holds": []
+    },
+    {
+      "name": "popup",
+      "holds": [
+        "help-popup"
+      ]
+    },
+    {
+      "name": "settings",
+      "holds": [
+        "theme-settings"
+      ]
+    }
+  ],
+  "size": {
+    "screen": [
+      640,
+      480
+    ],
+    "also": [
+      720,
+      720
+    ]
+  },
+  "rules": [
+    "the box stays 560 x 420, centred across; its top is 48 px at 480 high and takes half of any extra height"
+  ]
+}

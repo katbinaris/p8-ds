@@ -1,0 +1,99 @@
+{
+ "id": "screen-router",
+ "body": [
+  {
+   "op": "rect",
+   "rect": [
+    "rect.x",
+    "rect.y",
+    "rect.w",
+    "rect.h"
+   ],
+   "color": "0"
+  },
+  {
+   "let": {
+    "mx": "rect.x + 8",
+    "my": "rect.y + t.header_h + 2",
+    "mw": "rect.w - 16",
+    "mh": "rect.h - t.header_h - t.footer_h - 4"
+   }
+  },
+  {
+   "use": "tab-row",
+   "with": {
+    "x": "mx",
+    "y": "my + 2",
+    "names": "tabs",
+    "active": "tab"
+   }
+  },
+  {
+   "if": "routing != null",
+   "then": [
+    {
+     "use": "routing-grid",
+     "with": {
+      "rect": "rect(mx, my + 24, mw, mh - 24)",
+      "channels": "routing.channels",
+      "columns": "routing.columns",
+      "cells": "routing.cells",
+      "cursor": "routing.cursor",
+      "name_w": "routing.name_w"
+     }
+    }
+   ]
+  },
+  {
+   "if": "compressor != null",
+   "then": [
+    {
+     "use": "compressor-page",
+     "with": {
+      "rect": "rect(mx, my + 24, mw, mh - 24)",
+      "curve": "compressor.curve",
+      "threshold": "compressor.threshold",
+      "reduction": "compressor.reduction",
+      "reducing": "compressor.reducing",
+      "note": "compressor.note",
+      "knobs": "compressor.knobs",
+      "focused": "compressor.focused",
+      "pulse": "compressor.pulse"
+     }
+    }
+   ]
+  },
+  {
+   "if": "header != null",
+   "then": [
+    {
+     "use": "header-content",
+     "with": {
+      "rect": "rect(rect.x, rect.y, rect.w, t.header_h)",
+      "names": "header.names",
+      "active": "header.active",
+      "offset": "header.offset",
+      "path": "header.path",
+      "roll": "header.roll",
+      "filter_tip": "header.filter_tip",
+      "freeze": "header.freeze",
+      "controller": "header.controller",
+      "record": "header.record",
+      "transport": "header.transport",
+      "tempo": "header.tempo",
+      "pattern": "header.pattern",
+      "keys": "header.keys"
+     }
+    }
+   ]
+  },
+  {
+   "use": "hint-bar",
+   "with": {
+    "rect": "rect(rect.x, rect.y + rect.h - t.footer_h, rect.w, t.footer_h)",
+    "hints": "hints",
+    "time": "time"
+   }
+  }
+ ]
+}

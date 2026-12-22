@@ -1,0 +1,41 @@
+{
+  "id": "grain-switches",
+  "level": "molecule",
+  "version": 2,
+  "status": "checked",
+  "summary": "Switches stepped by a button each: key cap and value, ending at the right.",
+  "use_when": "a setting stepped by one button",
+  "source": "crates/deck-ui/src/widgets/key_switches.rs#KeySwitches",
+  "bounds": "point",
+  "inputs": {
+    "switches": {
+      "type": "list",
+      "of": "record"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "key-cap",
+    "label"
+  ],
+  "records": {
+    "KeySwitch": {
+      "source": "crates/deck-ui/src/widgets/key_switches.rs",
+      "fields": {
+        "key": {
+          "type": "string",
+          "note": "legend as shown on this machine"
+        },
+        "name": {
+          "type": "string"
+        },
+        "ink": {
+          "type": "colour"
+        }
+      }
+    }
+  },
+  "rules": [
+    "Placed by a point: the right edge of the first switch, and the top."
+  ]
+}

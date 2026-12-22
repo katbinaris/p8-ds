@@ -1,0 +1,42 @@
+{
+ "id": "plot-area",
+ "body": [
+  {
+   "for": "i",
+   "from": "0",
+   "to": "len(tops)",
+   "do": [
+    {
+     "op": "rect",
+     "rect": [
+      "x + i",
+      "tops[i]",
+      "1",
+      "base - tops[i]"
+     ],
+     "color": "fill"
+    }
+   ]
+  },
+  {
+   "for": "i",
+   "from": "0",
+   "to": "len(tops) - 1",
+   "do": [
+    {
+     "op": "stroke",
+     "from": [
+      "x + i",
+      "tops[i]"
+     ],
+     "to": [
+      "x + i + 1",
+      "tops[i + 1]"
+     ],
+     "width": "3",
+     "color": "edge"
+    }
+   ]
+  }
+ ]
+}

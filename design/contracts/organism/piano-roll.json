@@ -1,0 +1,98 @@
+{
+  "id": "piano-roll",
+  "level": "organism",
+  "version": 3,
+  "status": "checked",
+  "summary": "Keys, note grid and velocities.",
+  "use_when": "editing notes, inside a panel",
+  "source": "crates/deck-ui/src/widgets/piano_roll.rs#PianoRoll",
+  "bounds": "rect",
+  "inputs": {
+    "names": {
+      "type": "list",
+      "of": "string",
+      "note": "one row each, highest pitch first"
+    },
+    "top": {
+      "type": "integer",
+      "note": "highest pitch in view"
+    },
+    "step": {
+      "type": "integer",
+      "note": "cursor"
+    },
+    "pitch": {
+      "type": "integer",
+      "note": "cursor"
+    },
+    "notes": {
+      "type": "list",
+      "of": "record"
+    },
+    "under": {
+      "type": "record",
+      "optional": true,
+      "note": "the note under the cursor"
+    },
+    "grid": {
+      "type": "integer",
+      "note": "keys a step is cut into"
+    },
+    "playhead": {
+      "type": "integer",
+      "note": "step under the playhead",
+      "optional": true
+    },
+    "velocity_label": {
+      "type": "string",
+      "note": "word beside the velocity bars"
+    }
+  },
+  "colours": [
+    "value",
+    "accent",
+    "label",
+    "trail",
+    "shade4"
+  ],
+  "composes": [
+    "piano-key",
+    "pitch-cell",
+    "raised-key",
+    "focus-ring",
+    "nudge-mark",
+    "value-bar",
+    "label"
+  ],
+  "records": {
+    "RollNote": {
+      "source": "crates/deck-ui/src/widgets/piano_roll.rs",
+      "fields": {
+        "step": {
+          "type": "integer",
+          "note": "sixteenth it starts on"
+        },
+        "tick": {
+          "type": "integer",
+          "note": "sixteenths of a step after that"
+        },
+        "length": {
+          "type": "integer",
+          "note": "sixteenths held"
+        },
+        "pitch": {
+          "type": "integer",
+          "note": "semitones from the track's pitch"
+        },
+        "velocity": {
+          "type": "integer",
+          "note": "percent"
+        }
+      }
+    }
+  },
+  "rules": [
+    "the 16 steps share the width, 36 px each at the least",
+    "one row for each name"
+  ]
+}

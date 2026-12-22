@@ -1,0 +1,24 @@
+{
+  "id": "synth-scope",
+  "level": "molecule",
+  "version": 2,
+  "status": "checked",
+  "summary": "Line plot of a waveform or curve in a frame.",
+  "use_when": "showing a signal or a shaper",
+  "source": "crates/deck-ui/src/widgets/synth_scope.rs#SynthScope",
+  "bounds": "rect",
+  "inputs": {
+    "points": {
+      "type": "list",
+      "of": "number -1..1"
+    }
+  },
+  "colours": [
+    "line",
+    "accent"
+  ],
+  "composes": [
+    "frame",
+    "plot-line"
+  ]
+}

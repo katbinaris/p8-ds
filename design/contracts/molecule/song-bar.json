@@ -1,0 +1,49 @@
+{
+  "id": "song-bar",
+  "level": "molecule",
+  "version": 2,
+  "status": "checked",
+  "summary": "One bar of the song: head and a cell a track.",
+  "use_when": "a column of a timeline",
+  "source": "crates/deck-ui/src/widgets/song_bar.rs#SongBar",
+  "bounds": "rect",
+  "inputs": {
+    "name": {
+      "type": "string"
+    },
+    "used": {
+      "type": "boolean"
+    },
+    "playing": {
+      "type": "boolean"
+    },
+    "inside_loop": {
+      "type": "boolean"
+    },
+    "progress": {
+      "type": "number"
+    },
+    "steps": {
+      "type": "integer"
+    },
+    "cells": {
+      "type": "list",
+      "of": "integer"
+    },
+    "cursor_row": {
+      "type": "integer",
+      "optional": true
+    }
+  },
+  "colours": [],
+  "composes": [
+    "frame",
+    "label",
+    "bar-cell",
+    "focus-ring"
+  ],
+  "size": {
+    "head_height": 24,
+    "row_height": 23
+  }
+}

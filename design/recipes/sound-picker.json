@@ -1,0 +1,6 @@
+{
+  "id": "sound-picker",
+  "body": [
+    {"use": "list-dialog", "with": {"box": "box", "backdrop": "backdrop", "title": "title", "open": "open", "rows": "rows", "selected": "selected", "tag": "tag", "muted": "muted", "note": "note", "note_ink": "note_ink", "hints": "hints", "time": "time"}}
+  ]
+}

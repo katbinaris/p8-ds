@@ -1,0 +1,23 @@
+{
+ "id": "cloud-rows",
+ "helper": true,
+ "define": {
+  "col": "min(int(u * lane.cols), max(lane.cols - 1, 0))",
+  "sum": "0.0"
+ },
+ "body": [
+  {
+   "for": "row",
+   "from": "first",
+   "to": "last",
+   "do": [
+    {
+     "let": {
+      "sum": "sum + at(lane.heights, row * lane.cols + col, 0.0)"
+     }
+    }
+   ]
+  }
+ ],
+ "slot": "sum"
+}

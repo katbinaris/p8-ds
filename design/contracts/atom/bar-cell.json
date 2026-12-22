@@ -1,0 +1,34 @@
+{
+  "id": "bar-cell",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "A track's cell in a song bar, with step marks and beat dots.",
+  "use_when": "one track in one bar",
+  "source": "crates/deck-ui/src/widgets/bar_cell.rs#BarCell",
+  "bounds": "rect",
+  "inputs": {
+    "face": {
+      "type": "colour"
+    },
+    "marks": {
+      "type": "integer",
+      "optional": true
+    },
+    "steps": {
+      "type": "integer"
+    },
+    "step_w": {
+      "type": "integer"
+    },
+    "done": {
+      "type": "integer"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "frame",
+    "rounded",
+    "step-dot"
+  ]
+}

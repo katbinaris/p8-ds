@@ -1,0 +1,39 @@
+{
+  "id": "frame",
+  "level": "atom",
+  "version": 2,
+  "status": "checked",
+  "summary": "Rounded box: ground, ring and shadow, each optional.",
+  "use_when": "a strip, box or dialog behind content",
+  "source": "crates/deck-ui/src/widgets/frame.rs#Frame",
+  "bounds": "rect",
+  "inputs": {
+    "ground": {
+      "type": "colour",
+      "optional": true
+    },
+    "ring": {
+      "type": "colour",
+      "optional": true
+    },
+    "radius": {
+      "type": "integer",
+      "note": "radius token for keys and cells, radius + 2 for a panel, box_radius for a box over the screen"
+    },
+    "ring_w": {
+      "type": "integer",
+      "note": "1, or the ring_w token"
+    },
+    "shadow": {
+      "type": "colour",
+      "optional": true,
+      "note": "a solid copy shadow_offset down and right"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "rounded",
+    "rect",
+    "outline"
+  ]
+}

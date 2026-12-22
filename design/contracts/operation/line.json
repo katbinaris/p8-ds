@@ -1,0 +1,29 @@
+{
+  "id": "line",
+  "level": "operation",
+  "version": 1,
+  "status": "checked",
+  "summary": "1 px line.",
+  "use_when": "curves and guides",
+  "source": "crates/deck-ui/src/draw.rs#draw_line",
+  "bounds": "point",
+  "inputs": {
+    "x0": {
+      "type": "integer"
+    },
+    "y0": {
+      "type": "integer"
+    },
+    "x1": {
+      "type": "integer"
+    },
+    "y1": {
+      "type": "integer"
+    },
+    "color": {
+      "type": "colour"
+    }
+  },
+  "colours": [],
+  "composes": []
+}

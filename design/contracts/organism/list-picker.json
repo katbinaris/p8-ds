@@ -1,0 +1,44 @@
+{
+  "id": "list-picker",
+  "level": "organism",
+  "version": 2,
+  "status": "checked",
+  "summary": "Scrolling list with one highlighted row.",
+  "use_when": "choosing one of many names",
+  "source": "crates/deck-ui/src/widgets/list_picker.rs#ListPicker",
+  "bounds": "rect",
+  "inputs": {
+    "rows": {
+      "type": "list",
+      "of": "string"
+    },
+    "selected": {
+      "type": "integer"
+    },
+    "tag": {
+      "type": "record",
+      "optional": true,
+      "note": "row index and short note"
+    },
+    "muted": {
+      "type": "integer",
+      "optional": true,
+      "note": "row drawn grey"
+    }
+  },
+  "colours": [
+    "canvas",
+    "cell",
+    "label",
+    "value",
+    "accent"
+  ],
+  "composes": [
+    "list-row",
+    "label",
+    "track-bar"
+  ],
+  "size": {
+    "row_height": 34
+  }
+}

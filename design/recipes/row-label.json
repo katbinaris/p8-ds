@@ -1,0 +1,9 @@
+{
+  "id": "row-label",
+  "body": [
+    { "let": { "ink": "sounding ? 15 : selected ? 6 : muted ? 3 : 5" } },
+    { "if": "rect.h >= t.tall_h + 4",
+      "then": [ { "op": "text-tall", "at": ["rect.x", "rect.y + div(rect.h - t.tall_h, 2)"], "text": "text", "color": "ink" } ],
+      "else": [ { "op": "text", "at": ["rect.x", "rect.y + div(rect.h - t.glyph_h, 2)"], "text": "text", "color": "ink" } ] }
+  ]
+}

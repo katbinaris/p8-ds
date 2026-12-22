@@ -1,0 +1,59 @@
+{
+ "id": "boot-dust",
+ "helper": true,
+ "body": [
+  {
+   "if": "age >= 0 && age < 0.4",
+   "then": [
+    {
+     "let": {
+      "spread": "4 + age * 40",
+      "size": "3.5 * (1 - age / 0.4)"
+     }
+    },
+    {
+     "for": "side",
+     "in": "[-1, 1]",
+     "do": [
+      {
+       "for": "puff",
+       "in": "[[1, 0], [0.6, 2.5], [1.35, 1]]",
+       "do": [
+        {
+         "let": {
+          "x": "at[0] + side * spread * puff[0]",
+          "y": "at[1] + 1 - puff[1] - age * 8"
+         }
+        },
+        {
+         "op": "cell-ellipse",
+         "at": [
+          "x",
+          "y"
+         ],
+         "r": [
+          "size + 1",
+          "size"
+         ],
+         "color": 4
+        },
+        {
+         "op": "cell-ellipse",
+         "at": [
+          "x - 0.5",
+          "y - 0.8"
+         ],
+         "r": [
+          "size * 0.6",
+          "size * 0.5"
+         ],
+         "color": 11
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

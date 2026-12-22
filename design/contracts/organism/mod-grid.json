@@ -1,0 +1,47 @@
+{
+  "id": "mod-grid",
+  "level": "organism",
+  "version": 2,
+  "status": "checked",
+  "summary": "Rows of signed values, one cell a step.",
+  "use_when": "per step values such as slide",
+  "source": "crates/deck-ui/src/widgets/mod_grid.rs#ModGrid",
+  "bounds": "rect",
+  "inputs": {
+    "names": {
+      "type": "list",
+      "of": "string"
+    },
+    "values": {
+      "type": "list",
+      "of": "list"
+    },
+    "range": {
+      "type": "integer",
+      "note": "full scale"
+    },
+    "cursor": {
+      "type": "point",
+      "note": "row and step"
+    },
+    "playhead": {
+      "type": "integer",
+      "optional": true
+    }
+  },
+  "colours": [
+    "cell",
+    "value",
+    "accent",
+    "shade1",
+    "line"
+  ],
+  "composes": [
+    "label",
+    "value-cell",
+    "focus-ring"
+  ],
+  "size": {
+    "name_width": 80
+  }
+}

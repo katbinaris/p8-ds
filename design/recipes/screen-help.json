@@ -1,0 +1,36 @@
+{
+  "id": "screen-help",
+  "body": [
+    {
+      "use": "help-popup",
+      "with": {
+        "box": "rect(rect.x + div(rect.w - 560, 2), rect.y + 48 + div(rect.h - 480, 2), 560, 420)",
+        "backdrop": "rect(rect.x, rect.y + t.header_h, rect.w, rect.h - t.header_h)",
+        "title": "title",
+        "open": "open",
+        "tabs": "tabs",
+        "active": "active",
+        "lines": "lines",
+        "keys": "keys",
+        "hints": "hints"
+      },
+      "slot": "slot"
+    },
+    {
+      "if": "slot != null && settings != null",
+      "then": [
+        {
+          "use": "theme-settings",
+          "with": {
+            "rect": "rect(slot[0], slot[1], slot[2], slot[3])",
+            "heading": "settings.heading",
+            "rows": "settings.rows",
+            "selected": "settings.selected",
+            "tag": "settings.tag",
+            "muted": "settings.muted"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "signal-wire",
+  "body": [
+    { "let": { "length": "max(to[0] - from[0], 1)" } },
+    { "for": "x", "from": "from[0]", "to": "to[0]", "step": "3", "do": [
+      { "let": { "u": "(x - from[0]) / length" } },
+      { "let": {
+        "y": "from[1] + (to[1] - from[1]) * u * u * (3 - 2 * u)",
+        "bright": "live && mod(phase - div(x - from[0], 6), 5) == 0"
+      } },
+      { "op": "rect", "rect": ["x", "int(y)", "2", "2"], "color": "bright ? 6 : 3" }
+    ] }
+  ]
+}

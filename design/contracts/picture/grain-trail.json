@@ -1,0 +1,51 @@
+{
+  "id": "grain-trail",
+  "level": "picture",
+  "version": 2,
+  "status": "checked",
+  "summary": "Recent grains in the stereo field: time runs across with the newest at the right, place from left to right runs down.",
+  "use_when": "grain activity",
+  "source": "crates/deck-ui/src/widgets/grain_trail.rs#GrainTrail",
+  "bounds": "rect",
+  "inputs": {
+    "strokes": {
+      "type": "list",
+      "of": "record"
+    }
+  },
+  "colours": [
+    "line",
+    "accent",
+    "trail",
+    "shade3"
+  ],
+  "composes": [],
+  "records": {
+    "Stroke": {
+      "source": "crates/deck-ui/src/widgets/grain_trail.rs",
+      "fields": {
+        "age": {
+          "type": "number",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "pan": {
+          "type": "number",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "length": {
+          "type": "number",
+          "range": [
+            0.0,
+            1.0
+          ]
+        }
+      }
+    }
+  }
+}

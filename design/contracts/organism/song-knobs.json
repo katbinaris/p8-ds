@@ -1,0 +1,21 @@
+{
+  "id": "song-knobs",
+  "level": "organism",
+  "version": 2,
+  "status": "checked",
+  "summary": "Five knobs for track, bar and song.",
+  "use_when": "under the timeline",
+  "source": "crates/deck-ui/src/widgets/knob_blocks.rs#SongKnobs",
+  "bounds": "rect",
+  "inputs": {
+    "knobs": {
+      "type": "list",
+      "of": "record",
+      "note": "each the inputs of knob"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "knob"
+  ]
+}

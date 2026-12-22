@@ -1,0 +1,59 @@
+{
+  "id": "header",
+  "define": {"tab_h": "t.tall_h + 6", "badge_h": "t.tall_h + 3", "key_w": "max(text_width(keys[0]) + 7, t.glyph_h + 6)", "cap_y": "div(tab_h - t.glyph_h - 4 - t.cap_lip, 2)"},
+  "body": [
+    { "op": "rect", "rect": ["rect.x", "rect.y", "rect.w", "rect.h"], "color": "0" },
+    { "let": { "n": "len(names)", "lo": "rect.x + key_w + 17", "hi": "rect.x + rect.w - key_w - 17", "y": "rect.y + 4" } },
+    { "if": "n > 0", "then": [
+      { "let": { "neighbour": "offset > 0 ? mod(active - 1, n) : active" } },
+      { "let": { "step": "div(tall_width(names[neighbour]) + 24 + tall_width(names[mod(neighbour + 1, n)]) + 24, 2) + 14" } },
+      { "let": { "centre": "rect.x + div(rect.w, 2) + int(offset * step)" } },
+      { "use": "header-tab", "with": { "name": "names[active]", "middle": "centre", "active": "true", "lo": "lo", "hi": "hi", "y": "y" } },
+      { "for": "direction", "in": "[1, -1]", "do": [
+        { "let": { "index": "active", "middle": "centre" } },
+        { "for": "k", "from": "0", "to": "n", "do": [
+          { "let": { "next": "mod(index + direction, n)" } },
+          { "let": { "middle": "middle + direction * (div(tall_width(names[index]) + 24 + tall_width(names[next]) + 24, 2) + 14)", "index": "next" } },
+          { "break_if": "abs(middle - centre) > div(rect.w, 2) + 80" },
+          { "use": "header-tab", "with": { "name": "names[index]", "middle": "middle", "active": "index == active", "lo": "lo", "hi": "hi", "y": "y" } }
+        ] }
+      ] },
+      { "use": "dither-fade", "with": { "rect": "rect(lo, y, 88, tab_h)", "color": "0", "from_right": "false" } },
+      { "use": "dither-fade", "with": { "rect": "rect(hi - 88, y, 88, tab_h)", "color": "0", "from_right": "true" } },
+      { "use": "key-cap", "with": { "x": "rect.x + 6", "y": "y + cap_y", "legend": "key_label(keys[0])", "lit": "false" } },
+      { "use": "key-cap", "with": { "x": "rect.x + rect.w - 6 - key_w", "y": "y + cap_y", "legend": "key_label(keys[1])", "lit": "false" } }
+    ] },
+
+    { "let": { "line": "rect.y + 4 + tab_h + 6", "right": "rect.x + rect.w - 8" } },
+    { "for": "badge", "in": "reverse(badges)", "do": [
+      { "let": { "cap_w": "badge.style == 'tip' ? tall_width(badge.control) + 12 : 0" } },
+      { "let": { "w": "tall_width(badge.text) + 12 + (badge.style == 'record' ? 13 : 0) + cap_w" } },
+      { "let": { "bx": "right - w" } },
+      { "let": { "tx": "bx + 6", "ink": "badge.style == 'plain' ? 5 : badge.style == 'filled' ? 0 : 4" } },
+      { "if": "badge.style == 'tip'", "then": [
+        { "use": "frame", "with": { "rect": "rect(bx, line - 2, cap_w, badge_h)", "ground": "4", "ring": "null", "radius": "t.radius", "ring_w": "1", "shadow": "null" } },
+        { "use": "label", "with": { "text": "badge.control", "size": "'tall'", "align": "'left'", "color": "0", "rect": "rect(bx + 6, line, tall_width(badge.control), t.tall_h)" } },
+        { "let": { "tx": "tx + cap_w" } } ] },
+      { "if": "badge.style == 'outline'", "then": [ { "use": "frame", "with": { "rect": "rect(bx, line - 2, w, badge_h)", "ground": "null", "ring": "3", "radius": "t.radius", "ring_w": "1", "shadow": "null" } } ] },
+      { "if": "badge.style == 'filled'", "then": [ { "use": "frame", "with": { "rect": "rect(bx, line - 2, w, badge_h)", "ground": "6", "ring": "null", "radius": "t.radius", "ring_w": "1", "shadow": "null" } } ] },
+      { "if": "badge.style == 'record'", "then": [
+        { "use": "frame", "with": { "rect": "rect(bx, line - 2, w, badge_h)", "ground": "14", "ring": "null", "radius": "t.radius", "ring_w": "1", "shadow": "null" } },
+        { "let": { "ink": "luma(0) > luma(5) ? 0 : 5" } },
+        { "if": "badge.lit", "then": [ { "use": "dot", "with": { "x": "bx + 10", "y": "line - 2 + div(badge_h, 2)", "radius": "4.5", "color": "ink" } } ] },
+        { "let": { "tx": "tx + 13" } } ] },
+      { "use": "label", "with": { "text": "badge.text", "size": "'tall'", "align": "'left'", "color": "ink", "rect": "rect(tx, line, tall_width(badge.text), t.tall_h)" } },
+      { "let": { "right": "bx - 6" } }
+    ] },
+
+    { "let": { "px": "rect.x + 8" } },
+    { "for": "i", "from": "0", "to": "len(path)", "do": [
+      { "let": { "part": "path[i]", "last": "i + 1 == len(path)" } },
+      { "break_if": "px + tall_width(part) + 20 > right" },
+      { "if": "i > 0", "then": [
+        { "use": "label", "with": { "text": "'>'", "size": "'tall'", "align": "'left'", "color": "10", "rect": "rect(px, line, tall_width('>'), t.tall_h)" } },
+        { "let": { "px": "px + 16" } } ] },
+      { "use": "label", "with": { "text": "part", "size": "'tall'", "align": "'left'", "color": "last ? 6 : 5", "rect": "rect(px, line + (last ? round(roll * 6) : 0), tall_width(part), t.tall_h)" } },
+      { "let": { "px": "px + tall_width(part) + 10" } }
+    ] }
+  ]
+}

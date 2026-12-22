@@ -1,0 +1,52 @@
+{
+ "id": "motion-knob",
+ "define": {
+  "d": "dial",
+  "h": "records ? rect.h - 22 : rect.h",
+  "r": "clamp(min(div(h - 2 * t.tall_h - 13, 2), div(rect.w, 2) - 1), 9, 31)",
+  "top": "rect.y + div(max(h - (int(r) + round(27.6 * r / 31) + 2 * t.tall_h + 9), 0), 2)"
+ },
+ "body": [
+  {
+   "use": "knob",
+   "with": {
+    "rect": "rect(rect.x, rect.y, rect.w, h)",
+    "label": "d.label",
+    "value": "d.value",
+    "value_text": "d.value_text",
+    "focused": "d.focused",
+    "dimmed": "d.dimmed",
+    "bipolar": "d.bipolar",
+    "pulse": "d.pulse"
+   }
+  },
+  {
+   "if": "records && mark != null",
+   "then": [
+    {
+     "use": "trace-mark",
+     "with": {
+      "kind": "mark",
+      "x": "rect.x + div(rect.w, 2) - div(min(tall_width(d.label), rect.w), 2) - 8",
+      "y": "top + div(t.tall_h, 2)"
+     }
+    }
+   ]
+  },
+  {
+   "if": "records && trace != null",
+   "then": [
+    {
+     "use": "knob-trace",
+     "with": {
+      "rect": "rect(rect.x, rect.y + rect.h - 21, rect.w, 22)",
+      "values": "trace.values",
+      "head": "trace.head",
+      "recording": "trace.recording",
+      "erased": "trace.erased"
+     }
+    }
+   ]
+  }
+ ]
+}

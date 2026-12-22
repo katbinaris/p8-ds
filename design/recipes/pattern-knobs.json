@@ -1,0 +1,93 @@
+{
+ "id": "pattern-knobs",
+ "define": {
+  "vx": "rect.x + 12",
+  "vw": "rect.w - 24"
+ },
+ "body": [
+  {
+   "let": {
+    "longest": "max(len(dials) * 120 - vw, 0)"
+   }
+  },
+  {
+   "let": {
+    "scroll": "clamp(int(glided * 120) + 60 - div(vw, 2), 0, longest)"
+   }
+  },
+  {
+   "clip": [
+    "vx",
+    "rect.y",
+    "vw",
+    "rect.h"
+   ],
+   "do": [
+    {
+     "for": "i",
+     "from": "0",
+     "to": "len(dials)",
+     "do": [
+      {
+       "let": {
+        "x": "vx + i * 120 - scroll",
+        "d": "dials[i]"
+       }
+      },
+      {
+       "if": "x + 120 >= vx && x <= vx + vw",
+       "then": [
+        {
+         "use": "knob",
+         "with": {
+          "rect": "rect(x, rect.y, 120, rect.h)",
+          "label": "d.label",
+          "value": "d.value",
+          "value_text": "d.value_text",
+          "focused": "d.focused",
+          "dimmed": "d.dimmed",
+          "bipolar": "d.bipolar",
+          "pulse": "d.pulse"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "let": {
+    "middle": "rect.y + div(rect.h, 2) - 8"
+   }
+  },
+  {
+   "if": "scroll > 0",
+   "then": [
+    {
+     "use": "scroll-arrow",
+     "with": {
+      "x": "rect.x",
+      "y": "middle",
+      "left": "true",
+      "tall": "false"
+     }
+    }
+   ]
+  },
+  {
+   "if": "scroll < longest",
+   "then": [
+    {
+     "use": "scroll-arrow",
+     "with": {
+      "x": "rect.x + rect.w - 6",
+      "y": "middle",
+      "left": "false",
+      "tall": "false"
+     }
+    }
+   ]
+  }
+ ]
+}

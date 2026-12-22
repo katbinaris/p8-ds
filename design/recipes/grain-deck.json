@@ -1,0 +1,93 @@
+{
+ "id": "grain-deck",
+ "body": [
+  {
+   "use": "panel",
+   "with": {
+    "rect": "rect",
+    "title": "title",
+    "active": "true"
+   },
+   "slot": "body"
+  },
+  {
+   "let": {
+    "x": "body[0]",
+    "y": "body[1]",
+    "w": "body[2]",
+    "strip": "body[1] + body[3] - min(34, body[3])",
+    "h": "body[3] - min(34, body[3])"
+   }
+  },
+  {
+   "use": "grain-switches",
+   "with": {
+    "switches": "switches",
+    "x": "x + w",
+    "y": "y - 16"
+   }
+  },
+  {
+   "for": "i",
+   "from": "0",
+   "to": "len(knobs)",
+   "do": [
+    {
+     "let": {
+      "k": "knobs[i]"
+     }
+    },
+    {
+     "use": "knob",
+     "with": {
+      "rect": "rect(x + 10 + i * 120, y, 120, h)",
+      "label": "k.label",
+      "value": "k.value",
+      "value_text": "k.value_text",
+      "focused": "k.focused",
+      "dimmed": "k.dimmed",
+      "bipolar": "k.bipolar",
+      "pulse": "k.pulse"
+     }
+    }
+   ]
+  },
+  {
+   "for": "i",
+   "from": "0",
+   "to": "len(voices)",
+   "do": [
+    {
+     "let": {
+      "v": "voices[i]"
+     }
+    },
+    {
+     "use": "chip",
+     "with": {
+      "rect": "rect(x + i * 66, strip + 8, 60, t.tall_h + 8)",
+      "name": "v.name",
+      "face": "v.face",
+      "ink": "v.ink"
+     }
+    }
+   ]
+  },
+  {
+   "for": "i",
+   "from": "0",
+   "to": "len(pages)",
+   "do": [
+    {
+     "use": "chip",
+     "with": {
+      "rect": "rect(x + w - (3 - i) * 78 + 6, strip + 8, 72, t.tall_h + 8)",
+      "name": "pages[i]",
+      "face": "i == page ? 5 : 2",
+      "ink": "i == page ? 0 : 4"
+     }
+    }
+   ]
+  }
+ ]
+}

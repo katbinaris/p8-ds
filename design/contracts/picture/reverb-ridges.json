@@ -1,0 +1,88 @@
+{
+  "id": "reverb-ridges",
+  "level": "picture",
+  "version": 1,
+  "status": "checked",
+  "summary": "Reverb tail as ridges running away.",
+  "use_when": "the reverb",
+  "source": "crates/deck-ui/src/widgets/tail_ridges.rs#TailRidges",
+  "bounds": "rect",
+  "inputs": {
+    "head": {
+      "type": "string"
+    },
+    "length": {
+      "type": "number",
+      "note": "seconds"
+    },
+    "size": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "predelay": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "tone": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "motion": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "shimmer": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "level": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "clock": {
+      "type": "number"
+    },
+    "heard": {
+      "type": "record"
+    }
+  },
+  "colours": [],
+  "composes": [],
+  "records": {
+    "Heard": {
+      "source": "crates/deck-ui/src/widgets/pixel_grid.rs",
+      "fields": {
+        "sent": {
+          "type": "list",
+          "of": "number"
+        },
+        "left": {
+          "type": "list",
+          "of": "number"
+        },
+        "right": {
+          "type": "list",
+          "of": "number"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "envelope-curve",
+  "level": "molecule",
+  "version": 2,
+  "status": "checked",
+  "summary": "Attack, decay, sustain and release as one line.",
+  "use_when": "not used today",
+  "source": "crates/deck-ui/src/widgets/envelope.rs#EnvelopeCurve",
+  "bounds": "rect",
+  "inputs": {
+    "attack": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "note": "share of width"
+    },
+    "decay": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "note": "share of width"
+    },
+    "sustain": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "note": "level"
+    },
+    "release": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "note": "share of width"
+    }
+  },
+  "colours": [
+    "accent"
+  ],
+  "composes": [
+    "plot-line"
+  ]
+}

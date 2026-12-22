@@ -1,0 +1,8 @@
+{
+  "id": "list-dialog",
+  "helper": true,
+  "body": [
+    {"use": "modal", "with": {"box": "box", "backdrop": "backdrop", "title": "title", "open": "open"}, "slot": "body"},
+    {"if": "body != null", "then": [{"let": {"list_h": "max(min(170, body[3]), body[3] - 74)"}}, {"use": "list-picker", "with": {"rect": "rect(body[0], body[1], body[2], list_h)", "rows": "rows", "selected": "selected", "tag": "tag", "muted": "muted"}}, {"use": "label", "with": {"text": "note", "size": "'tall'", "align": "'left'", "color": "note_ink", "rect": "rect(body[0] + 8, body[1] + max(170, body[3] - 74) + 10, tall_width(note), t.tall_h)"}}, {"use": "hint-bar", "with": {"rect": "rect(body[0] - 4, body[1] + max(170, body[3] - 74) + 52, body[2], 24)", "hints": "hints", "time": "time"}}]}
+  ]
+}

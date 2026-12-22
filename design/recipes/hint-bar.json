@@ -1,0 +1,32 @@
+{
+  "id": "hint-bar",
+  "define": { "count": "len(hints)", "room": "rect.w - (count > 1 ? 36 : 0)" },
+  "body": [
+    { "op": "rect", "rect": ["rect.x", "rect.y", "rect.w", "rect.h"], "color": "0" },
+    { "let": { "pages": "[]", "start": "0", "used": "8" } },
+    { "for": "i", "from": "0", "to": "count", "do": [
+      { "let": { "wide": "tall_width(key_label(strip(hints[i][0], '[]'))) + 10 + 6 + tall_width(hints[i][1]) + 18" } },
+      { "if": "i > start && used + wide - 18 > room - 8", "then": [
+        { "let": { "pages": "append(pages, [start, i])", "start": "i", "used": "8" } } ] },
+      { "let": { "used": "used + wide" } }
+    ] },
+    { "let": { "pages": "append(pages, [start, count])" } },
+    { "let": { "turn": "max(time, 0) / 3.5" } },
+    { "let": { "page": "mod(int(turn), len(pages))", "rolled": "min((turn - int(turn)) * 3.5 / 0.25, 1)" } },
+    { "let": { "y": "rect.y + div(rect.h - t.tall_h - 6, 2)" } },
+    { "clip": ["rect.x", "rect.y", "rect.w", "rect.h"], "do": [
+      { "if": "len(pages) == 1 || rolled >= 1 || time < 3.5",
+        "then": [ { "use": "hint-row", "with": { "hints": "hints", "page": "pages[page]", "x": "rect.x", "y": "y" } } ],
+        "else": [
+          { "let": { "drop": "int((1 - rolled) * rect.h)" } },
+          { "use": "hint-row", "with": { "hints": "hints", "page": "pages[page]", "x": "rect.x", "y": "y + drop" } },
+          { "use": "hint-row", "with": { "hints": "hints", "page": "pages[mod(page + len(pages) - 1, len(pages))]", "x": "rect.x", "y": "y + drop - rect.h" } }
+        ] }
+    ] },
+    { "if": "len(pages) > 1", "then": [
+      { "for": "i", "from": "0", "to": "len(pages)", "do": [
+        { "use": "step-dot", "with": { "rect": "rect(rect.x + rect.w - 8 - (len(pages) - i) * 9, rect.y + div(rect.h, 2) - 2, 5, 4)", "color": "i == page ? 6 : 3" } }
+      ] }
+    ] }
+  ]
+}

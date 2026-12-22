@@ -1,0 +1,29 @@
+{
+  "id": "ring",
+  "level": "operation",
+  "version": 1,
+  "status": "checked",
+  "summary": "Ring between two radii.",
+  "use_when": "flashes and arcs",
+  "source": "crates/deck-ui/src/draw.rs#fill_annulus",
+  "bounds": "point",
+  "inputs": {
+    "cx": {
+      "type": "integer"
+    },
+    "cy": {
+      "type": "integer"
+    },
+    "r_in": {
+      "type": "number"
+    },
+    "r_out": {
+      "type": "number"
+    },
+    "color": {
+      "type": "colour"
+    }
+  },
+  "colours": [],
+  "composes": []
+}

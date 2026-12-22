@@ -1,0 +1,32 @@
+{
+  "id": "tab-row",
+  "level": "molecule",
+  "version": 2,
+  "status": "checked",
+  "summary": "Row of tabs naming the groups of knobs under it.",
+  "use_when": "knobs fall into named groups",
+  "source": "crates/deck-ui/src/widgets/tab_row.rs#TabRow",
+  "bounds": "point",
+  "inputs": {
+    "names": {
+      "type": "list",
+      "of": "string"
+    },
+    "active": {
+      "type": "integer"
+    }
+  },
+  "colours": [
+    "canvas",
+    "cell",
+    "label",
+    "value"
+  ],
+  "composes": [
+    "chip"
+  ],
+  "size": {
+    "height": 18,
+    "gap": 6
+  }
+}

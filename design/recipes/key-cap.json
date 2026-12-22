@@ -1,0 +1,9 @@
+{
+  "id": "key-cap",
+  "define": { "cap_h": "t.glyph_h + 4", "w": "max(text_width(legend) + 7, cap_h + 2)" },
+  "body": [
+    { "op": "soft-rect", "rect": ["x", "y + t.cap_lip", "w", "cap_h"], "color": "lit ? 7 : 4" },
+    { "op": "soft-rect", "rect": ["x", "y", "w", "cap_h"], "color": "lit ? 6 : 5" },
+    { "op": "text", "at": ["x + div(w - text_width(legend) + t.advance - t.glyph_w, 2)", "y + div(cap_h - t.glyph_h, 2)"], "text": "legend", "color": "0" }
+  ]
+}

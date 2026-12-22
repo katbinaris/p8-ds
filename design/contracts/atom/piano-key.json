@@ -1,0 +1,33 @@
+{
+  "id": "piano-key",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "One key of a roll's keyboard.",
+  "use_when": "naming the pitch of a row",
+  "source": "crates/deck-ui/src/widgets/piano_key.rs#PianoKey",
+  "bounds": "rect",
+  "inputs": {
+    "name": {
+      "type": "string",
+      "note": "a # makes it a black key"
+    },
+    "here": {
+      "type": "boolean",
+      "note": "the cursor is on this pitch"
+    }
+  },
+  "colours": [
+    "canvas",
+    "cell",
+    "value",
+    "accent"
+  ],
+  "composes": [
+    "soft-rect",
+    "label"
+  ],
+  "rules": [
+    "The name shows on the cursor's key and on every C."
+  ]
+}

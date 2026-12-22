@@ -1,0 +1,110 @@
+{
+ "id": "boot-floor",
+ "helper": true,
+ "body": [
+  {
+   "op": "rect",
+   "rect": [
+    0,
+    76,
+    160,
+    44
+   ],
+   "color": 0
+  },
+  {
+   "for": "k",
+   "from": 0,
+   "to": 9,
+   "do": [
+    {
+     "op": "cell-line",
+     "from": "[80 + (k - 4) * (9 + (77 - 76) * 0.62), 77]",
+     "to": "[80 + (k - 4) * (9 + (120 - 76) * 0.62), 120]",
+     "width": 1,
+     "color": 12
+    }
+   ]
+  },
+  {
+   "for": "row",
+   "from": 0,
+   "to": 4,
+   "do": [
+    {
+     "use": "boot-pad-row",
+     "with": {
+      "row": "row",
+      "down": "down",
+      "fresh": "fresh",
+      "run": "run",
+      "sway": "sway"
+     }
+    }
+   ]
+  },
+  {
+   "for": "k",
+   "from": 0,
+   "to": 7,
+   "do": [
+    {
+     "let": {
+      "y": "78 + k * 3",
+      "spread": "26 - k * 2"
+     }
+    },
+    {
+     "for": "i",
+     "from": 0,
+     "to": 3,
+     "do": [
+      {
+       "let": {
+        "x": "80 + int((noise_px(k * 7 + i) - 0.5) * 2 * spread)",
+        "long": "2 + int(noise_px(k * 11 + i + 40) * (9 - k))"
+       }
+      },
+      {
+       "op": "rect",
+       "rect": [
+        "x - div(long, 2)",
+        "y",
+        "long",
+        1
+       ],
+       "color": "k < 3 ? 6 : 7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "for": "haze",
+   "in": "[[77, 12], [79, 8], [81, 4]]",
+   "do": [
+    {
+     "op": "cell-dither",
+     "rect": [
+      0,
+      "haze[0]",
+      160,
+      2
+     ],
+     "color": 12,
+     "level": "haze[1]"
+    }
+   ]
+  },
+  {
+   "op": "rect",
+   "rect": [
+    0,
+    76,
+    160,
+    1
+   ],
+   "color": 15
+  }
+ ]
+}

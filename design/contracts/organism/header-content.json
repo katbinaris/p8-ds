@@ -1,0 +1,63 @@
+{
+  "id": "header-content",
+  "level": "organism",
+  "version": 2,
+  "status": "checked",
+  "summary": "What the header shows for each screen.",
+  "use_when": "filling the header",
+  "source": "crates/deck-ui/src/widgets/header_content.rs#HeaderContent",
+  "bounds": "rect",
+  "inputs": {
+    "names": {
+      "type": "list",
+      "of": "string"
+    },
+    "active": {
+      "type": "integer"
+    },
+    "offset": {
+      "type": "number"
+    },
+    "path": {
+      "type": "list",
+      "of": "string"
+    },
+    "roll": {
+      "type": "number"
+    },
+    "filter_tip": {
+      "type": "string",
+      "optional": true
+    },
+    "freeze": {
+      "type": "boolean"
+    },
+    "controller": {
+      "type": "boolean",
+      "optional": true,
+      "note": "whether it follows this screen"
+    },
+    "record": {
+      "type": "boolean",
+      "optional": true,
+      "note": "whether the dot is lit"
+    },
+    "transport": {
+      "type": "string"
+    },
+    "tempo": {
+      "type": "string"
+    },
+    "pattern": {
+      "type": "string"
+    },
+    "keys": {
+      "type": "list",
+      "of": "string"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "header"
+  ]
+}

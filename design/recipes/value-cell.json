@@ -1,0 +1,56 @@
+{
+ "id": "value-cell",
+ "body": [
+  {
+   "op": "soft-rect",
+   "rect": [
+    "rect.x",
+    "rect.y",
+    "rect.w",
+    "rect.h"
+   ],
+   "color": "ground"
+  },
+  {
+   "op": "soft-outline",
+   "rect": [
+    "rect.x",
+    "rect.y",
+    "rect.w",
+    "rect.h"
+   ],
+   "color": "3"
+  },
+  {
+   "let": {
+    "mid": "rect.y + div(rect.h, 2)",
+    "v": "clamp(value, -range, range)"
+   }
+  },
+  {
+   "let": {
+    "height": "div((div(rect.h, 2) - 1) * abs(v), range)"
+   }
+  },
+  {
+   "op": "rect",
+   "rect": [
+    "rect.x + 2",
+    "v > 0 ? mid - height : mid",
+    "rect.w - 4",
+    "height"
+   ],
+   "color": "v > 0 ? 6 : 5"
+  },
+  {
+   "op": "rect",
+   "rect": [
+    "rect.x + 2",
+    "mid",
+    "rect.w - 4",
+    "1"
+   ],
+   "color": "4"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "clip-shift",
+  "level": "operation",
+  "version": 1,
+  "status": "checked",
+  "summary": "Draws into part of a target, moved.",
+  "use_when": "scrolling rows and slides",
+  "does": "Wraps a target so that what is drawn at (x, y) lands at (x + dx, y + dy), and only inside clip. It draws nothing by itself.",
+  "edges": [
+    "clip is in the coordinates of the wrapped target, after the move.",
+    "Reading a pixel reads the moved position and ignores clip, so smoothed edges blend with what is there.",
+    "Clearing through it clears only clip.",
+    "An empty clip lets nothing through."
+  ],
+  "web": "renderers/web/extra.js, shifted. Op clip-shift shows it with a sample picture (box, disc, diagonal); color is a sample-only input. The web has no clear operation, so that case is not ported.",
+  "source": "crates/deck-ui/src/shift.rs#Shifted",
+  "bounds": "point",
+  "inputs": {
+    "dx": {
+      "type": "integer"
+    },
+    "dy": {
+      "type": "integer"
+    },
+    "clip": {
+      "type": "rect"
+    }
+  },
+  "colours": [],
+  "composes": [],
+  "call": "new"
+}

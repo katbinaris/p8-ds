@@ -1,0 +1,54 @@
+{
+  "id": "step-matrix",
+  "body": [
+    { "if": "rows > 0 && cols > 0", "then": [
+      { "let": { "label_w": "len(row_labels) == 0 ? 0 : t.row_name_w" } },
+      { "let": { "cw": "max(div(rect.w - label_w, cols), 4)", "ch": "max(div(rect.h, rows), 4)" } },
+      { "let": { "left": "rect.x + label_w" } },
+      { "for": "r", "from": "0", "to": "rows", "do": [
+        { "let": { "muted": "r < 32 && bit(muted_rows, r)", "named": "r < len(row_labels)", "ry": "rect.y + r * ch" } },
+        { "if": "named", "then": [
+          { "use": "row-label", "with": { "rect": "rect(rect.x, ry, t.row_name_w, ch)", "text": "row_labels[r]", "selected": "cursor[0] == r", "muted": "muted", "sounding": "false" } } ] },
+        { "for": "c", "from": "0", "to": "cols", "do": [
+          { "let": {
+            "x": "left + c * cw + 1", "y": "rect.y + r * ch + 1", "w": "max(cw - 2 - t.gap, 2)", "h": "max(ch - 2 - t.gap, 2)",
+            "active": "at(active_cells, r * cols + c, false)", "playing": "c == playhead_col"
+          } },
+          { "use": "step-cell", "with": { "rect": "rect(x, y, w, h)", "on": "active", "playing": "playing", "muted": "muted", "alternate": "mod(div(c, 4), 2) != 0", "pulse": "pulse" } },
+          { "if": "active && playing && !muted && named", "then": [
+            { "use": "row-label", "with": { "rect": "rect(rect.x, ry, t.row_name_w, ch)", "text": "row_labels[r]", "selected": "cursor[0] == r", "muted": "muted", "sounding": "true" } } ] }
+        ] }
+      ] },
+
+      { "for": "r", "from": "0", "to": "rows", "do": [
+        { "let": { "start": "r * cols" } },
+        { "break_if": "start + cols > len(active_cells)" },
+        { "let": { "muted": "r < 32 && bit(muted_rows, r)", "height": "max(div(ch, 3), 2)" } },
+        { "let": { "y": "rect.y + r * ch + div(ch - height, 2)" } },
+        { "for": "step", "from": "0", "to": "cols", "do": [
+          { "if": "active_cells[start + step]", "then": [
+            { "let": { "length": "at(lengths, start + step, 0)", "free": "0" } },
+            { "for": "i", "from": "1", "to": "min(length, cols)", "do": [
+              { "break_if": "active_cells[start + mod(step + i, cols)]" },
+              { "let": { "free": "i" } }
+            ] },
+            { "for": "i", "from": "1", "to": "free + 1", "do": [
+              { "let": { "col": "mod(step + i, cols)" } },
+              { "let": {
+                "from": "left + col * cw - (col == 0 ? -1 : 1)",
+                "to": "left + (col + 1) * cw - (i == free ? t.gap + 1 : -1)"
+              } },
+              { "use": "tie-bar", "with": { "rect": "rect(from, y, to - from, height)", "muted": "muted", "playing": "col == playhead_col" } }
+            ] }
+          ] }
+        ] }
+      ] },
+
+      { "if": "cursor_at != null", "then": [
+        { "use": "focus-ring", "with": {
+          "rect": "rect(left + round(cursor_at[1] * cw) + 1, rect.y + round(cursor_at[0] * ch) + 1, max(cw - 2 - t.gap, 2), max(ch - 2 - t.gap, 2))",
+          "color": "6" } }
+      ] }
+    ] }
+  ]
+}

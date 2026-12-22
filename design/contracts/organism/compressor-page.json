@@ -1,0 +1,45 @@
+{
+  "id": "compressor-page",
+  "level": "organism",
+  "version": 2,
+  "status": "checked",
+  "summary": "Transfer curve, state line and knobs.",
+  "use_when": "the second ROUTER page",
+  "source": "crates/deck-ui/src/widgets/compressor_page.rs#CompressorPage",
+  "bounds": "rect",
+  "inputs": {
+    "curve": {
+      "type": "list",
+      "of": "number 0..1"
+    },
+    "threshold": {
+      "type": "number"
+    },
+    "reduction": {
+      "type": "number"
+    },
+    "reducing": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "knobs": {
+      "type": "list",
+      "of": "record"
+    },
+    "focused": {
+      "type": "integer"
+    },
+    "pulse": {
+      "type": "number"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "card",
+    "transfer-plot",
+    "knob",
+    "label"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "boot-screen",
+  "level": "picture",
+  "version": 1,
+  "status": "checked",
+  "summary": "Animated title screen.",
+  "use_when": "start-up",
+  "source": "crates/deck-ui/src/widgets/boot.rs#BootScreen",
+  "bounds": "screen",
+  "inputs": {
+    "time": {
+      "type": "number",
+      "note": "seconds since it began",
+      "rust": "t"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "boot-scene",
+    "boot-effects",
+    "boot-phrase",
+    "key-cap-tall"
+  ],
+  "motion": [
+    {
+      "driven_by": "time",
+      "what": "the arrival and the loop",
+      "clock": 16.4
+    }
+  ]
+}

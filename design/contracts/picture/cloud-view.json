@@ -1,0 +1,22 @@
+{
+  "id": "cloud-view",
+  "level": "picture",
+  "version": 2,
+  "status": "internal",
+  "summary": "Turnable view of the cloud's box: 300 along the lanes, 180 across, 60 up, fitted to its rectangle. The recipe draws the box edges.",
+  "use_when": "only inside its parent picture",
+  "source": "crates/deck-ui/src/widgets/cloud_view.rs#Projection",
+  "bounds": "rect",
+  "inputs": {
+    "yaw": {
+      "type": "number",
+      "note": "degrees, turn about the vertical axis"
+    },
+    "tilt": {
+      "type": "number",
+      "note": "degrees, elevation of the viewpoint"
+    }
+  },
+  "colours": [],
+  "composes": []
+}

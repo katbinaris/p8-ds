@@ -1,0 +1,327 @@
+{
+ "id": "drum-skins",
+ "define": {
+  "n": "min(div(min(rect.w, rect.h), 3), 96)",
+  "g": "rect(rect.x + div(rect.w - n * 3, 2), rect.y + div(rect.h - n * 3, 2), n, n)",
+  "size": "1.12 - 0.28 * tune",
+  "drop": "hit * 2.5",
+  "shell": "[[10, 3, 9], [6, 7, 12], [15, 6, 7]][min(int(warmth * 3), 2)]",
+  "head": "[[10, 3, 9], [4, 10, 3], [5, 11, 4]][min(int(tone * 3), 2)]"
+ },
+ "body": [
+  {
+   "if": "kind == 'kick'",
+   "then": [
+    {
+     "let": {
+      "r": "28 * size",
+      "d": "6 + 15 * decay",
+      "cx": "50 - d * 0.45",
+      "cy": "52 + d * 0.22 + drop"
+     }
+    },
+    {
+     "let": {
+      "a": "r * 0.72",
+      "b": "r",
+      "c": "r * 0.26"
+     }
+    },
+    {
+     "op": "pen-line",
+     "grid": "g",
+     "pts": "[[cx - a * 0.6, cy + b * 0.6], [cx - a, cy + b + 8]]",
+     "width": 2,
+     "color": 4
+    },
+    {
+     "op": "pen-line",
+     "grid": "g",
+     "pts": "[[cx + a * 0.6, cy + b * 0.9], [cx + a * 0.9, cy + b + 10]]",
+     "width": 2,
+     "color": 4
+    },
+    {
+     "op": "pen-area",
+     "grid": "g",
+     "pts": "arc(cx + d, cy - d * 0.5, a * 1, b * 1, c * 1, 0, 1)",
+     "color": "shell[2]",
+     "ink": 5
+    },
+    {
+     "let": {
+      "ta": "atan2(-b, -0.5 * a - c)",
+      "tb": "ta + 3.1415927"
+     }
+    },
+    {
+     "let": {
+      "p": "[a * cos(ta), b * sin(ta) + c * cos(ta)]",
+      "q": "[a * cos(tb), b * sin(tb) + c * cos(tb)]"
+     }
+    },
+    {
+     "let": {
+      "up": "p[1] < q[1] ? p : q",
+      "down": "p[1] < q[1] ? q : p"
+     }
+    },
+    {
+     "for": "band",
+     "in": "[[0, 0.3, shell[0]], [0.3, 0.65, shell[1]], [0.65, 1, shell[2]]]",
+     "do": [
+      {
+       "let": {
+        "f0": "band[0]",
+        "f1": "band[1]"
+       }
+      },
+      {
+       "let": {
+        "m0": "[up[0] + (down[0] - up[0]) * f0, up[1] + (down[1] - up[1]) * f0]",
+        "o0": "sin(3.1415927 * f0) * a * 0.9"
+       }
+      },
+      {
+       "let": {
+        "m1": "[up[0] + (down[0] - up[0]) * f1, up[1] + (down[1] - up[1]) * f1]",
+        "o1": "sin(3.1415927 * f1) * a * 0.9"
+       }
+      },
+      {
+       "let": {
+        "b0": "[m0[0] + o0 * 0.45, m0[1] - o0 * 0.22]",
+        "b1": "[m1[0] + o1 * 0.45, m1[1] - o1 * 0.22]"
+       }
+      },
+      {
+       "op": "pen-area",
+       "grid": "g",
+       "pts": "[[cx + b0[0] + d * 0, cy + b0[1] - d * 0.5 * 0], [cx + b0[0] + d * 1, cy + b0[1] - d * 0.5 * 1], [cx + b1[0] + d * 1, cy + b1[1] - d * 0.5 * 1], [cx + b1[0] + d * 0, cy + b1[1] - d * 0.5 * 0]]",
+       "color": "band[2]",
+       "ink": "null"
+      }
+     ]
+    },
+    {
+     "op": "pen-line",
+     "grid": "g",
+     "pts": "[[cx + up[0] + d * 0, cy + up[1] - d * 0.5 * 0], [cx + up[0] + d * 1, cy + up[1] - d * 0.5 * 1]]",
+     "width": 1,
+     "color": 5
+    },
+    {
+     "op": "pen-line",
+     "grid": "g",
+     "pts": "[[cx + down[0] + d * 0, cy + down[1] - d * 0.5 * 0], [cx + down[0] + d * 1, cy + down[1] - d * 0.5 * 1]]",
+     "width": 1,
+     "color": 5
+    },
+    {
+     "op": "pen-area",
+     "grid": "g",
+     "pts": "arc(cx, cy, a * 1, b * 1, c * 1, 0, 1)",
+     "color": "shell[1]",
+     "ink": 5
+    },
+    {
+     "op": "pen-lit",
+     "grid": "g",
+     "pts": "arc(cx, cy, a * 0.86, b * 0.86, c * 0.86, 0, 1)",
+     "from": "cx - a",
+     "to": "cx + a",
+     "ramp": "head",
+     "ink": 5
+    },
+    {
+     "op": "pen-area",
+     "grid": "g",
+     "pts": "arc(cx, cy, a * 0.34, b * 0.34, c * 0.34, 0, 1)",
+     "color": "hit > 0.2 ? 6 : 0",
+     "ink": "head[2]"
+    },
+    {
+     "op": "pen-line",
+     "grid": "g",
+     "pts": "arc(cx, cy, a * 0.64, b * 0.64, c * 0.64, 0.55, 0.7)",
+     "width": 1,
+     "color": 5
+    },
+    {
+     "let": {
+      "back": "6 + 18 * extra * (1 - hit)"
+     }
+    },
+    {
+     "let": {
+      "tip": "[cx - back, cy]"
+     }
+    },
+    {
+     "op": "pen-line",
+     "grid": "g",
+     "pts": "[[tip[0] - 4, cy + b + 8], tip]",
+     "width": 2,
+     "color": 7
+    },
+    {
+     "use": "drum-blob",
+     "with": {
+      "g": "g",
+      "at": "tip",
+      "r": 4,
+      "color": 6,
+      "shine": 5
+     }
+    }
+   ]
+  },
+  {
+   "if": "kind == 'snare'",
+   "then": [
+    {
+     "let": {
+      "h": "12 + 20 * decay",
+      "rx": "37 * size",
+      "top": "58 - h * 0.6 + drop"
+     }
+    },
+    {
+     "let": {
+      "wires": "3 + int(extra * 10)"
+     }
+    },
+    {
+     "for": "k",
+     "from": "0",
+     "to": "wires",
+     "do": [
+      {
+       "let": {
+        "u": "-0.72 + 1.44 * k / (wires - 1)"
+       }
+      },
+      {
+       "let": {
+        "y": "top + h + rx * 0.42 * sqrt(1 - u * u)",
+        "x": "50 + rx * u"
+       }
+      },
+      {
+       "op": "pen-line",
+       "grid": "g",
+       "pts": "[[x, y], [x + 2, y + 6 + hit * 2]]",
+       "width": 1,
+       "color": "mod(k, 2) == 0 ? 5 : 4"
+      }
+     ]
+    },
+    {
+     "use": "drum-can",
+     "with": {
+      "g": "g",
+      "top": "top",
+      "rx": "rx",
+      "h": "h",
+      "shell": "shell",
+      "head": "head"
+     }
+    },
+    {
+     "use": "drum-stick",
+     "with": {
+      "g": "g",
+      "from": "[8, top - 26 - 12 * (1 - hit)]",
+      "tip": "[42, top - 6 * (1 - hit)]"
+     }
+    }
+   ]
+  },
+  {
+   "if": "kind == 'rim'",
+   "then": [
+    {
+     "let": {
+      "h": "12 + 20 * decay",
+      "rx": "37 * size",
+      "top": "58 - h * 0.6 + drop"
+     }
+    },
+    {
+     "use": "drum-can",
+     "with": {
+      "g": "g",
+      "top": "top",
+      "rx": "rx",
+      "h": "h",
+      "shell": "shell",
+      "head": "head"
+     }
+    },
+    {
+     "let": {
+      "lift": "2 + 14 * extra * (1 - hit)"
+     }
+    },
+    {
+     "use": "drum-stick",
+     "with": {
+      "g": "g",
+      "from": "[6, top + 14]",
+      "tip": "[50 + rx * 1.02, top - 12 - lift]"
+     }
+    }
+   ]
+  },
+  {
+   "if": "kind == 'tom'",
+   "then": [
+    {
+     "let": {
+      "rx": "29 * size",
+      "h": "20 + 24 * decay",
+      "top": "50 - h * 0.5 + drop"
+     }
+    },
+    {
+     "for": "u",
+     "in": "[-1, 1]",
+     "do": [
+      {
+       "op": "pen-line",
+       "grid": "g",
+       "pts": "[[50 + rx * u, top + h * 0.6], [50 + rx * u * 1.22, 93]]",
+       "width": 2,
+       "color": 4
+      }
+     ]
+    },
+    {
+     "use": "drum-can",
+     "with": {
+      "g": "g",
+      "top": "top",
+      "rx": "rx",
+      "h": "h",
+      "shell": "shell",
+      "head": "head"
+     }
+    },
+    {
+     "let": {
+      "d": "0.15 + 0.45 * extra"
+     }
+    },
+    {
+     "op": "pen-lit",
+     "grid": "g",
+     "pts": "oval(50, top + extra * 2, rx * d, rx * 0.42 * d)",
+     "from": "50 - rx * d",
+     "to": "50 + rx * d",
+     "ramp": "[7, 6, 15]",
+     "ink": "null"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "theme-settings",
+  "level": "organism",
+  "version": 2,
+  "status": "checked",
+  "summary": "A list under a heading.",
+  "use_when": "a settings page",
+  "source": "crates/deck-ui/src/widgets/titled_list.rs#TitledList",
+  "bounds": "rect",
+  "inputs": {
+    "heading": {
+      "type": "string"
+    },
+    "rows": {
+      "type": "list",
+      "of": "string"
+    },
+    "selected": {
+      "type": "integer"
+    },
+    "tag": {
+      "type": "record",
+      "optional": true,
+      "note": "row index and short note"
+    },
+    "muted": {
+      "type": "integer",
+      "optional": true,
+      "note": "row drawn grey"
+    }
+  },
+  "colours": [
+    "label"
+  ],
+  "composes": [
+    "label",
+    "list-picker"
+  ]
+}

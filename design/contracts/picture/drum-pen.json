@@ -1,0 +1,19 @@
+{
+  "id": "drum-pen",
+  "level": "picture",
+  "version": 2,
+  "status": "internal",
+  "summary": "Polygons and lines on a 3 px grid.",
+  "use_when": "only inside its parent picture",
+  "source": "crates/deck-ui/src/widgets/drum_pen.rs#Pen",
+  "bounds": "rect",
+  "inputs": {
+    "strokes": {
+      "type": "list",
+      "of": "record",
+      "note": "in drawing order, each with a kind: area (pts, color, ink or null), lit (pts, from, to, ramp of three, ink or null), check (pts, a, b), line (pts, width, color), blob (at, r, color, shine) or put (x, y, color); points are [x, y] in a 100 x 100 box, put's cell is on the grid"
+    }
+  },
+  "colours": [],
+  "composes": []
+}

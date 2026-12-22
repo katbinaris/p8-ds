@@ -1,0 +1,84 @@
+{
+  "id": "flow-map",
+  "level": "organism",
+  "version": 2,
+  "status": "checked",
+  "summary": "Signal path in blocks with moving wires.",
+  "use_when": "showing routing, view only",
+  "source": "crates/deck-ui/src/widgets/flow_map.rs#FlowMap",
+  "bounds": "rect",
+  "inputs": {
+    "sources": {
+      "type": "list",
+      "of": "record"
+    },
+    "groups": {
+      "type": "list",
+      "of": "record"
+    },
+    "returns": {
+      "type": "list",
+      "of": "record",
+      "note": "name and detail"
+    },
+    "level": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "time": {
+      "type": "number"
+    },
+    "out_label": {
+      "type": "string",
+      "note": "word on the output block"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "node-box",
+    "signal-wire",
+    "level-meter"
+  ],
+  "size": {
+    "min_height": 100
+  },
+  "motion": [
+    {
+      "what": "run along live wires",
+      "driven_by": "time"
+    }
+  ],
+  "records": {
+    "Source": {
+      "source": "crates/deck-ui/src/widgets/flow_map.rs",
+      "fields": {
+        "name": {
+          "type": "string"
+        },
+        "group": {
+          "type": "integer"
+        },
+        "lit": {
+          "type": "boolean"
+        }
+      }
+    },
+    "Group": {
+      "source": "crates/deck-ui/src/widgets/flow_map.rs",
+      "fields": {
+        "name": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "active": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "id": "header",
+  "level": "organism",
+  "version": 2,
+  "status": "checked",
+  "summary": "Screen tabs over a path line with badges.",
+  "use_when": "the top of every screen",
+  "source": "crates/deck-ui/src/widgets/nav_bar.rs#NavBar",
+  "bounds": "rect",
+  "inputs": {
+    "names": {
+      "type": "list",
+      "of": "string"
+    },
+    "active": {
+      "type": "integer"
+    },
+    "offset": {
+      "type": "number",
+      "range": [
+        -1.0,
+        1.0
+      ],
+      "note": "tabs still to travel"
+    },
+    "path": {
+      "type": "list",
+      "of": "string",
+      "note": "last part is focused"
+    },
+    "roll": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "note": "last part drops into place"
+    },
+    "badges": {
+      "type": "list",
+      "of": "record"
+    },
+    "keys": {
+      "type": "list",
+      "of": "string",
+      "note": "the two controls that step through the tabs"
+    }
+  },
+  "colours": [
+    "canvas",
+    "line",
+    "label",
+    "value",
+    "accent",
+    "shade1",
+    "shade3",
+    "record"
+  ],
+  "composes": [
+    "chip",
+    "frame",
+    "label",
+    "dot",
+    "dither-fade",
+    "key-cap",
+    "rect"
+  ],
+  "size": {
+    "height": 46
+  },
+  "motion": [
+    {
+      "what": "tabs slide",
+      "driven_by": "offset",
+      "seconds": 0.18
+    },
+    {
+      "what": "path rolls",
+      "driven_by": "roll",
+      "seconds": 0.3
+    }
+  ],
+  "records": {
+    "Badge": {
+      "source": "crates/deck-ui/src/widgets/nav_bar.rs",
+      "fields": {
+        "text": {
+          "type": "string"
+        },
+        "style": {
+          "type": "enum",
+          "values": [
+            "plain",
+            "outline",
+            "filled",
+            "record",
+            "tip"
+          ]
+        }
+      }
+    }
+  }
+}

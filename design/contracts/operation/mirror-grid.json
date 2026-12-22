@@ -1,0 +1,20 @@
+{
+  "id": "mirror-grid",
+  "level": "operation",
+  "version": 1,
+  "status": "internal",
+  "summary": "3 px grid with a middle column.",
+  "use_when": "effect pictures",
+  "does": "A grid of 3 px cells over a rectangle, an odd number across so there is a middle column, for effect pictures: blocks, single cells, mirrored pairs, 1 cell rings, discs and text.",
+  "edges": [
+    "The width in cells is (rect width / 3 - 1) made odd; the grid is centred in the rectangle. The height is rect height / 3.",
+    "Blocks are cut to the grid; text is not.",
+    "A dotted ring keeps a cell where |dx| + |dy| divides by 3."
+  ],
+  "web": "renderers/web/extra.js, mirrorGrid. Op mirror-grid shows a sample pattern; radius and color are sample-only inputs.",
+  "source": "crates/deck-ui/src/widgets/pixel_grid.rs#Grid",
+  "bounds": "rect",
+  "inputs": {},
+  "colours": [],
+  "composes": []
+}

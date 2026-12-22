@@ -1,0 +1,45 @@
+{
+  "id": "boot-scene",
+  "level": "picture",
+  "version": 1,
+  "status": "internal",
+  "summary": "Sky, sun, mountains and floor.",
+  "use_when": "only inside its parent picture",
+  "source": "crates/deck-ui/src/widgets/boot_scene.rs#sky",
+  "bounds": "rect",
+  "inputs": {
+    "time": {
+      "type": "number",
+      "note": "seconds since the screen began: the sun rises, the stars twinkle"
+    },
+    "flash": {
+      "type": "boolean",
+      "note": "lightning lights the sky and ridges"
+    },
+    "down": {
+      "type": "integer",
+      "note": "letters of the title that have landed, which light pads"
+    },
+    "fresh": {
+      "type": "integer",
+      "note": "pad column just struck, or null"
+    },
+    "run": {
+      "type": "integer",
+      "note": "pad column the beat is on, or null"
+    },
+    "sway": {
+      "type": "number",
+      "note": "pads the floor rows have slid"
+    }
+  },
+  "colours": [],
+  "composes": [],
+  "motion": [
+    {
+      "driven_by": "time",
+      "what": "the sun and stars",
+      "clock": 6
+    }
+  ]
+}

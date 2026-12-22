@@ -1,0 +1,53 @@
+{
+  "id": "song-timeline",
+  "level": "organism",
+  "version": 2,
+  "status": "checked",
+  "summary": "Scrolling bars with track names, loop marks and playhead.",
+  "use_when": "arranging a song",
+  "source": "crates/deck-ui/src/widgets/song_timeline.rs#SongTimeline",
+  "bounds": "rect",
+  "inputs": {
+    "bars": {
+      "type": "list",
+      "of": "record"
+    },
+    "tracks": {
+      "type": "list",
+      "of": "record"
+    },
+    "head": {
+      "type": "string"
+    },
+    "cursor_row": {
+      "type": "integer"
+    },
+    "shown": {
+      "type": "integer"
+    },
+    "scroll": {
+      "type": "number"
+    },
+    "loop_bars": {
+      "type": "list",
+      "of": "integer",
+      "optional": true
+    },
+    "position": {
+      "type": "number",
+      "optional": true
+    },
+    "name_w": {
+      "type": "integer"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "song-bar",
+    "clip-shift",
+    "loop-bracket",
+    "marker-line",
+    "frame",
+    "label"
+  ]
+}

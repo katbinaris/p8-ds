@@ -1,0 +1,32 @@
+{
+  "id": "stroke",
+  "level": "operation",
+  "version": 1,
+  "status": "checked",
+  "summary": "Line with a width and flat ends.",
+  "use_when": "thick curves",
+  "source": "crates/deck-ui/src/draw.rs#thick_line",
+  "bounds": "point",
+  "inputs": {
+    "x0": {
+      "type": "number"
+    },
+    "y0": {
+      "type": "number"
+    },
+    "x1": {
+      "type": "number"
+    },
+    "y1": {
+      "type": "number"
+    },
+    "width": {
+      "type": "number"
+    },
+    "color": {
+      "type": "colour"
+    }
+  },
+  "colours": [],
+  "composes": []
+}

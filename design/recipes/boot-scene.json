@@ -1,0 +1,39 @@
+{
+ "id": "boot-scene",
+ "palette": "grey",
+ "body": [
+  {
+   "cells": "[0, 0]",
+   "do": [
+    {
+     "use": "boot-sky",
+     "with": {
+      "time": "time",
+      "flash": "flash"
+     }
+    },
+    {
+     "use": "boot-sun",
+     "with": {
+      "time": "time"
+     }
+    },
+    {
+     "use": "boot-mountains",
+     "with": {
+      "flash": "flash"
+     }
+    },
+    {
+     "use": "boot-floor",
+     "with": {
+      "down": "down",
+      "fresh": "fresh",
+      "run": "run",
+      "sway": "sway"
+     }
+    }
+   ]
+  }
+ ]
+}

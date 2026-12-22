@@ -1,0 +1,68 @@
+{
+ "id": "header-content",
+ "body": [
+  {
+   "let": {
+    "badges": "[]"
+   }
+  },
+  {
+   "if": "filter_tip != null",
+   "then": [
+    {
+     "let": {
+      "badges": "append(badges, badge('FILTER', 'tip', filter_tip, false))"
+     }
+    }
+   ]
+  },
+  {
+   "if": "freeze",
+   "then": [
+    {
+     "let": {
+      "badges": "append(badges, badge('FREEZE', 'filled', '', false))"
+     }
+    }
+   ]
+  },
+  {
+   "if": "controller != null",
+   "then": [
+    {
+     "let": {
+      "badges": "append(badges, badge('MIKRO', controller ? 'filled' : 'outline', '', false))"
+     }
+    }
+   ]
+  },
+  {
+   "if": "record != null",
+   "then": [
+    {
+     "let": {
+      "badges": "append(badges, badge('REC', 'record', '', record))"
+     }
+    }
+   ]
+  },
+  {
+   "let": {
+    "badges": "append(append(append(badges, badge(transport, 'outline', '', false)), badge(tempo, 'plain', '', false)), badge(pattern, 'filled', '', false))"
+   }
+  },
+  {
+   "use": "header",
+   "with": {
+    "rect": "rect",
+    "names": "names",
+    "active": "active",
+    "offset": "offset",
+    "path": "path",
+    "roll": "roll",
+    "badges": "badges",
+    "keys": "keys"
+   }
+  }
+ ]
+}

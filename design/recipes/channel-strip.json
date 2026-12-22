@@ -1,0 +1,33 @@
+{
+  "id": "channel-strip",
+  "define": {
+    "lit_level": "focus == 'level'",
+    "name_h": "min(t.tall_h + 4, rect.h)",
+    "dial_y": "rect.y + name_h",
+    "dial_h": "min(96, rect.h - name_h)",
+    "rest_y": "dial_y + dial_h",
+    "rest_h": "rect.h - name_h - dial_h",
+    "switches_h": "min(2 * (t.tall_h + 8) + 6, rest_h)",
+    "switches_y": "rest_y + rest_h - switches_h",
+    "value_h": "min(t.tall_h + 4, rest_h - switches_h)",
+    "value_y": "switches_y - value_h"
+  },
+  "body": [
+    { "if": "focus != null", "then": [ { "use": "frame", "with": { "rect": "rect", "ground": "null", "ring": "6", "radius": "t.radius", "ring_w": "1", "shadow": "null" } } ] },
+    { "use": "label", "with": { "text": "name", "size": "'tall'", "align": "'centre'", "color": "focus != null ? 6 : 5", "rect": "rect(rect.x, rect.y, rect.w, name_h)" } },
+    { "use": "knob", "with": {
+      "rect": "rect(rect.x, dial_y, rect.w, dial_h)", "label": "pan_label", "value": "pan", "value_text": "pan_text",
+      "focused": "focus == 'pan'", "dimmed": "!has_pan", "bipolar": "true", "pulse": "0" } },
+
+    { "let": { "fx": "rect.x + 2", "fy": "rest_y + 2", "fw": "rect.w - 4", "fh": "value_y - rest_y - 4" } },
+    { "let": { "mid": "fx + div(fw, 2) - 3", "top": "fy + round((1 - clamp(level, 0, 1)) * (fh - 14))" } },
+    { "use": "track-bar", "with": { "rect": "rect(mid, fy, 6, fh)", "track": "3", "fill": "muted ? 10 : lit_level ? 6 : 5", "fraction": "0", "span": "[top + 7 - fy, fy + fh - top - 7]" } },
+    { "use": "marker-line", "with": { "rect": "rect(fx + 4, top, fw - 8, 14)", "color": "lit_level ? 6 : 9" } },
+    { "use": "marker-line", "with": { "rect": "rect(fx + 4, top + 6, fw - 8, 2)", "color": "0" } },
+
+    { "use": "label", "with": { "text": "level_text", "size": "'tall'", "align": "'centre'", "color": "lit_level ? 6 : 15", "rect": "rect(rect.x, value_y, rect.w, value_h)" } },
+
+    { "use": "switch", "with": { "rect": "rect(rect.x + 2, switches_y + 2, rect.w - 4, t.tall_h + 8)", "label": "mute_label", "face": "muted ? 10 : 0", "ink": "muted ? 0 : focus == 'mute' ? 6 : 11", "ring": "focus == 'mute' ? 6 : 3", "rounded": "false", "lift": "0", "bar": "null", "bar_color": "6" } },
+    { "use": "switch", "with": { "rect": "rect(rect.x + 2, switches_y + t.tall_h + 14, rect.w - 4, t.tall_h + 8)", "label": "solo_label", "face": "soloed ? 6 : 0", "ink": "soloed ? 0 : focus == 'solo' ? 6 : 11", "ring": "focus == 'solo' ? 6 : 3", "rounded": "false", "lift": "0", "bar": "null", "bar_color": "6" } }
+  ]
+}

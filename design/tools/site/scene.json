@@ -1,0 +1,30 @@
+{
+  "about": "The screen on the start page: parts at places on 640 x 480. A value $step, $beat, $glide or $wave moves with time.",
+  "step_seconds": 0.125,
+  "items": [
+    { "part": "step-matrix", "rect": [8, 8, 624, 320], "inputs": {
+      "row_labels": ["BD", "SD", "CH", "OH", "CP", "TOM", "GRN1", "GRN2"], "rows": 8, "cols": 16,
+      "active_cells": [
+        true, false, false, false, true, false, false, false, true, false, false, false, true, false, false, false,
+        false, false, false, false, true, false, false, false, false, false, false, false, true, false, false, false,
+        true, false, true, false, true, false, true, false, true, false, true, false, true, false, true, true,
+        false, false, true, false, false, false, true, false, false, false, true, false, false, false, true, false,
+        false, false, false, false, false, false, false, false, false, false, false, false, true, false, false, false,
+        false, false, false, false, false, false, false, false, false, false, false, true, false, false, true, false,
+        true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false,
+        false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false
+      ],
+      "lengths": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0
+      ],
+      "playhead_col": "$step", "cursor": [1, 4], "cursor_at": [1, 4], "muted_rows": 8, "pulse": "$beat"
+    } },
+    { "part": "knob", "rect": [20, 340, 120, 130], "inputs": { "label": "CUTOFF", "value": "$wave", "value_text": "$percent", "focused": true, "dimmed": false, "bipolar": false, "pulse": 0 } },
+    { "part": "knob", "rect": [180, 340, 120, 130], "inputs": { "label": "DECAY", "value": 0.62, "value_text": "62%", "focused": false, "dimmed": false, "bipolar": false, "pulse": 0 } },
+    { "part": "knob", "rect": [340, 340, 120, 130], "inputs": { "label": "PAN", "value": 0.3, "value_text": "L40", "focused": false, "dimmed": false, "bipolar": true, "pulse": 0 } },
+    { "part": "knob", "rect": [500, 340, 120, 130], "inputs": { "label": "DRIVE", "value": 0.5, "value_text": "OFF", "focused": false, "dimmed": true, "bipolar": false, "pulse": 0 } }
+  ]
+}

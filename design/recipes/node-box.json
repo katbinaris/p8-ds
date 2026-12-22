@@ -1,0 +1,17 @@
+{
+  "id": "node-box",
+  "body": [
+    { "if": "kind == 'chip'",
+      "then": [
+        { "op": "soft-rect", "rect": ["rect.x", "rect.y", "rect.w", "rect.h"], "color": "lit ? 6 : 2" },
+        { "op": "text-tall", "at": ["rect.x + div(rect.w - tall_width(name), 2)", "rect.y + div(rect.h - t.tall_h, 2)"], "text": "name", "color": "lit ? 0 : 5" }
+      ],
+      "else": [
+        { "op": "soft-rect", "rect": ["rect.x", "rect.y", "rect.w", "rect.h"], "color": "8" },
+        { "op": "soft-outline", "rect": ["rect.x", "rect.y", "rect.w", "rect.h"], "color": "3" },
+        { "op": "text-scaled", "at": ["kind == 'titled' ? rect.x + div(rect.w - text_width(name) * 2, 2) : rect.x + 12", "rect.y + 8"], "text": "name", "color": "5", "scale": "2" },
+        { "if": "kind == 'block'", "then": [
+          { "op": "text-tall", "at": ["rect.x + 12", "rect.y + rect.h - t.tall_h - 6"], "text": "detail", "color": "lit ? 6 : 10" } ] }
+      ] }
+  ]
+}

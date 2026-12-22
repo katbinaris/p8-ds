@@ -1,0 +1,23 @@
+{
+  "id": "dim-backdrop",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "Dithers what is behind a box.",
+  "use_when": "under a dialog",
+  "source": "crates/deck-ui/src/widgets/overlay.rs#dim",
+  "bounds": "rect",
+  "inputs": {
+    "amount": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "colours": [
+    "canvas"
+  ],
+  "composes": []
+}

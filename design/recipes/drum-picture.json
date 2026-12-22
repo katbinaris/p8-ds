@@ -1,0 +1,69 @@
+{
+ "id": "drum-picture",
+ "define": {
+  "n": "min(div(min(rect.w, rect.h), 3), 96)",
+  "g": "rect(rect.x + div(rect.w - n * 3, 2), rect.y + div(rect.h - n * 3, 2), n, n)",
+  "size": "1.12 - 0.28 * tune"
+ },
+ "body": [
+  {
+   "op": "pen-check",
+   "grid": "g",
+   "pts": "oval(50, 91, 34 * size, 6)",
+   "a": 9,
+   "b": 0
+  },
+  {
+   "if": "kind == 'kick' || kind == 'snare' || kind == 'rim' || kind == 'tom'",
+   "then": [
+    {
+     "use": "drum-skins",
+     "with": {
+      "rect": "rect",
+      "kind": "kind",
+      "tune": "tune",
+      "decay": "decay",
+      "extra": "extra",
+      "tone": "tone",
+      "warmth": "warmth",
+      "hit": "hit"
+     }
+    }
+   ],
+   "else": [
+    {
+     "use": "drum-metals",
+     "with": {
+      "rect": "rect",
+      "kind": "kind",
+      "tune": "tune",
+      "decay": "decay",
+      "extra": "extra",
+      "tone": "tone",
+      "warmth": "warmth",
+      "hit": "hit"
+     }
+    }
+   ]
+  },
+  {
+   "let": {
+    "reach": "3 + 7 * decay",
+    "ink": "hit > 0.2 ? 6 : 3"
+   }
+  },
+  {
+   "for": "spoke",
+   "in": "[[12, 18, -0.8, -0.6], [88, 18, 0.8, -0.6], [50, 9, 0, -1]]",
+   "do": [
+    {
+     "op": "pen-line",
+     "grid": "g",
+     "pts": "[[spoke[0], spoke[1]], [spoke[0] + spoke[2] * reach, spoke[1] + spoke[3] * reach]]",
+     "width": 1,
+     "color": "ink"
+    }
+   ]
+  }
+ ]
+}

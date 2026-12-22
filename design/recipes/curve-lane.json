@@ -1,0 +1,166 @@
+{
+ "id": "curve-lane",
+ "define": {
+  "points": "len(values)"
+ },
+ "body": [
+  {
+   "if": "columns > 0 && points >= columns",
+   "then": [
+    {
+     "let": {
+      "cw": "div(rect.w - name_width, columns)",
+      "per": "div(points, columns)",
+      "x0": "rect.x + name_width"
+     }
+    },
+    {
+     "use": "label",
+     "with": {
+      "text": "name",
+      "size": "'tall'",
+      "align": "'left'",
+      "color": "dimmed ? 10 : 13",
+      "rect": "rect(rect.x, rect.y + div(rect.h, 2) - div(t.tall_h, 2), name_width, t.tall_h)"
+     }
+    },
+    {
+     "for": "c",
+     "from": "0",
+     "to": "columns",
+     "do": [
+      {
+       "use": "pitch-cell",
+       "with": {
+        "rect": "rect(x0 + c * cw + 1, rect.y, cw - 2 - t.gap, rect.h - 2)",
+        "div": "1",
+        "playing": "head != null && div(head, per) == c",
+        "dark": "false",
+        "alternate": "mod(div(c, 4), 2) == 1"
+       }
+      }
+     ]
+    },
+    {
+     "let": {
+      "mid": "rect.y + div(rect.h, 2) - 1",
+      "peak": "0"
+     }
+    },
+    {
+     "op": "rect",
+     "rect": [
+      "x0",
+      "mid",
+      "cw * columns - 2",
+      "1"
+     ],
+     "color": "4"
+    },
+    {
+     "for": "v",
+     "in": "values",
+     "do": [
+      {
+       "let": {
+        "peak": "max(peak, abs(v))"
+       }
+      }
+     ]
+    },
+    {
+     "if": "peak != 0 || marked != 0",
+     "then": [
+      {
+       "let": {
+        "scale": "max(peak, 48)",
+        "reach": "div(rect.h, 2) - 3"
+       }
+      },
+      {
+       "let": {
+        "curve": "[]"
+       }
+      },
+      {
+       "for": "i",
+       "from": "0",
+       "to": "points",
+       "do": [
+        {
+         "let": {
+          "left": "x0 + div(i * cw, per) + 1",
+          "right": "x0 + div((i + 1) * cw, per) + 1",
+          "a": "mid - div(values[i] * reach, scale)",
+          "b": "mid - div(values[mod(i + 1, points)] * reach, scale)"
+         }
+        },
+        {
+         "let": {
+          "w": "right - left"
+         }
+        },
+        {
+         "for": "dx",
+         "from": "0",
+         "to": "w",
+         "do": [
+          {
+           "let": {
+            "curve": "append(curve, [left + dx, a + div((b - a) * dx, max(w, 1))])"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "use": "plot-line",
+       "with": {
+        "points": "curve",
+        "color": "13",
+        "baseline": "mid"
+       }
+      },
+      {
+       "for": "i",
+       "from": "0",
+       "to": "min(points, 64)",
+       "do": [
+        {
+         "if": "bit(marked, i)",
+         "then": [
+          {
+           "let": {
+            "left": "x0 + div(i * cw, per) + 1"
+           }
+          },
+          {
+           "use": "marker-line",
+           "with": {
+            "rect": "rect(left, rect.y + rect.h - 4, x0 + div((i + 1) * cw, per) + 1 - left, 2)",
+            "color": "recording ? 14 : 5"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "if": "head != null",
+     "then": [
+      {
+       "use": "marker-line",
+       "with": {
+        "rect": "rect(x0 + div(head * cw, per) + 1, rect.y, 2, rect.h - 2)",
+        "color": "15"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

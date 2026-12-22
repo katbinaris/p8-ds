@@ -1,0 +1,4 @@
+{
+  "id": "dot",
+  "body": [ { "op": "disc", "at": ["x", "y"], "r": "radius", "color": "color" } ]
+}

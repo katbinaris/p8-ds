@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = ["crates/p8-core", "crates/deck-ui"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+p8-core = { path = "crates/p8-core" }
+deck-ui = { path = "crates/deck-ui" }

@@ -1,0 +1,46 @@
+{
+ "id": "boot-sparks",
+ "helper": true,
+ "body": [
+  {
+   "if": "age >= 0 && age < 0.5",
+   "then": [
+    {
+     "for": "i",
+     "from": 0,
+     "to": "count",
+     "do": [
+      {
+       "let": {
+        "n": "seed + i * 3"
+       }
+      },
+      {
+       "let": {
+        "angle": "-3.1415927 * (0.05 + 0.9 * noise_px(n))",
+        "speed": "30 + 80 * noise_px(n + 1)"
+       }
+      },
+      {
+       "let": {
+        "x": "at[0] + cos(angle) * speed * age",
+        "y": "at[1] + sin(angle) * speed * age + 140 * age * age",
+        "big": "age < 0.22 && noise_px(n + 2) > 0.5 ? 2 : 1"
+       }
+      },
+      {
+       "op": "rect",
+       "rect": [
+        "int(x)",
+        "int(y)",
+        "big",
+        "big"
+       ],
+       "color": "age < 0.18 ? 5 : age < 0.34 ? 6 : 7"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "trace-mark",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "Mark beside a knob name.",
+  "use_when": "showing that a knob has motion",
+  "source": "crates/deck-ui/src/widgets/motion_trace.rs#TraceMark",
+  "bounds": "point",
+  "inputs": {
+    "kind": {
+      "type": "enum",
+      "values": [
+        "motion",
+        "rec",
+        "erase"
+      ]
+    }
+  },
+  "colours": [
+    "motion",
+    "record"
+  ],
+  "composes": [
+    "disc",
+    "rect"
+  ]
+}

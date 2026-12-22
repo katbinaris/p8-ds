@@ -1,0 +1,9 @@
+{
+  "id": "hint-key",
+  "define": { "single": "len(legend) == 1", "cap_h": "t.tall_h + 4", "w": "single ? cap_h : tall_width(legend) + 10", "r": "single ? div(cap_h, 2) : t.radius" },
+  "body": [
+    { "op": "rounded", "rect": ["x", "y + t.hint_lip", "w", "cap_h"], "color": "4", "radius": "r", "ring": "0" },
+    { "op": "rounded", "rect": ["x", "y", "w", "cap_h"], "color": "5", "radius": "r", "ring": "0" },
+    { "op": "text-tall", "at": ["x + div(w - tall_width(legend), 2)", "y + div(cap_h - t.tall_h, 2)"], "text": "legend", "color": "0" }
+  ]
+}

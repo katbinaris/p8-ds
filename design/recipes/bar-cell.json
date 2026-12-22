@@ -1,0 +1,75 @@
+{
+ "id": "bar-cell",
+ "body": [
+  {
+   "use": "frame",
+   "with": {
+    "rect": "rect",
+    "ground": "face",
+    "ring": "null",
+    "radius": "t.radius",
+    "ring_w": "1",
+    "shadow": "null"
+   }
+  },
+  {
+   "if": "marks != null",
+   "then": [
+    {
+     "let": {
+      "bits": "marks"
+     }
+    },
+    {
+     "for": "s",
+     "from": "0",
+     "to": "steps",
+     "do": [
+      {
+       "let": {
+        "left": "rect.x + 3 + s * step_w",
+        "on": "mod(bits, 2) == 1"
+       }
+      },
+      {
+       "if": "on",
+       "then": [
+        {
+         "op": "rounded",
+         "rect": [
+          "left",
+          "rect.y + 4",
+          "max(step_w - 2, 2)",
+          "rect.h - 8"
+         ],
+         "color": "s < done ? 7 : 0",
+         "radius": "2",
+         "ring": "0"
+        }
+       ],
+       "else": [
+        {
+         "if": "mod(s, 4) == 0",
+         "then": [
+          {
+           "use": "step-dot",
+           "with": {
+            "rect": "rect(left, rect.y + div(rect.h, 2) - 1, 2, 2)",
+            "color": "10"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "let": {
+        "bits": "div(bits, 2)"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

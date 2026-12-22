@@ -1,0 +1,25 @@
+{
+ "id": "arp-page",
+ "body": [
+  {
+   "use": "panel",
+   "with": {
+    "rect": "rect",
+    "title": "title",
+    "active": "false"
+   },
+   "slot": "body"
+  },
+  {
+   "use": "note-bar",
+   "with": {
+    "rect": "rect(body[0], body[1], body[2], body[3])",
+    "held": "held",
+    "notes": "notes",
+    "beats": "4",
+    "held_label": "'HELD'",
+    "empty": "off ? 'ARP IS OFF' : 'HOLD PADS TO PLAY'"
+   }
+  }
+ ]
+}

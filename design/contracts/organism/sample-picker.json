@@ -1,0 +1,74 @@
+{
+  "id": "sample-picker",
+  "level": "organism",
+  "version": 2,
+  "status": "checked",
+  "summary": "Sound chips and a file list in a dialog.",
+  "use_when": "replacing a sound from any screen",
+  "source": "crates/deck-ui/src/widgets/sample_dialog.rs#SampleDialog",
+  "bounds": "rect",
+  "inputs": {
+    "backdrop": {
+      "type": "rect"
+    },
+    "title": {
+      "type": "string"
+    },
+    "open": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "sounds": {
+      "type": "list",
+      "of": "string"
+    },
+    "sound": {
+      "type": "integer"
+    },
+    "rows": {
+      "type": "list",
+      "of": "string"
+    },
+    "selected": {
+      "type": "integer"
+    },
+    "tag": {
+      "type": "record",
+      "optional": true,
+      "note": "row index and short note"
+    },
+    "muted": {
+      "type": "integer",
+      "optional": true,
+      "note": "row drawn grey"
+    },
+    "hints": {
+      "type": "list",
+      "of": "record"
+    },
+    "time": {
+      "type": "number"
+    }
+  },
+  "colours": [
+    "canvas",
+    "cell",
+    "value",
+    "accent"
+  ],
+  "composes": [
+    "modal",
+    "chip",
+    "list-picker",
+    "hint-bar"
+  ],
+  "scrim": {
+    "part": "dim-backdrop",
+    "over": "backdrop",
+    "pattern": "4x4 ordered dither",
+    "amount": "open * 0.8125"
+  }
+}

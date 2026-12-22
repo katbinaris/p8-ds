@@ -1,0 +1,30 @@
+{
+  "id": "plot-line",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "A line through points, joined or dabbed with stems to a baseline.",
+  "use_when": "a curve inside a plot",
+  "source": "crates/deck-ui/src/widgets/plot_line.rs#PlotLine",
+  "bounds": "none",
+  "inputs": {
+    "points": {
+      "type": "list",
+      "note": "screen positions, left to right",
+      "of": "point"
+    },
+    "color": {
+      "type": "colour"
+    },
+    "baseline": {
+      "type": "integer",
+      "note": "row the stems reach; the points are then not joined",
+      "optional": true
+    }
+  },
+  "colours": [],
+  "composes": [
+    "line",
+    "rect"
+  ]
+}

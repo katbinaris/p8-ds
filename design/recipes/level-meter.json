@@ -1,0 +1,13 @@
+{
+  "id": "level-meter",
+  "body": [
+    { "let": { "bottom": "rect.y + rect.h", "steps": "div(rect.h, 11)" } },
+    { "let": { "lit": "round(clamp(level, 0, 1) * steps)" } },
+    { "for": "side", "in": "[rect.x, rect.x + rect.w - 40]", "do": [
+      { "for": "step", "from": "0", "to": "steps", "do": [
+        { "op": "rounded", "rect": ["side", "bottom - (step + 1) * 11 + 3", "40", "8"],
+          "color": "step >= lit ? 2 : step >= steps - 2 ? 15 : step >= div(steps * 2, 3) ? 6 : 5", "radius": "t.lamp_radius", "ring": "0" }
+      ] }
+    ] }
+  ]
+}

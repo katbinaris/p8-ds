@@ -1,0 +1,13 @@
+{
+  "id": "trace-mark",
+  "body": [
+    { "if": "kind == 'motion'", "then": [ { "op": "disc", "at": ["x", "y"], "r": "3", "color": "13" } ] },
+    { "if": "kind == 'rec'", "then": [ { "op": "disc", "at": ["x", "y"], "r": "4.5", "color": "14" } ] },
+    { "if": "kind == 'erase'", "then": [
+      { "for": "d", "from": "-3", "to": "4", "do": [
+        { "op": "rect", "rect": ["x + d", "y + d", "2", "1"], "color": "13" },
+        { "op": "rect", "rect": ["x + d", "y - d", "2", "1"], "color": "13" }
+      ] }
+    ] }
+  ]
+}

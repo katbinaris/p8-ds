@@ -1,0 +1,7 @@
+{
+  "id": "theme-settings",
+  "body": [
+    {"use": "label", "with": {"text": "heading", "size": "'tall'", "align": "'left'", "color": "4", "rect": "rect(rect.x + 8, rect.y + 8, tall_width(heading), t.tall_h)"}},
+    {"use": "list-picker", "with": {"rect": "rect(rect.x, rect.y + 30, rect.w, rect.h - 30)", "rows": "rows", "selected": "selected", "tag": "tag", "muted": "muted"}}
+  ]
+}

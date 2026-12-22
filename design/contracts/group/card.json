@@ -1,0 +1,27 @@
+{
+  "id": "card",
+  "level": "group",
+  "version": 1,
+  "status": "checked",
+  "summary": "Frame with no label and a slot for content.",
+  "use_when": "content needs a boundary but no name",
+  "source": "crates/deck-ui/src/widgets/panel.rs#card",
+  "bounds": "rect",
+  "inputs": {},
+  "colours": [
+    "canvas",
+    "line"
+  ],
+  "composes": [
+    "rect",
+    "frame"
+  ],
+  "slot": {
+    "name": "body",
+    "accepts": [
+      "organism",
+      "picture"
+    ],
+    "note": "card returns nothing; callers inset it themselves, by 3, 6 or 8 px today"
+  }
+}

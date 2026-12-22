@@ -1,0 +1,47 @@
+{
+ "id": "song-overview",
+ "body": [
+  {
+   "let": {
+    "width": "div(rect.w, max(len(bars), 1))"
+   }
+  },
+  {
+   "for": "i",
+   "from": "0",
+   "to": "len(bars)",
+   "do": [
+    {
+     "use": "marker-line",
+     "with": {
+      "rect": "rect(rect.x + i * width + 1, rect.y + 3, width - 2, 4)",
+      "color": "bars[i] == 'empty' ? 2 : bars[i] == 'used' ? 4 : 10"
+     }
+    }
+   ]
+  },
+  {
+   "use": "frame",
+   "with": {
+    "rect": "rect(rect.x + int(first * width), rect.y, shown * width, 10)",
+    "ground": "null",
+    "ring": "5",
+    "radius": "t.radius",
+    "ring_w": "1",
+    "shadow": "null"
+   }
+  },
+  {
+   "if": "position != null",
+   "then": [
+    {
+     "use": "marker-line",
+     "with": {
+      "rect": "rect(rect.x + int(position * width), rect.y, 2, 10)",
+      "color": "6"
+     }
+    }
+   ]
+  }
+ ]
+}

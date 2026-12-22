@@ -1,0 +1,12 @@
+/* The start page's right column and its controls, the trust row and the mark. Loaded last. */
+.preview.tour { justify-content: flex-start; gap: 12px; }
+.preview.tour .device { flex: none; }
+.tour-caption, .tour-credits p { margin: 0; text-align: center; }
+.tour-credits { margin-top: auto; }
+/* A pressed control: the site's accent over the outline's face, under its letter. */
+.tour .tour-lit { fill: var(--accent); stroke: none; }
+/* The trust row stands in a little from the sides. */
+.home ul.facts, ul.facts { padding-left: 18px; padding-right: 18px; }
+@media (max-width: 600px) { .home ul.facts, ul.facts { padding-left: 6px; padding-right: 6px; } }
+/* The mark on the start page: a ring in the accent, clear of its own dark square. */
+.rail .mark.on { background: none; box-shadow: 0 0 0 2px var(--accent); }

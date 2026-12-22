@@ -1,0 +1,27 @@
+{
+  "id": "rounded",
+  "level": "operation",
+  "version": 1,
+  "status": "checked",
+  "summary": "Smoothed rounded rectangle or ring.",
+  "use_when": "frames with a chosen radius",
+  "source": "crates/deck-ui/src/smooth.rs#rounded",
+  "bounds": "rect",
+  "inputs": {
+    "color": {
+      "type": "colour"
+    },
+    "radius": {
+      "type": "integer"
+    },
+    "ring": {
+      "type": "integer",
+      "note": "border width, 0 fills"
+    }
+  },
+  "colours": [],
+  "composes": [],
+  "rules": [
+    "Edge pixels take the palette colour nearest the mix; a renderer must match this to be pixel exact."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "grid-pair",
+ "helper": true,
+ "body": [
+  {
+   "use": "grid-put",
+   "with": {
+    "g": "g",
+    "x": "x",
+    "y": "y",
+    "color": "color"
+   }
+  },
+  {
+   "use": "grid-put",
+   "with": {
+    "g": "g",
+    "x": "g.w - 1 - x",
+    "y": "y",
+    "color": "color"
+   }
+  }
+ ]
+}

@@ -1,0 +1,317 @@
+{
+ "id": "reverb-ridges",
+ "body": [
+  {
+   "let": {
+    "n": "div(rect.w, 3) - 1"
+   }
+  },
+  {
+   "let": {
+    "w": "n + 1 - mod(n, 2)"
+   }
+  },
+  {
+   "let": {
+    "g": "rect(rect.x + div(rect.w - w * 3, 2), rect.y, w, div(rect.h, 3))",
+    "mid": "div(w, 2)",
+    "h": "div(rect.h, 3)"
+   }
+  },
+  {
+   "let": {
+    "gap": "round(predelay * 18.0)"
+   }
+  },
+  {
+   "let": {
+    "front": "h - 6 - gap",
+    "deep": "int(20.0 + size * 30.0)",
+    "half_wide": "mid * (0.52 + 0.31 * size)"
+   }
+  },
+  {
+   "let": {
+    "step": "min(length, 3.0) / 11",
+    "tall_all": "h * 0.36 * (0.12 + 0.88 * level)"
+   }
+  },
+  {
+   "for": "j",
+   "from": "0",
+   "to": "11",
+   "do": [
+    {
+     "let": {
+      "row": "10 - j",
+      "t": "(10 - j) / 11.0"
+     }
+    },
+    {
+     "let": {
+      "age": "row * step",
+      "amp": "exp(-4.0 * t * 2.5 / max(length, 0.1))"
+     }
+    },
+    {
+     "let": {
+      "live": "heard(heard.left, age)"
+     }
+    },
+    {
+     "let": {
+      "base": "front - int(t * deep)",
+      "half": "int(half_wide * (1.0 - 0.28 * t))"
+     }
+    },
+    {
+     "let": {
+      "color": "live > 0.65 ? 15 : row < 3 ? 6 : row < 7 ? 7 : 12"
+     }
+    },
+    {
+     "for": "d",
+     "from": "0",
+     "to": "half + 1",
+     "do": [
+      {
+       "let": {
+        "u": "d / half"
+       }
+      },
+      {
+       "let": {
+        "dull": "max(1.0 - max(u - 0.1, 0.0) * (1.0 - tone) * (2.0 + t), 0.06)"
+       }
+      },
+      {
+       "let": {
+        "env": "max(exp(-((u * 1.5) * (u * 1.5))), 0.14) * dull"
+       }
+      },
+      {
+       "let": {
+        "slide": "motion * 7.0 * sin(clock * 1.7 + row * 0.7)",
+        "sway": "motion * 2.5 * sin(clock * 3.0 - u * 9.0 + row)"
+       }
+      },
+      {
+       "let": {
+        "at": "(d + slide + 64.0) / 7.0"
+       }
+      },
+      {
+       "let": {
+        "seed": "int(row * 977) + int(at)",
+        "part": "fract(at)"
+       }
+      },
+      {
+       "let": {
+        "grain": "0.55 + 0.45 * (noise(seed) * (1.0 - part) + noise(seed + 1) * part)"
+       }
+      },
+      {
+       "let": {
+        "height": "tall_all * env * grain * (amp * 0.4 + live * 1.2) * (1.0 - 0.3 * t) + sway * env * amp"
+       }
+      },
+      {
+       "let": {
+        "top": "base - int(max(height, 0.0))"
+       }
+      },
+      {
+       "for": "x",
+       "in": "[mid - d, mid + d]",
+       "do": [
+        {
+         "use": "grid-block",
+         "with": {
+          "g": "g",
+          "x": "x",
+          "y": "top",
+          "wide": "1",
+          "tall": "base - top + 1",
+          "color": "0"
+         }
+        },
+        {
+         "use": "grid-put",
+         "with": {
+          "g": "g",
+          "x": "x",
+          "y": "top",
+          "color": "color"
+         }
+        },
+        {
+         "let": {
+          "dim": "row < 5 ? 12 : 2"
+         }
+        },
+        {
+         "for": "y",
+         "from": "top + 1",
+         "to": "min(base, top + 9)",
+         "do": [
+          {
+           "let": {
+            "k": "y - top"
+           }
+          },
+          {
+           "let": {
+            "lit": "k < 3 ? mod(d + y, 2) == 0 : mod(d + 2 * y, 4) == 0"
+           }
+          },
+          {
+           "if": "lit",
+           "then": [
+            {
+             "use": "grid-put",
+             "with": {
+              "g": "g",
+              "x": "x",
+              "y": "y",
+              "color": "k < 3 ? color : dim"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "let": {
+          "turn": "int(clock * 8.0 * motion)"
+         }
+        },
+        {
+         "let": {
+          "speck": "noise(row * 131 + d + turn * 977)"
+         }
+        },
+        {
+         "if": "speck < 0.22 && d < half - 2",
+         "then": [
+          {
+           "use": "grid-put",
+           "with": {
+            "g": "g",
+            "x": "x",
+            "y": "top - 1 - mod(int(speck * 40.0), 3)",
+            "color": "color"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "let": {
+    "dry": "heard(heard.sent, 0.0)",
+    "half": "int(half_wide * 0.9)"
+   }
+  },
+  {
+   "for": "d",
+   "from": "0",
+   "to": "half + 1",
+   "do": [
+    {
+     "let": {
+      "spike": "mod(d, 2) == 0 ? int(dry * 9.0 * exp(-((d / 14.0) * (d / 14.0)))) : 0"
+     }
+    },
+    {
+     "for": "x",
+     "in": "[mid - d, mid + d]",
+     "do": [
+      {
+       "use": "grid-block",
+       "with": {
+        "g": "g",
+        "x": "x",
+        "y": "h - 3 - spike",
+        "wide": "1",
+        "tall": "spike + 1",
+        "color": "dry > 0.3 ? 5 : 4"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "let": {
+    "tail": "sqrt(heard(heard.left, 0.3))"
+   }
+  },
+  {
+   "for": "i",
+   "from": "0",
+   "to": "int(shimmer * 34.0)",
+   "do": [
+    {
+     "let": {
+      "rise": "fract(clock * (0.12 + noise(i * 5 + 1) * 0.2) + noise(i * 5 + 2))"
+     }
+    },
+    {
+     "let": {
+      "x": "mid - 3 - int(noise(i * 5) * (half_wide - 6.0))",
+      "y": "front - deep + 8 - int(rise * (front - deep - 4))"
+     }
+    },
+    {
+     "if": "y > 11",
+     "then": [
+      {
+       "use": "grid-pair",
+       "with": {
+        "g": "g",
+        "x": "x",
+        "y": "y",
+        "color": "rise < 0.5 ? 5 : 4"
+       }
+      },
+      {
+       "if": "mod(i, 3) == 0 && tail > 0.2",
+       "then": [
+        {
+         "for": "o",
+         "in": "[[1, 0], [-1, 0], [0, 1], [0, -1]]",
+         "do": [
+          {
+           "use": "grid-pair",
+           "with": {
+            "g": "g",
+            "x": "x + o[0]",
+            "y": "y + o[1]",
+            "color": "4"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "use": "grid-text",
+   "with": {
+    "g": "g",
+    "x": "3",
+    "y": "2",
+    "text": "head",
+    "color": "5"
+   }
+  }
+ ]
+}

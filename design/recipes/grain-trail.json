@@ -1,0 +1,74 @@
+{
+ "id": "grain-trail",
+ "body": [
+  {
+   "op": "outline",
+   "rect": [
+    "rect.x",
+    "rect.y",
+    "rect.w",
+    "rect.h"
+   ],
+   "color": 3
+  },
+  {
+   "let": {
+    "ax": "rect.x + 4",
+    "ay": "rect.y + 4",
+    "aw": "max(rect.w - 8, 0)",
+    "ah": "max(rect.h - 8, 0)"
+   }
+  },
+  {
+   "for": "x",
+   "from": "ax",
+   "to": "ax + aw",
+   "step": "6",
+   "do": [
+    {
+     "op": "rect",
+     "rect": [
+      "x",
+      "ay + div(ah, 2)",
+      2,
+      1
+     ],
+     "color": 3
+    }
+   ]
+  },
+  {
+   "for": "s",
+   "in": "strokes",
+   "do": [
+    {
+     "if": "s.age < 1.0",
+     "then": [
+      {
+       "let": {
+        "x": "ax + int((1.0 - s.age) * (aw - 2))",
+        "y": "ay + int(clamp(s.pan, 0.0, 1.0) * (ah - 3))"
+       }
+      },
+      {
+       "let": {
+        "w": "max(min(max(int(s.length * aw), 2), ax + aw - x), 1)",
+        "ink": "s.age < 0.25 ? 6 : s.age < 0.6 ? 7 : 10"
+       }
+      },
+      {
+       "op": "rect",
+       "rect": [
+        "x",
+        "y",
+        "w",
+        2
+       ],
+       "color": "ink"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

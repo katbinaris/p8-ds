@@ -1,0 +1,31 @@
+{
+  "id": "arp-page",
+  "level": "organism",
+  "version": 2,
+  "status": "checked",
+  "summary": "Panel around the arpeggiator bar.",
+  "use_when": "the ARP knob page",
+  "source": "crates/deck-ui/src/widgets/arp_page.rs#ArpPage",
+  "bounds": "rect",
+  "inputs": {
+    "title": {
+      "type": "string"
+    },
+    "held": {
+      "type": "list",
+      "of": "record"
+    },
+    "notes": {
+      "type": "list",
+      "of": "record"
+    },
+    "off": {
+      "type": "boolean"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "panel",
+    "note-bar"
+  ]
+}

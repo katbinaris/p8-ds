@@ -1,0 +1,7 @@
+{
+  "id": "sample-picker",
+  "body": [
+    {"use": "modal", "with": {"box": "box", "backdrop": "backdrop", "title": "title", "open": "open"}, "slot": "body"},
+    {"if": "body != null", "then": [{"let": {"w": "div(body[2], 5)"}}, {"for": "i", "from": "0", "to": "len(sounds)", "do": [{"use": "chip", "with": {"rect": "rect(body[0] + mod(i, 5) * w, body[1] + div(i, 5) * 22, w - 4, 20)", "name": "sounds[i]", "face": "i == sound ? 6 : 2", "ink": "i == sound ? 0 : 5"}}]}, {"use": "list-picker", "with": {"rect": "rect(body[0], body[1] + 48 + 6, body[2], body[3] - 48 - 30 - 8)", "rows": "rows", "selected": "selected", "tag": "tag", "muted": "muted"}}, {"use": "hint-bar", "with": {"rect": "rect(body[0] - 8, body[1] + body[3] - 30 + 6, body[2] + 8, 24)", "hints": "hints", "time": "time"}}]}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "card",
+  "body": [
+    { "op": "rect", "rect": ["rect.x", "rect.y", "rect.w", "rect.h"], "color": "0" },
+    {"use": "frame", "with": {"rect": "rect", "ground": "null", "ring": "3", "radius": "t.radius", "ring_w": "1", "shadow": "null"}}
+  ]
+}

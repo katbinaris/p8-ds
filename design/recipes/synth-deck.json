@@ -1,0 +1,146 @@
+{
+ "id": "synth-deck",
+ "body": [
+  {
+   "use": "panel",
+   "with": {
+    "rect": "rect",
+    "title": "title",
+    "active": "true"
+   },
+   "slot": "body"
+  },
+  {
+   "let": {
+    "bx": "body[0]",
+    "by": "body[1]",
+    "bw": "body[2]",
+    "kh": "body[3] - 34"
+   }
+  },
+  {
+   "for": "slot",
+   "from": "0",
+   "to": "len(knobs)",
+   "do": [
+    {
+     "let": {
+      "k": "knobs[slot]"
+     }
+    },
+    {
+     "use": "motion-knob",
+     "with": {
+      "rect": "rect(bx + left + slot * knob_w, by, knob_w, kh)",
+      "dial": "k.dial",
+      "mark": "k.mark",
+      "trace": "k.trace",
+      "records": "k.records"
+     }
+    }
+   ]
+  },
+  {
+   "let": {
+    "middle": "by + div(kh, 2) - 6"
+   }
+  },
+  {
+   "if": "before",
+   "then": [
+    {
+     "use": "scroll-arrow",
+     "with": {
+      "x": "bx",
+      "y": "middle",
+      "left": "true",
+      "tall": "true"
+     }
+    }
+   ]
+  },
+  {
+   "if": "after",
+   "then": [
+    {
+     "use": "scroll-arrow",
+     "with": {
+      "x": "bx + bw - 8",
+      "y": "middle",
+      "left": "false",
+      "tall": "true"
+     }
+    }
+   ]
+  },
+  {
+   "let": {
+    "count": "max(len(pages), 1)",
+    "width": "min(div(bw, max(len(pages), 1)), 78)",
+    "sum": "0",
+    "fits": "true",
+    "cx": "bx"
+   }
+  },
+  {
+   "for": "i",
+   "from": "0",
+   "to": "len(pages)",
+   "do": [
+    {
+     "let": {
+      "n": "tall_width(pages[i].name)",
+      "sum": "sum + n",
+      "fits": "fits && n + 2 <= width - 4 - 2 * t.gap"
+     }
+    }
+   ]
+  },
+  {
+   "let": {
+    "spare": "div(bw - sum, count)"
+   }
+  },
+  {
+   "for": "i",
+   "from": "0",
+   "to": "len(pages)",
+   "do": [
+    {
+     "let": {
+      "p": "pages[i]",
+      "step": "fits ? width : tall_width(p.name) + spare",
+      "cy": "by + kh + 8",
+      "cw": "step - (fits ? 4 + 2 * t.gap : 2 + t.gap)"
+     }
+    },
+    {
+     "use": "chip",
+     "with": {
+      "rect": "rect(cx, cy, cw, 22)",
+      "name": "p.name",
+      "face": "i == page ? 6 : 2",
+      "ink": "i == page ? 0 : 11"
+     }
+    },
+    {
+     "if": "p.dot",
+     "then": [
+      {
+       "use": "page-dot",
+       "with": {
+        "rect": "rect(cx + cw - 9, cy + 3, 6, 6)",
+        "color": "i == page ? 0 : 13"
+       }
+      }
+     ]
+    },
+    {
+     "let": {
+      "cx": "cx + step"
+     }
+    }
+   ]
+  }
+ ]
+}

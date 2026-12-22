@@ -1,0 +1,17 @@
+{
+  "id": "rect",
+  "level": "operation",
+  "version": 1,
+  "status": "checked",
+  "summary": "Filled rectangle.",
+  "use_when": "any flat area",
+  "source": "crates/deck-ui/src/draw.rs#fill_rect",
+  "bounds": "rect",
+  "inputs": {
+    "color": {
+      "type": "colour"
+    }
+  },
+  "colours": [],
+  "composes": []
+}

@@ -1,0 +1,58 @@
+{
+ "id": "cloud-view",
+ "body": [
+  {
+   "use": "cloud-fit",
+   "with": {
+    "yaw": "yaw",
+    "tilt": "tilt",
+    "rect": "rect"
+   },
+   "slot": "view"
+  },
+  {
+   "for": "i",
+   "from": "0",
+   "to": "8",
+   "do": [
+    {
+     "for": "bit",
+     "in": "[1, 2, 4]",
+     "do": [
+      {
+       "if": "mod(div(i, bit), 2) == 0",
+       "then": [
+        {
+         "use": "cloud-point",
+         "with": {
+          "view": "view",
+          "u": "mod(i, 2)",
+          "w": "mod(div(i, 2), 2)",
+          "h": "div(i, 4) * 60.0"
+         },
+         "slot": "a"
+        },
+        {
+         "use": "cloud-point",
+         "with": {
+          "view": "view",
+          "u": "mod(i + bit, 2)",
+          "w": "mod(div(i + bit, 2), 2)",
+          "h": "div(i + bit, 4) * 60.0"
+         },
+         "slot": "b"
+        },
+        {
+         "op": "line",
+         "from": "[int(a[0]), int(a[1])]",
+         "to": "[int(b[0]), int(b[1])]",
+         "color": "bit == 1 ? 8 : bit == 2 ? 9 : 6"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

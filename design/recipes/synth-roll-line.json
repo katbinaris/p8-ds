@@ -1,0 +1,14 @@
+{
+  "id": "synth-roll-line",
+  "body": [
+    {"let": {"cw": "div(rect.w - t.lane_name_w, 16)"}},
+    {"let": {"none": "len(notes) == 0"}},
+    {"let": {"low": "none ? 0 : 999"}},
+    {"let": {"high": "none ? 0 : 0 - 999"}},
+    {"for": "n", "in": "notes", "do": [{"let": {"low": "min(low, n.pitch)"}}, {"let": {"high": "max(high, n.pitch)"}}]},
+    {"let": {"span": "max(high - low, 12)"}},
+    {"use": "label", "with": {"rect": "rect(rect.x, rect.y + div(rect.h, 2) - div(t.tall_h, 2), t.lane_name_w, t.tall_h)", "text": "'NOTE'", "size": "'tall'", "align": "'left'", "color": "5"}},
+    {"for": "s", "from": "0", "to": "16", "do": [{"let": {"cx": "rect.x + t.lane_name_w + s * cw + 1"}}, {"use": "step-cell", "with": {"rect": "rect(cx, rect.y, cw - 2 - t.gap, rect.h - 2)", "on": "false", "playing": "playhead == s", "muted": "false", "alternate": "mod(div(s, 4), 2) != 0", "pulse": "0"}}]},
+    {"for": "n", "in": "notes", "do": [{"use": "raised-key", "with": {"rect": "rect(rect.x + t.lane_name_w + n.step * cw + 1, rect.y + rect.h - 12 - div((n.pitch - low) * (rect.h - 16), span), min(n.length, 16 - n.step) * cw - 2, 9)", "face": "5", "edge": "4", "lip": "t.synth_lip"}}]}
+  ]
+}

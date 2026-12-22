@@ -1,0 +1,43 @@
+{
+  "id": "transfer-plot",
+  "level": "organism",
+  "version": 2,
+  "status": "checked",
+  "summary": "Compressor curve with a reduction meter.",
+  "use_when": "a level transfer curve",
+  "source": "crates/deck-ui/src/widgets/transfer.rs#TransferPlot",
+  "bounds": "rect",
+  "inputs": {
+    "curve": {
+      "type": "list",
+      "of": "number 0..1"
+    },
+    "threshold": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "reduction": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "colours": [
+    "line",
+    "accent",
+    "shade1",
+    "peak"
+  ],
+  "composes": ["frame", "plot-line", "marker-line", "rect"],
+  "size": {
+    "min": [
+      34,
+      20
+    ]
+  }
+}

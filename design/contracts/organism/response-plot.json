@@ -1,0 +1,53 @@
+{
+  "id": "response-plot",
+  "level": "organism",
+  "version": 2,
+  "status": "checked",
+  "summary": "Filter response with a cutoff marker.",
+  "use_when": "a frequency response",
+  "source": "crates/deck-ui/src/widgets/response_plot.rs#ResponsePlot",
+  "bounds": "rect",
+  "inputs": {
+    "curve": {
+      "type": "list",
+      "of": "number 0..1"
+    },
+    "unity": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "marker": {
+      "type": "number",
+      "optional": true,
+      "note": "cutoff across"
+    },
+    "home": {
+      "type": "number",
+      "optional": true
+    },
+    "ticks": {
+      "type": "list",
+      "of": "record",
+      "note": "position and name"
+    }
+  },
+  "colours": [
+    "panel",
+    "cell",
+    "label",
+    "value",
+    "accent",
+    "shade3",
+    "accent-dim",
+    "peak"
+  ],
+  "composes": [
+    "label",
+    "plot-area",
+    "marker-line",
+    "rect"
+  ]
+}

@@ -1,0 +1,97 @@
+{
+ "id": "boot-stamp",
+ "helper": true,
+ "body": [
+  {
+   "sheet": "face",
+   "do": [
+    {
+     "op": "text-scaled",
+     "at": [
+      "x",
+      "y"
+     ],
+     "text": "'STEAL IT'",
+     "color": 5,
+     "scale": 2
+    }
+   ]
+  },
+  {
+   "op": "cell-rimmed",
+   "source": "face",
+   "at": [
+    2,
+    2
+   ],
+   "rim": 0
+  },
+  {
+   "op": "cell-rimmed",
+   "source": "face",
+   "at": [
+    1,
+    1
+   ],
+   "rim": 0
+  },
+  {
+   "op": "cell-lay",
+   "source": "face",
+   "at": [
+    2,
+    2
+   ],
+   "tint": 12,
+   "level": 16
+  },
+  {
+   "op": "cell-lay",
+   "source": "face",
+   "at": [
+    1,
+    1
+   ],
+   "tint": 12,
+   "level": 16
+  },
+  {
+   "op": "cell-rimmed",
+   "source": "face",
+   "at": [
+    0,
+    0
+   ],
+   "rim": 0
+  },
+  {
+   "for": "row",
+   "from": "face.used[1]",
+   "to": "face.used[3]",
+   "do": [
+    {
+     "for": "col",
+     "from": "face.used[0]",
+     "to": "face.used[2]",
+     "do": [
+      {
+       "if": "cell(face, col, row) >= 0",
+       "then": [
+        {
+         "op": "rect",
+         "rect": [
+          "col",
+          "row",
+          1,
+          1
+         ],
+         "color": "flash ? 5 : (row - y) * 2 >= 7 * 2 ? 6 : 15"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

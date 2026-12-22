@@ -1,0 +1,109 @@
+{
+ "id": "knob",
+ "define": {
+  "full": "31",
+  "foot_full": "27.6",
+  "label_h": "t.tall_h",
+  "text_room": "t.tall_h + t.tall_h + 9"
+ },
+ "body": [
+  {
+   "let": {
+    "r": "clamp(min(div(rect.h - text_room - 4, 2), div(rect.w, 2) - 1), 9, full)",
+    "foot": "round(foot_full * r / full)",
+    "block": "int(r) + foot + text_room",
+    "top": "rect.y + div(max(rect.h - block, 0), 2)",
+    "cx": "rect.x + div(rect.w, 2)",
+    "cy": "top + label_h + 2 + int(r)",
+    "label_ink": "dimmed ? 10 : focused ? 6 : 5",
+    "ink": "dimmed ? 10 : focused ? 6 : 15"
+   }
+  },
+  {
+   "if": "tall_width(label) <= rect.w",
+   "then": [
+    {
+     "use": "label",
+     "with": {
+      "text": "label",
+      "size": "'tall'",
+      "align": "'left'",
+      "color": "label_ink",
+      "rect": "rect(cx - div(tall_width(label), 2), top, tall_width(label), t.tall_h)"
+     }
+    }
+   ],
+   "else": [
+    {
+     "use": "label",
+     "with": {
+      "text": "label",
+      "size": "'small'",
+      "align": "'left'",
+      "color": "label_ink",
+      "rect": "rect(cx - div(text_width(label), 2), top + div(t.tall_h - t.glyph_h, 2) - 1, text_width(label), t.glyph_h)"
+     }
+    }
+   ]
+  },
+  {
+   "use": "knob-face",
+   "with": {
+    "x": "cx",
+    "y": "cy",
+    "radius": "int(r)",
+    "value": "value",
+    "focused": "focused",
+    "dimmed": "dimmed",
+    "bipolar": "bipolar"
+   }
+  },
+  {
+   "if": "focused",
+   "then": [
+    {
+     "use": "flash-ring",
+     "with": {
+      "x": "cx",
+      "y": "cy",
+      "radius": "r",
+      "pulse": "pulse"
+     }
+    }
+   ]
+  },
+  {
+   "let": {
+    "shown": "strip(value_text, '[]')",
+    "ty": "cy + foot + 3"
+   }
+  },
+  {
+   "if": "tall_width(shown) <= rect.w",
+   "then": [
+    {
+     "use": "label",
+     "with": {
+      "text": "shown",
+      "size": "'tall'",
+      "align": "'left'",
+      "color": "ink",
+      "rect": "rect(cx - div(tall_width(shown), 2), ty, tall_width(shown), t.tall_h)"
+     }
+    }
+   ],
+   "else": [
+    {
+     "use": "label",
+     "with": {
+      "text": "shown",
+      "size": "'small'",
+      "align": "'left'",
+      "color": "ink",
+      "rect": "rect(cx - div(text_width(shown), 2), ty, text_width(shown), t.glyph_h)"
+     }
+    }
+   ]
+  }
+ ]
+}

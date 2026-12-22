@@ -1,0 +1,98 @@
+{
+ "id": "filter-popup",
+ "body": [
+  {
+   "use": "modal",
+   "with": {
+    "box": "rect",
+    "backdrop": "backdrop",
+    "title": "title",
+    "open": "open"
+   },
+   "slot": "body"
+  },
+  {
+   "if": "body != null",
+   "then": [
+    {
+     "let": {
+      "step": "div(body[2], max(len(tracks), 1))",
+      "width": "div(body[2], max(len(knobs), 1))"
+     }
+    },
+    {
+     "for": "i",
+     "from": "0",
+     "to": "len(tracks)",
+     "do": [
+      {
+       "let": {
+        "cx": "body[0] + i * step"
+       }
+      },
+      {
+       "use": "chip",
+       "with": {
+        "rect": "rect(cx, body[1], step - 4, 22)",
+        "name": "tracks[i]",
+        "face": "i == track ? 6 : 2",
+        "ink": "i == track ? 0 : 5"
+       }
+      },
+      {
+       "if": "filtered[i]",
+       "then": [
+        {
+         "use": "marker-line",
+         "with": {
+          "rect": "rect(cx + div(step - 4, 2) - 8, body[1] + 25, 16, 3)",
+          "color": "6"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "use": "response-plot",
+     "with": {
+      "rect": "rect(body[0], body[1] + 36, body[2], 156)",
+      "curve": "curve",
+      "unity": "unity",
+      "marker": "marker",
+      "home": "home",
+      "ticks": "ticks"
+     }
+    },
+    {
+     "for": "i",
+     "from": "0",
+     "to": "len(knobs)",
+     "do": [
+      {
+       "use": "knob",
+       "with": {
+        "rect": "rect(body[0] + i * width, body[1] + 202, width, 124)",
+        "value": "knobs[i].value",
+        "label": "knobs[i].label",
+        "value_text": "knobs[i].value_text",
+        "focused": "i == focused",
+        "dimmed": "false",
+        "bipolar": "false",
+        "pulse": "pulse"
+       }
+      }
+     ]
+    },
+    {
+     "use": "hint-bar",
+     "with": {
+      "rect": "rect(body[0] - 4, body[1] + 336, body[2] + 4, 24)",
+      "hints": "hints",
+      "time": "time"
+     }
+    }
+   ]
+  }
+ ]
+}

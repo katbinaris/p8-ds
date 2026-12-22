@@ -1,0 +1,25 @@
+{
+  "id": "figure",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "A name on the left and its value on the right.",
+  "use_when": "one line of a readout column",
+  "source": "crates/deck-ui/src/widgets/figure.rs#Figure",
+  "bounds": "rect",
+  "inputs": {
+    "label": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    }
+  },
+  "colours": [
+    "shade4",
+    "accent"
+  ],
+  "composes": [
+    "label"
+  ]
+}

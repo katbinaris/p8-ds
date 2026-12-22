@@ -1,0 +1,38 @@
+{
+  "id": "pad-legend",
+  "level": "organism",
+  "version": 2,
+  "status": "checked",
+  "summary": "4x4 legend of what the pads do.",
+  "use_when": "a control surface mode is held",
+  "source": "crates/deck-ui/src/widgets/surface_strip.rs#PadLegend",
+  "bounds": "point",
+  "inputs": {
+    "title": {
+      "type": "string"
+    },
+    "cells": {
+      "type": "list",
+      "of": "string",
+      "note": "pad 0 bottom left"
+    },
+    "hit": {
+      "type": "integer",
+      "optional": true
+    }
+  },
+  "colours": [
+    "canvas",
+    "cell",
+    "accent",
+    "shade3",
+    "shade4"
+  ],
+  "composes": ["frame", "label", "chip", "rect"],
+  "size": {
+    "size": [
+      263,
+      85
+    ]
+  }
+}

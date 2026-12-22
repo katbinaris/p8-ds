@@ -1,0 +1,20 @@
+{
+ "id": "flash-ring",
+ "body": [
+  {
+   "if": "pulse > 0",
+   "then": [
+    {
+     "op": "ring",
+     "at": [
+      "x",
+      "y"
+     ],
+     "inner": "radius + 0.5",
+     "outer": "radius + 1.5",
+     "color": "pulse > 0.5 ? 6 : 7"
+    }
+   ]
+  }
+ ]
+}

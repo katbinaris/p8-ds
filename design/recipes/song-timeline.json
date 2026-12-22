@@ -1,0 +1,158 @@
+{
+ "id": "song-timeline",
+ "body": [
+  {
+   "let": {
+    "vx": "rect.x + name_w",
+    "vw": "rect.w - name_w",
+    "width": "div(rect.w - name_w, max(shown, 1))"
+   }
+  },
+  {
+   "let": {
+    "offset": "int(scroll * width)"
+   }
+  },
+  {
+   "clip": [
+    "vx",
+    "rect.y",
+    "vw",
+    "rect.h"
+   ],
+   "do": [
+    {
+     "for": "i",
+     "from": "0",
+     "to": "len(bars)",
+     "do": [
+      {
+       "let": {
+        "x": "vx + int(i * width) - offset",
+        "b": "bars[i]"
+       }
+      },
+      {
+       "if": "x + width > vx && x < vx + vw",
+       "then": [
+        {
+         "use": "song-bar",
+         "with": {
+          "rect": "rect(x, rect.y, width, rect.h)",
+          "name": "b.name",
+          "used": "b.used",
+          "playing": "b.playing",
+          "inside_loop": "b.inside_loop",
+          "progress": "b.progress",
+          "steps": "b.steps",
+          "cells": "b.cells",
+          "cursor_row": "b.cursor_row"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "if": "loop_bars != null",
+     "then": [
+      {
+       "use": "loop-bracket",
+       "with": {
+        "rect": "rect(vx + int(loop_bars[0] * width) - offset, rect.y - 2, 3, rect.h)",
+        "color": "6",
+        "out": "0"
+       }
+      },
+      {
+       "use": "loop-bracket",
+       "with": {
+        "rect": "rect(vx + int((loop_bars[1] + 1) * width) - offset - 3, rect.y - 2, 3, rect.h)",
+        "color": "6",
+        "out": "0 - 9"
+       }
+      }
+     ]
+    },
+    {
+     "if": "position != null",
+     "then": [
+      {
+       "let": {
+        "px": "vx + int(position * width) - offset",
+        "top": "rect.y + 24 - 4"
+       }
+      },
+      {
+       "use": "marker-line",
+       "with": {
+        "rect": "rect(px, top, 2, rect.h - 24 + 4)",
+        "color": "15"
+       }
+      },
+      {
+       "use": "frame",
+       "with": {
+        "rect": "rect(px - 4, top, 10, 4)",
+        "ground": "15",
+        "ring": "null",
+        "radius": "t.radius",
+        "ring_w": "1",
+        "shadow": "null"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "for": "n",
+   "from": "0",
+   "to": "len(tracks)",
+   "do": [
+    {
+     "let": {
+      "y": "rect.y + 24 + n * 23",
+      "track": "tracks[n]"
+     }
+    },
+    {
+     "if": "track.hit",
+     "then": [
+      {
+       "use": "frame",
+       "with": {
+        "rect": "rect(rect.x, y + 1, name_w - 4, 23 - 4)",
+        "ground": "6",
+        "ring": "null",
+        "radius": "t.radius",
+        "ring_w": "1",
+        "shadow": "null"
+       }
+      }
+     ]
+    },
+    {
+     "use": "label",
+     "with": {
+      "text": "track.name",
+      "size": "'tall'",
+      "align": "'left'",
+      "color": "track.hit ? 0 : track.muted ? 3 : n == cursor_row ? 6 : 5",
+      "rect": "rect(rect.x + 3, y + 4, tall_width(track.name), t.tall_h)"
+     }
+    }
+   ]
+  },
+  {
+   "use": "label",
+   "with": {
+    "text": "head",
+    "size": "'tall'",
+    "align": "'left'",
+    "color": "4",
+    "rect": "rect(rect.x + 3, rect.y + 3, tall_width(head), t.tall_h)"
+   }
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+/* The start page below the intro: the facts, the assembly, the palette, the taken-apart part and
+   the PERUN-8 block. Loaded after narrow.css. */
+.facts { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 8px; grid-column: 1 / -1; margin: 0; padding: 20px 0 18px; border-top: 1px solid var(--line); list-style: none; }
+/* The space below is less than above by what the text's line box adds under its baseline, so that
+   both look the same. */
+.facts li { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; color: var(--dim); font-size: 11px; line-height: 1.3; }
+/* One set: one size, one colour (the text's), one line weight. The Rust logo is a filled, one-colour mark, as issued. */
+.facts svg { width: 22px; height: 22px; color: var(--ink); fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+.facts svg.rust path { fill: currentColor; stroke: none; }
+.facts svg.rust path[stroke] { stroke: currentColor; }
+.assembly { display: flex; flex-direction: column; align-items: flex-start; }
+.assembly .catalogue-heading { margin-bottom: 8px; }
+.assembly .lede { margin-bottom: 44px; max-width: 640px; color: var(--dim); }
+/* The screen and its controls in one frame: the column's width, up to a 960 px picture (3 x 640 on
+   a 2x display), and never taller than the window with the control bar (55 px with the frame) and
+   16 px above and below. The floor keeps it usable in a very low window. The 2 px are the frame. */
+.player { align-self: center; width: min(100%, 962px, max(480px, calc((100vh - 87px) * 4 / 3 + 2px))); overflow: hidden; border: 1px solid var(--edge); border-radius: 10px; background: var(--panel); }
+.assembly canvas { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+.player-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 8px; border-top: 1px solid var(--edge); }
+.player-buttons { display: flex; gap: 8px; }
+.player-buttons button { min-height: 36px; padding: 4px 12px; border-color: var(--edge); background: var(--bg); color: var(--ink); white-space: nowrap; }
+.player-buttons button:hover { background: var(--cell); border-color: var(--ink); }
+.player-buttons button:nth-child(2) { min-width: 96px; }
+.player-place { display: flex; gap: 8px; margin: 0; padding: 0 4px; font-size: 12px; }
+.home .doc { flex: none; overflow: visible; }
+.doc figure { margin: 0; }
+.doc pre { max-height: 320px; }
+.doc .catalogue-heading { max-width: none; margin-bottom: 12px; }
+.home .contract > *, .home .colour-section > * { max-width: none; }
+.home .colour-section h4 { margin: 0 0 4px; white-space: nowrap; }
+.families { display: flex; flex-wrap: wrap; gap: 16px 8px; }
+.family { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.run, .numbers { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; }
+.colour-section button.cell { height: 40px; min-height: 40px; min-width: 0; padding: 0; border: 0; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--edge); }
+.colour-section button.cell[aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: -2px; box-shadow: inset 0 0 0 3px var(--bg); }
+.numbers { color: var(--dim); font: 10px ui-monospace, monospace; text-align: center; }
+.readout { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-height: 3.2em; margin: 12px 0 0; font-size: 13px; }
+.readout .dim { color: var(--dim); }
+/* The trust row's icons and words, side by side inside a section. */
+.home ul.palette-facts, .built ul.badge { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px 24px; margin: 8px 0 0; padding: 0; border: 0; list-style: none; }
+.palette-facts li, .built .badge li { flex-direction: row; color: var(--ink); font-size: 12px; }
+.home .colour-section > .palette-note { margin: 8px 0 0; color: var(--dim); font-size: 12px; }
+.built .badge li { padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.built ul.badge { justify-content: center; margin: -8px 0 20px; }
+.doc .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.doc .two > * { min-width: 0; }
+.stage-frame { display: grid; place-items: center; overflow: hidden; border-radius: 10px; background: var(--ground); }
+.result { overflow: hidden; border: 1px solid var(--line); border-radius: 10px; }
+.result .stage-frame { padding: 36px 8px; border-radius: 0; }
+.knob-row { display: flex; justify-content: center; gap: 24px; }
+.result-bar { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px; border-top: 1px solid var(--line); }
+.result .tools { justify-content: center; gap: 8px 20px; padding: 0; }
+.result .value input { width: 200px; }
+.result .given { color: var(--dim); text-align: center; }
+.built img, .built canvas { display: block; width: min(100%, 640px); height: auto; margin: 24px auto; border-radius: 10px; }
+.built p { max-width: 620px; color: var(--dim); }
+.built .steal { margin: 16px 0 20px; color: var(--ink); font-size: 19px; }
+.built .intro-actions { justify-content: center; }
+@container (max-width: 540px) {
+  .knob-row { gap: 12px; }
+  .facts { gap: 4px; }
+  .player-buttons { width: 100%; }
+  .player-buttons button { flex: 1; padding-inline: 4px; }
+}
+@media (pointer: coarse) { .colour-section button.cell, .player-buttons button { min-height: 44px; } }

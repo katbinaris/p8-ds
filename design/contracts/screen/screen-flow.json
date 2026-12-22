@@ -1,0 +1,187 @@
+{
+  "id": "screen-flow",
+  "level": "screen",
+  "version": 3,
+  "status": "checked",
+  "summary": "The signal path from tracks to output.",
+  "use_when": "seeing how sounds reach the output",
+  "source": "crates/deck-ui/src/widgets/screen_flow.rs#ScreenFlow",
+  "bounds": "screen",
+  "inputs": {
+    "header": {
+      "type": "record",
+      "optional": true,
+      "note": "a HeaderContent; absent when the header is drawn by someone else"
+    },
+    "map": {
+      "type": "record",
+      "note": "a FlowMap"
+    },
+    "hints": {
+      "type": "list",
+      "of": "record",
+      "note": "control and action pairs, in device names"
+    },
+    "time": {
+      "type": "number",
+      "note": "seconds; turns the hint pages"
+    }
+  },
+  "records": {
+    "HeaderContent": {
+      "source": "crates/deck-ui/src/widgets/header_content.rs",
+      "fields": {
+        "names": {
+          "type": "list",
+          "of": "string"
+        },
+        "active": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "number"
+        },
+        "path": {
+          "type": "list",
+          "of": "string"
+        },
+        "roll": {
+          "type": "number"
+        },
+        "filter_tip": {
+          "type": "string",
+          "optional": true
+        },
+        "freeze": {
+          "type": "boolean"
+        },
+        "controller": {
+          "type": "boolean",
+          "optional": true
+        },
+        "record": {
+          "type": "boolean",
+          "optional": true
+        },
+        "transport": {
+          "type": "string"
+        },
+        "tempo": {
+          "type": "string"
+        },
+        "pattern": {
+          "type": "string"
+        },
+        "keys": {
+          "type": "list",
+          "of": "string"
+        }
+      }
+    },
+    "FlowMap": {
+      "source": "crates/deck-ui/src/widgets/flow_map.rs",
+      "fields": {
+        "sources": {
+          "type": "list",
+          "of": "record"
+        },
+        "groups": {
+          "type": "list",
+          "of": "record"
+        },
+        "returns": {
+          "type": "list",
+          "of": "record",
+          "note": "name and detail"
+        },
+        "level": {
+          "type": "number",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "time": {
+          "type": "number"
+        },
+        "out_label": {
+          "type": "string",
+          "note": "word on the output block"
+        }
+      }
+    },
+    "Source": {
+      "source": "crates/deck-ui/src/widgets/flow_map.rs",
+      "fields": {
+        "name": {
+          "type": "string"
+        },
+        "group": {
+          "type": "integer"
+        },
+        "lit": {
+          "type": "boolean"
+        }
+      }
+    },
+    "Group": {
+      "source": "crates/deck-ui/src/widgets/flow_map.rs",
+      "fields": {
+        "name": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "active": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "colours": [
+    "canvas"
+  ],
+  "composes": [
+    "header-content",
+    "flow-map",
+    "hint-bar",
+    "rect"
+  ],
+  "regions": [
+    {
+      "name": "header",
+      "height": 46,
+      "holds": [
+        "header",
+        "header-content"
+      ]
+    },
+    {
+      "name": "body",
+      "holds": [
+        "flow-map"
+      ]
+    },
+    {
+      "name": "footer",
+      "height": 22,
+      "holds": [
+        "hint-bar"
+      ]
+    }
+  ],
+  "size": {
+    "screen": [
+      640,
+      480
+    ],
+    "also": [
+      720,
+      720
+    ]
+  },
+  "rules": [
+    "the map takes the height: chips and group boxes stretch with it"
+  ]
+}

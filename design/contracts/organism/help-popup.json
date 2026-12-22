@@ -1,0 +1,62 @@
+{
+  "id": "help-popup",
+  "level": "organism",
+  "version": 2,
+  "status": "checked",
+  "summary": "Tabs, lines of controls and hints in a dialog.",
+  "use_when": "help",
+  "source": "crates/deck-ui/src/widgets/help_popup.rs#HelpPopup",
+  "bounds": "rect",
+  "inputs": {
+    "backdrop": {
+      "type": "rect"
+    },
+    "title": {
+      "type": "string"
+    },
+    "open": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "tabs": {
+      "type": "list",
+      "of": "string"
+    },
+    "active": {
+      "type": "integer"
+    },
+    "lines": {
+      "type": "list",
+      "of": "record",
+      "note": "button, key, meaning"
+    },
+    "keys": {
+      "type": "boolean",
+      "note": "show the key column"
+    },
+    "hints": {
+      "type": "list",
+      "of": "record"
+    }
+  },
+  "colours": [
+    "label",
+    "shade4"
+  ],
+  "composes": [
+    "modal",
+    "help-tabs",
+    "key-cap-tall",
+    "label",
+    "hint-bar"
+  ],
+  "scrim": {
+    "part": "dim-backdrop",
+    "over": "backdrop",
+    "pattern": "4x4 ordered dither",
+    "amount": "open * 0.8125"
+  }
+}

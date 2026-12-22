@@ -1,0 +1,33 @@
+{
+  "id": "text-tall",
+  "level": "operation",
+  "version": 1,
+  "status": "checked",
+  "summary": "6x14 text.",
+  "use_when": "anything that must be read",
+  "source": "crates/deck-ui/src/draw.rs#draw_text_tall",
+  "bounds": "point",
+  "inputs": {
+    "x": {
+      "type": "integer"
+    },
+    "y": {
+      "type": "integer"
+    },
+    "text": {
+      "type": "string"
+    },
+    "color": {
+      "type": "colour"
+    }
+  },
+  "colours": [],
+  "composes": [],
+  "size": {
+    "glyph": [
+      6,
+      14
+    ],
+    "advance": 8
+  }
+}

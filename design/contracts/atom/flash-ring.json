@@ -1,0 +1,34 @@
+{
+  "id": "flash-ring",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "Thin ring that flashes round a control and fades.",
+  "use_when": "a control has just taken focus",
+  "source": "crates/deck-ui/src/widgets/flash_ring.rs#FlashRing",
+  "bounds": "point",
+  "inputs": {
+    "pulse": {
+      "type": "number",
+      "note": "nothing is drawn at 0",
+      "range": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "colours": [
+    "accent",
+    "trail"
+  ],
+  "composes": [
+    "ring"
+  ],
+  "motion": [
+    {
+      "what": "ring flash",
+      "driven_by": "pulse",
+      "seconds": 0.3
+    }
+  ]
+}

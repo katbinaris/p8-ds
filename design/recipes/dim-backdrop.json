@@ -1,0 +1,6 @@
+{
+  "id": "dim-backdrop",
+  "body": [
+    { "op": "dim", "rect": ["rect.x", "rect.y", "rect.w", "rect.h"], "amount": "amount" }
+  ]
+}

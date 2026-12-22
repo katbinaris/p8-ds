@@ -1,0 +1,26 @@
+{
+  "id": "chip",
+  "level": "atom",
+  "version": 2,
+  "status": "checked",
+  "summary": "Rounded face with a centred name.",
+  "use_when": "a tab, a choice or a held control",
+  "source": "crates/deck-ui/src/widgets/chip.rs#Chip",
+  "bounds": "rect",
+  "inputs": {
+    "name": {
+      "type": "string"
+    },
+    "face": {
+      "type": "colour"
+    },
+    "ink": {
+      "type": "colour"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "soft-rect",
+    "text-tall"
+  ]
+}

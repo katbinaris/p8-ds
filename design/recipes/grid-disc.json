@@ -1,0 +1,29 @@
+{
+ "id": "grid-disc",
+ "helper": true,
+ "body": [
+  {
+   "for": "dy",
+   "from": "-r",
+   "to": "r + 1",
+   "do": [
+    {
+     "let": {
+      "half": "int(sqrt(max((r + 0.35) * (r + 0.35) - dy * dy, 0)))"
+     }
+    },
+    {
+     "use": "grid-block",
+     "with": {
+      "g": "g",
+      "x": "cx - half",
+      "y": "cy + dy",
+      "wide": "2 * half + 1",
+      "tall": "1",
+      "color": "color"
+     }
+    }
+   ]
+  }
+ ]
+}

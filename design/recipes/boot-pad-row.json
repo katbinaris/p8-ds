@@ -1,0 +1,201 @@
+{
+ "id": "boot-pad-row",
+ "helper": true,
+ "body": [
+  {
+   "let": {
+    "near": "78 + pow((row + 0.82) / 4, 1.6) * 46",
+    "far": "78 + pow((row + 0.08) / 4, 1.6) * 46",
+    "thick": "1 + row * 0.9",
+    "slide": "mod(row, 2) == 0 ? sway : -sway"
+   }
+  },
+  {
+   "let": {
+    "wide_near": "9 + (near - 76) * 0.62",
+    "wide_far": "9 + (far - 76) * 0.62"
+   }
+  },
+  {
+   "for": "col",
+   "from": -1,
+   "to": 9,
+   "do": [
+    {
+     "let": {
+      "at": "col + slide"
+     }
+    },
+    {
+     "let": {
+      "l": "at + 0.07",
+      "r": "at + 0.93"
+     }
+    },
+    {
+     "let": {
+      "far_l": "[80 + (l - 4) * wide_far, far]",
+      "far_r": "[80 + (r - 4) * wide_far, far]",
+      "near_r": "[80 + (r - 4) * wide_near, near]",
+      "near_l": "[80 + (l - 4) * wide_near, near]"
+     }
+    },
+    {
+     "let": {
+      "lit": "mod(col * 5 + row * 3, 7) < 2 && col < down",
+      "hot": "fresh == col || run == col"
+     }
+    },
+    {
+     "let": {
+      "face": "hot ? 6 : lit ? 5 : 2",
+      "shine": "hot ? 15 : lit ? 5 : 3",
+      "front": "hot ? 7 : lit ? 10 : 8"
+     }
+    },
+    {
+     "if": "hot || lit",
+     "then": [
+      {
+       "let": {
+        "x": "(far_l[0] + near_r[0]) / 2",
+        "y": "(far_l[1] + near_r[1]) / 2",
+        "wide": "(near_r[0] - near_l[0]) * 0.75",
+        "glow": "hot ? 7 : 3"
+       }
+      },
+      {
+       "sheet": "light",
+       "do": [
+        {
+         "op": "cell-ellipse",
+         "at": [
+          "x",
+          "y"
+         ],
+         "r": [
+          "wide",
+          "wide * 0.36"
+         ],
+         "color": "glow"
+        }
+       ]
+      },
+      {
+       "op": "cell-lay",
+       "source": "light",
+       "at": [
+        0,
+        0
+       ],
+       "tint": "glow",
+       "level": 7
+      }
+     ]
+    },
+    {
+     "let": {
+      "side": "[near_l, near_r, [near_r[0], near_r[1] + thick], [near_l[0], near_l[1] + thick]]"
+     }
+    },
+    {
+     "op": "cell-poly",
+     "contours": "[side]",
+     "color": "front"
+    },
+    {
+     "sheet": "under_side",
+     "do": [
+      {
+       "op": "cell-poly",
+       "contours": "[side]",
+       "color": 0
+      }
+     ]
+    },
+    {
+     "op": "cell-lay",
+     "source": "under_side",
+     "at": [
+      0,
+      0
+     ],
+     "tint": 0,
+     "level": 5
+    },
+    {
+     "sheet": "slab",
+     "do": [
+      {
+       "op": "cell-poly",
+       "contours": "[[far_l, far_r, near_r, near_l]]",
+       "color": "face"
+      }
+     ]
+    },
+    {
+     "op": "cell-lay",
+     "source": "slab",
+     "at": [
+      0,
+      0
+     ],
+     "tint": "null",
+     "level": 16
+    },
+    {
+     "sheet": "shade",
+     "do": [
+      {
+       "op": "cell-poly",
+       "contours": "[[[(far_l[0] + near_l[0]) / 2, (far_l[1] + near_l[1]) / 2], [(far_r[0] + near_r[0]) / 2, (far_r[1] + near_r[1]) / 2], near_r, near_l]]",
+       "color": 0
+      }
+     ]
+    },
+    {
+     "op": "cell-lay",
+     "source": "shade",
+     "at": [
+      0,
+      0
+     ],
+     "tint": "face == 5 ? 11 : face == 6 ? 7 : 8",
+     "level": 7
+    },
+    {
+     "op": "cell-line",
+     "from": "[far_l[0] + 1, far_l[1]]",
+     "to": "[far_r[0] - 1, far_r[1]]",
+     "width": 1,
+     "color": "shine"
+    },
+    {
+     "if": "fresh == col && row > 0",
+     "then": [
+      {
+       "sheet": "beam",
+       "do": [
+        {
+         "op": "cell-poly",
+         "contours": "[[[far_l[0] + 1, far_l[1] - 14], [far_r[0] - 1, far_r[1] - 14], far_r, far_l]]",
+         "color": 6
+        }
+       ]
+      },
+      {
+       "op": "cell-lay",
+       "source": "beam",
+       "at": [
+        0,
+        0
+       ],
+       "tint": 6,
+       "level": 3
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

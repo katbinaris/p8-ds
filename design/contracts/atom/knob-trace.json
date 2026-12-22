@@ -1,0 +1,47 @@
+{
+  "id": "knob-trace",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "Recorded motion under a knob.",
+  "use_when": "a knob that has motion",
+  "source": "crates/deck-ui/src/widgets/motion_trace.rs#KnobTrace",
+  "bounds": "rect",
+  "inputs": {
+    "values": {
+      "type": "list",
+      "of": "number 0..1",
+      "note": "one a point"
+    },
+    "head": {
+      "type": "integer",
+      "optional": true,
+      "note": "point playing"
+    },
+    "recording": {
+      "type": "boolean"
+    },
+    "erased": {
+      "type": "integer",
+      "note": "one bit a point"
+    }
+  },
+  "colours": [
+    "value",
+    "shade1",
+    "motion",
+    "record"
+  ],
+  "composes": [
+    "rect"
+  ],
+  "size": {
+    "height": 22,
+    "max_width": 64
+  },
+  "states": [
+    "playing",
+    "recording",
+    "erasing"
+  ]
+}

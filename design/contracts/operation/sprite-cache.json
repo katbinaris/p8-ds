@@ -1,0 +1,36 @@
+{
+  "id": "sprite-cache",
+  "level": "operation",
+  "version": 1,
+  "status": "checked",
+  "summary": "Keeps a costly drawing and copies it back.",
+  "use_when": "a smoothed shape that seldom changes",
+  "does": "Returns the sprite kept under key, drawing it with make into its own width x height target the first time. The sprite is then copied to the screen; pixels never written stay see-through.",
+  "edges": [
+    "key must cover everything the picture depends on, or a stale picture is shown.",
+    "Unwritten pixels read as colour 0, so smooth edges inside the sprite blend with black.",
+    "A sprite does not report the screen's palette to make.",
+    "Writes outside the sprite are dropped.",
+    "At 256 kept sprites the cache is emptied and starts over.",
+    "The cache is kept per thread."
+  ],
+  "web": "Not drawn, and nothing is missing: it draws nothing of its own. A port needs it only for speed.",
+  "source": "crates/deck-ui/src/sprite.rs#cached",
+  "bounds": "none",
+  "inputs": {
+    "key": {
+      "type": "integer"
+    },
+    "width": {
+      "type": "integer"
+    },
+    "height": {
+      "type": "integer"
+    },
+    "make": {
+      "type": "callback"
+    }
+  },
+  "colours": [],
+  "composes": []
+}

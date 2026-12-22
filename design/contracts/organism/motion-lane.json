@@ -1,0 +1,29 @@
+{
+  "id": "motion-lane",
+  "level": "organism",
+  "version": 2,
+  "status": "checked",
+  "summary": "Recorded motion of the focused knob, with its erase tip.",
+  "use_when": "showing a knob's motion large",
+  "source": "crates/deck-ui/src/widgets/motion_lane.rs#MotionLane",
+  "bounds": "rect",
+  "inputs": {
+    "lane": {
+      "type": "record",
+      "note": "the inputs of curve-lane"
+    },
+    "tip": {
+      "type": "string",
+      "note": "shown over the lane",
+      "optional": true
+    }
+  },
+  "colours": [
+    "value",
+    "canvas"
+  ],
+  "composes": [
+    "curve-lane",
+    "chip"
+  ]
+}

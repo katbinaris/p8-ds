@@ -1,0 +1,55 @@
+{
+ "id": "cloud-fit",
+ "helper": true,
+ "define": {
+  "ys": "sin(yaw * 0.017453292)",
+  "yc": "cos(yaw * 0.017453292)",
+  "ts": "sin(tilt * 0.017453292)",
+  "tc": "cos(tilt * 0.017453292)",
+  "lx": "1000000.0",
+  "ly": "1000000.0",
+  "hx": "-1000000.0",
+  "hy": "-1000000.0"
+ },
+ "body": [
+  {
+   "for": "i",
+   "from": "0",
+   "to": "8",
+   "do": [
+    {
+     "let": {
+      "u": "mod(i, 2)",
+      "w": "mod(div(i, 2), 2)",
+      "h": "div(i, 4) * 60.0"
+     }
+    },
+    {
+     "let": {
+      "depth": "-(u - 0.5) * 300.0 * ys + (w - 0.5) * 180.0 * yc",
+      "x": "(u - 0.5) * 300.0 * yc + (w - 0.5) * 180.0 * ys"
+     }
+    },
+    {
+     "let": {
+      "y": "-depth * ts - h * tc"
+     }
+    },
+    {
+     "let": {
+      "lx": "min(lx, x)",
+      "ly": "min(ly, y)",
+      "hx": "max(hx, x)",
+      "hy": "max(hy, y)"
+     }
+    }
+   ]
+  },
+  {
+   "let": {
+    "scale": "min(min((rect.w - 2.0 * 32.0) / max(hx - lx, 1.0), (rect.h - 8.0) / max(hy - ly, 1.0)), 1.4)"
+   }
+  }
+ ],
+ "slot": "[ys, yc, ts, tc, scale, rect.x + rect.w / 2.0 - (lx + hx) / 2.0 * scale, rect.y + rect.h / 2.0 - (ly + hy) / 2.0 * scale]"
+}

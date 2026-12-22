@@ -1,0 +1,84 @@
+{
+  "id": "step-matrix",
+  "level": "organism",
+  "version": 1,
+  "status": "checked",
+  "summary": "Tracks by steps with cursor and playhead.",
+  "use_when": "a step sequencer grid",
+  "source": "crates/deck-ui/src/widgets/matrix.rs#StepMatrix",
+  "bounds": "rect",
+  "inputs": {
+    "row_labels": {
+      "type": "list",
+      "of": "string"
+    },
+    "rows": {
+      "type": "integer"
+    },
+    "cols": {
+      "type": "integer"
+    },
+    "active_cells": {
+      "type": "list",
+      "of": "boolean"
+    },
+    "playhead_col": {
+      "type": "integer"
+    },
+    "cursor": {
+      "type": "point",
+      "note": "row and column"
+    },
+    "lengths": {
+      "type": "list",
+      "of": "integer"
+    },
+    "muted_rows": {
+      "type": "integer",
+      "note": "one bit a row"
+    },
+    "cursor_at": {
+      "type": "point",
+      "optional": true,
+      "note": "fractional, for the glide"
+    },
+    "pulse": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "colours": [
+    "accent"
+  ],
+  "composes": [
+    "step-cell",
+    "tie-bar",
+    "row-label",
+    "focus-ring"
+  ],
+  "states": [
+    "idle",
+    "active",
+    "playing",
+    "muted",
+    "held"
+  ],
+  "size": {
+    "label_width": 40,
+    "gap": 2
+  },
+  "motion": [
+    {
+      "what": "cursor glides",
+      "driven_by": "cursor_at"
+    },
+    {
+      "what": "step flare",
+      "driven_by": "pulse",
+      "seconds": 0.12
+    }
+  ]
+}

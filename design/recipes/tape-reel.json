@@ -1,0 +1,13 @@
+{
+ "id": "tape-reel",
+ "helper": true,
+ "define": {
+  "fx": "dx",
+  "fy": "dy",
+  "dist": "sqrt(fx * fx + fy * fy)",
+  "spoke": "(fx * cos(turn + 0 * 2.0944 - 1.5708) + fy * sin(turn + 0 * 2.0944 - 1.5708) > 0 && abs(fx * sin(turn + 0 * 2.0944 - 1.5708) - fy * cos(turn + 0 * 2.0944 - 1.5708)) <= 1.6) || (fx * cos(turn + 1 * 2.0944 - 1.5708) + fy * sin(turn + 1 * 2.0944 - 1.5708) > 0 && abs(fx * sin(turn + 1 * 2.0944 - 1.5708) - fy * cos(turn + 1 * 2.0944 - 1.5708)) <= 1.6) || (fx * cos(turn + 2 * 2.0944 - 1.5708) + fy * sin(turn + 2 * 2.0944 - 1.5708) > 0 && abs(fx * sin(turn + 2 * 2.0944 - 1.5708) - fy * cos(turn + 2 * 2.0944 - 1.5708)) <= 1.6)",
+  "ink": "dist > 21 + 0.35 ? null : dist > 21 - 1.4 ? 4 : dist <= 2.3 ? 0 : (dist <= 6.3 || spoke) ? 4 : (dist <= 16 + 0.35 && mod(int(dist), 3) == 0) ? 7 : dist <= 16 + 0.35 ? 12 : 2"
+ },
+ "slot": "ink",
+ "body": []
+}

@@ -1,0 +1,93 @@
+{
+ "id": "screen-mixer",
+ "body": [
+  {
+   "op": "rect",
+   "rect": [
+    "rect.x",
+    "rect.y",
+    "rect.w",
+    "rect.h"
+   ],
+   "color": "0"
+  },
+  {
+   "let": {
+    "count": "max(len(strips), 1)"
+   }
+  },
+  {
+   "let": {
+    "width": "div(rect.w, count)"
+   }
+  },
+  {
+   "let": {
+    "left": "rect.x + div(rect.w - width * count, 2)",
+    "height": "rect.h - t.header_h - t.mixer_footer_h - 2"
+   }
+  },
+  {
+   "for": "i",
+   "from": "0",
+   "to": "len(strips)",
+   "do": [
+    {
+     "let": {
+      "s": "strips[i]"
+     }
+    },
+    {
+     "use": "channel-strip",
+     "with": {
+      "rect": "rect(left + i * width, rect.y + t.header_h + 2, width, height)",
+      "name": "s.name",
+      "level": "s.level",
+      "level_text": "s.level_text",
+      "pan": "s.pan",
+      "pan_text": "s.pan_text",
+      "has_pan": "s.has_pan",
+      "muted": "s.muted",
+      "soloed": "s.soloed",
+      "focus": "s.focus",
+      "pan_label": "s.pan_label",
+      "mute_label": "s.mute_label",
+      "solo_label": "s.solo_label"
+     }
+    }
+   ]
+  },
+  {
+   "if": "header != null",
+   "then": [
+    {
+     "use": "header-content",
+     "with": {
+      "rect": "rect(rect.x, rect.y, rect.w, t.header_h)",
+      "names": "header.names",
+      "active": "header.active",
+      "offset": "header.offset",
+      "path": "header.path",
+      "roll": "header.roll",
+      "filter_tip": "header.filter_tip",
+      "freeze": "header.freeze",
+      "controller": "header.controller",
+      "record": "header.record",
+      "transport": "header.transport",
+      "tempo": "header.tempo",
+      "pattern": "header.pattern",
+      "keys": "header.keys"
+     }
+    }
+   ]
+  },
+  {
+   "use": "hint-bar",
+   "with": {
+    "rect": "rect(rect.x, rect.y + rect.h - t.mixer_footer_h, rect.w, t.mixer_footer_h)",
+    "hints": "hints",
+    "time": "time"
+   }
+  }
+ ]
+}

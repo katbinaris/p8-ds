@@ -1,0 +1,19 @@
+{
+  "id": "step-cell",
+  "body": [
+    { "let": { "x": "rect.x", "y": "rect.y", "w": "rect.w", "h": "rect.h" } },
+    { "if": "on",
+      "then": [
+        { "let": { "face": "muted ? 12 : playing ? 15 : 5" } },
+        { "op": "soft-rect", "rect": ["x", "y", "w", "h"], "color": "face == 12 ? 2 : 4" },
+        { "op": "soft-rect", "rect": ["x", "y", "w", "h - t.key_lip"], "color": "face" },
+        { "if": "playing && !muted", "then": [
+          { "op": "soft-outline", "rect": ["x - 1", "y - 1", "w + 2", "h + 2"], "color": "6" },
+          { "if": "pulse > 0", "then": [
+            { "let": { "pad": "-2 - int(pulse * 2)" } },
+            { "op": "soft-outline", "rect": ["x + pad", "y + pad", "max(w - pad * 2, 0)", "max(h - pad * 2, 0)"], "color": "pulse > 0.5 ? 15 : 7" } ] }
+        ] }
+      ],
+      "else": [ { "op": "soft-rect", "rect": ["x", "y", "w", "h"], "color": "playing ? 4 : alternate ? 8 : 2" } ] }
+  ]
+}

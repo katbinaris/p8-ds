@@ -1,0 +1,6 @@
+{
+ "id": "cloud-depth",
+ "helper": true,
+ "body": [],
+ "slot": "-(u - 0.5) * 300.0 * view[0] + (w - 0.5) * 180.0 * view[1]"
+}

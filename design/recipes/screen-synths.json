@@ -1,0 +1,172 @@
+{
+ "id": "screen-synths",
+ "body": [
+  {
+   "op": "rect",
+   "rect": [
+    "rect.x",
+    "rect.y",
+    "rect.w",
+    "rect.h"
+   ],
+   "color": "0"
+  },
+  {
+   "let": {
+    "mx": "rect.x + 8",
+    "my": "rect.y + t.header_h + 4",
+    "mw": "rect.w - 16",
+    "mh": "rect.h - t.header_h - t.footer_h - 8"
+   }
+  },
+  {
+   "let": {
+    "up": "min(max(222, mh - 216), mh)"
+   }
+  },
+  {
+   "if": "line != null",
+   "then": [
+    {
+     "use": "panel",
+     "with": {
+      "rect": "rect(mx, my, mw, up)",
+      "title": "line.title",
+      "active": "true"
+     },
+     "slot": "body"
+    },
+    {
+     "let": {
+      "bx": "body[0]",
+      "by": "body[1]",
+      "sw": "body[2] - 172 - 4",
+      "bh": "body[3]",
+      "row": "div(60, 3)"
+     }
+    },
+    {
+     "let": {
+      "uh": "bh - 64"
+     }
+    },
+    {
+     "if": "line.notes != null",
+     "then": [
+      {
+       "use": "synth-notes",
+       "with": {
+        "rect": "rect(bx, by, sw, uh)",
+        "steps": "line.notes.steps",
+        "cursor": "line.notes.cursor",
+        "playhead": "line.notes.playhead"
+       }
+      }
+     ]
+    },
+    {
+     "if": "line.roll != null",
+     "then": [
+      {
+       "use": "synth-roll-line",
+       "with": {
+        "rect": "rect(bx, by, sw, uh)",
+        "notes": "line.roll.notes",
+        "playhead": "line.roll.playhead"
+       }
+      }
+     ]
+    },
+    {
+     "use": "mod-grid",
+     "with": {
+      "rect": "rect(bx, by + uh + 4, sw, row)",
+      "names": "line.slides.names",
+      "values": "line.slides.values",
+      "range": "line.slides.range",
+      "cursor": "line.slides.cursor",
+      "playhead": "line.slides.playhead"
+     }
+    },
+    {
+     "use": "motion-lane",
+     "with": {
+      "rect": "rect(bx, by + uh + 6 + row, sw, 64 - 6 - row)",
+      "lane": "line.lane.lane",
+      "tip": "line.lane.tip"
+     }
+    },
+    {
+     "use": "synth-readout",
+     "with": {
+      "rect": "rect(bx + body[2] - 172, by, 172, bh)",
+      "figures": "line.readout.figures",
+      "title": "line.readout.title",
+      "points": "line.readout.points"
+     }
+    }
+   ]
+  },
+  {
+   "if": "arp != null",
+   "then": [
+    {
+     "use": "arp-page",
+     "with": {
+      "rect": "rect(mx, my, mw, up)",
+      "title": "arp.title",
+      "held": "arp.held",
+      "notes": "arp.notes",
+      "off": "arp.off"
+     }
+    }
+   ]
+  },
+  {
+   "use": "synth-deck",
+   "with": {
+    "rect": "rect(mx, my + up + 6, mw, max(mh - up - 6, 0))",
+    "title": "deck.title",
+    "knobs": "deck.knobs",
+    "knob_w": "deck.knob_w",
+    "left": "deck.left",
+    "before": "deck.before",
+    "after": "deck.after",
+    "pages": "deck.pages",
+    "page": "deck.page"
+   }
+  },
+  {
+   "if": "header != null",
+   "then": [
+    {
+     "use": "header-content",
+     "with": {
+      "rect": "rect(rect.x, rect.y, rect.w, t.header_h)",
+      "names": "header.names",
+      "active": "header.active",
+      "offset": "header.offset",
+      "path": "header.path",
+      "roll": "header.roll",
+      "filter_tip": "header.filter_tip",
+      "freeze": "header.freeze",
+      "controller": "header.controller",
+      "record": "header.record",
+      "transport": "header.transport",
+      "tempo": "header.tempo",
+      "pattern": "header.pattern",
+      "keys": "header.keys"
+     }
+    }
+   ]
+  },
+  {
+   "use": "hint-bar",
+   "with": {
+    "rect": "rect(rect.x, rect.y + rect.h - t.footer_h, rect.w, t.footer_h)",
+    "hints": "hints",
+    "time": "time"
+   }
+  }
+ ]
+}

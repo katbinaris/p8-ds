@@ -1,0 +1,25 @@
+{
+ "id": "cloud-dot",
+ "helper": true,
+ "define": {
+  "cx": "int(x) - mod(int(x), 4)",
+  "cy": "int(y) - mod(int(y), 4)"
+ },
+ "body": [
+  {
+   "if": "cx >= area.x && cy >= area.y && cx + 4 <= area.x + area.w && cy + 4 <= area.y + area.h",
+   "then": [
+    {
+     "op": "rect",
+     "rect": [
+      "cx",
+      "cy",
+      3,
+      3
+     ],
+     "color": "color"
+    }
+   ]
+  }
+ ]
+}

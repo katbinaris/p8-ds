@@ -1,0 +1,26 @@
+{
+ "id": "grid-head",
+ "helper": true,
+ "body": [
+  {
+   "use": "grid-text",
+   "with": {
+    "g": "g",
+    "x": "3",
+    "y": "2",
+    "text": "mode",
+    "color": "6"
+   }
+  },
+  {
+   "use": "grid-text",
+   "with": {
+    "g": "g",
+    "x": "g.w - 3 - text_width(time)",
+    "y": "2",
+    "text": "time",
+    "color": "5"
+   }
+  }
+ ]
+}

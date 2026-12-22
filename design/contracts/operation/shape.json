@@ -1,0 +1,37 @@
+{
+  "id": "shape",
+  "level": "operation",
+  "version": 1,
+  "status": "checked",
+  "summary": "Smoothed shape given by an inside test.",
+  "use_when": "arcs and pointers",
+  "does": "Paints any shape given by an inside test, round a centre pixel. A pixel wholly inside takes the colour; a pixel on the edge takes the palette colour nearest to the mix of the shape and what is under it, by the share of 16 samples covered.",
+  "edges": [
+    "The shape must lie within reach and be at least 1.5 px thick: a thinner one can be missed by the five first probes.",
+    "The record and motion colours are never picked as a blend of other colours.",
+    "color is a function of the screen position."
+  ],
+  "web": "Drawn by renderers/web/extra.js, op shape. Sample data cannot hold a function, so the web offers three named inside tests (diamond, half-disc, cross), chosen with the sample-only input shape, and one flat colour.",
+  "source": "crates/deck-ui/src/smooth.rs#paint",
+  "bounds": "point",
+  "inputs": {
+    "at": {
+      "type": "point",
+      "rust": "(cx, cy)"
+    },
+    "reach": {
+      "type": "number"
+    },
+    "inside": {
+      "type": "callback"
+    },
+    "color": {
+      "type": "callback"
+    }
+  },
+  "colours": [],
+  "composes": [],
+  "rules": [
+    "The shape must be at least 1.5 px thick."
+  ]
+}

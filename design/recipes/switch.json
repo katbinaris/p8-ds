@@ -1,0 +1,9 @@
+{
+  "id": "switch",
+  "body": [
+    { "if": "rounded", "then": [ { "op": "soft-rect", "rect": ["rect.x", "rect.y", "rect.w", "rect.h"], "color": "face" } ], "else": [ { "op": "rect", "rect": ["rect.x", "rect.y", "rect.w", "rect.h"], "color": "face" } ] },
+    { "if": "ring != null", "then": [ { "op": "soft-outline", "rect": ["rect.x", "rect.y", "rect.w", "rect.h"], "color": "ring" } ] },
+    { "if": "bar != null", "then": [ { "use": "marker-line", "with": { "rect": "rect(rect.x + 2, rect.y + rect.h - 5, int(clamp(bar, 0, 1) * (rect.w - 4)), 4)", "color": "bar_color" } } ] },
+    { "use": "label", "with": { "text": "label", "size": "'tall'", "align": "'centre'", "color": "ink", "rect": "rect(rect.x, rect.y - lift, rect.w, rect.h)" } }
+  ]
+}

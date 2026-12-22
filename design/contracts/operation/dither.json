@@ -1,0 +1,35 @@
+{
+  "id": "dither",
+  "level": "operation",
+  "version": 1,
+  "status": "checked",
+  "summary": "Two colours mixed on a 4x4 matrix.",
+  "use_when": "a shade between two colours",
+  "does": "Fills a rectangle with two colours on a 4x4 ordered (Bayer) matrix: a pixel takes colour a where the matrix value is below threshold, else colour b.",
+  "edges": [
+    "threshold 0 is all b; 16 or more is all a.",
+    "The pattern is tied to screen position, not to the rectangle, so neighbouring rectangles join without a seam.",
+    "A width or height of 0 or less draws nothing."
+  ],
+  "web": "Drawn by renderers/web/extra.js, op dither, pixel for pixel like the Rust function.",
+  "source": "crates/deck-ui/src/draw.rs#fill_rect_dithered",
+  "bounds": "rect",
+  "inputs": {
+    "a": {
+      "type": "colour"
+    },
+    "b": {
+      "type": "colour"
+    },
+    "threshold": {
+      "type": "integer",
+      "range": [
+        0.0,
+        16.0
+      ],
+      "note": "cells that take colour a"
+    }
+  },
+  "colours": [],
+  "composes": []
+}

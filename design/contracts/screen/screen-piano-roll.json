@@ -1,0 +1,203 @@
+{
+  "id": "screen-piano-roll",
+  "level": "screen",
+  "version": 3,
+  "status": "checked",
+  "summary": "Piano roll in a panel, the cursor's figures under it.",
+  "use_when": "editing one track's notes",
+  "source": "crates/deck-ui/src/widgets/screen_piano_roll.rs#ScreenPianoRoll",
+  "bounds": "screen",
+  "inputs": {
+    "header": {
+      "type": "record",
+      "optional": true,
+      "note": "a HeaderContent; absent when the header is drawn by someone else"
+    },
+    "title": {
+      "type": "string",
+      "note": "the panel's label"
+    },
+    "roll": {
+      "type": "record",
+      "note": "a PianoRoll"
+    },
+    "figures": {
+      "type": "list",
+      "of": "record",
+      "note": "name and value pairs"
+    },
+    "hints": {
+      "type": "list",
+      "of": "record",
+      "note": "control and action pairs, in device names"
+    },
+    "time": {
+      "type": "number",
+      "note": "seconds; turns the hint pages"
+    }
+  },
+  "records": {
+    "HeaderContent": {
+      "source": "crates/deck-ui/src/widgets/header_content.rs",
+      "fields": {
+        "names": {
+          "type": "list",
+          "of": "string"
+        },
+        "active": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "number"
+        },
+        "path": {
+          "type": "list",
+          "of": "string"
+        },
+        "roll": {
+          "type": "number"
+        },
+        "filter_tip": {
+          "type": "string",
+          "optional": true
+        },
+        "freeze": {
+          "type": "boolean"
+        },
+        "controller": {
+          "type": "boolean",
+          "optional": true
+        },
+        "record": {
+          "type": "boolean",
+          "optional": true
+        },
+        "transport": {
+          "type": "string"
+        },
+        "tempo": {
+          "type": "string"
+        },
+        "pattern": {
+          "type": "string"
+        },
+        "keys": {
+          "type": "list",
+          "of": "string"
+        }
+      }
+    },
+    "PianoRoll": {
+      "source": "crates/deck-ui/src/widgets/piano_roll.rs",
+      "fields": {
+        "names": {
+          "type": "list",
+          "of": "string"
+        },
+        "top": {
+          "type": "integer"
+        },
+        "step": {
+          "type": "integer"
+        },
+        "pitch": {
+          "type": "integer"
+        },
+        "notes": {
+          "type": "list",
+          "of": "record"
+        },
+        "under": {
+          "type": "record",
+          "optional": true
+        },
+        "grid": {
+          "type": "integer"
+        },
+        "playhead": {
+          "type": "integer",
+          "optional": true
+        },
+        "velocity_label": {
+          "type": "string"
+        }
+      }
+    },
+    "RollNote": {
+      "source": "crates/deck-ui/src/widgets/piano_roll.rs",
+      "fields": {
+        "step": {
+          "type": "integer"
+        },
+        "tick": {
+          "type": "integer"
+        },
+        "length": {
+          "type": "integer"
+        },
+        "pitch": {
+          "type": "integer"
+        },
+        "velocity": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  "colours": [
+    "canvas",
+    "accent",
+    "shade4"
+  ],
+  "composes": [
+    "header-content",
+    "panel",
+    "piano-roll",
+    "label",
+    "hint-bar",
+    "rect"
+  ],
+  "regions": [
+    {
+      "name": "header",
+      "height": 46,
+      "holds": [
+        "header",
+        "header-content"
+      ]
+    },
+    {
+      "name": "roll",
+      "holds": [
+        "piano-roll"
+      ]
+    },
+    {
+      "name": "figures",
+      "holds": [
+        "label"
+      ]
+    },
+    {
+      "name": "footer",
+      "height": 22,
+      "holds": [
+        "hint-bar"
+      ]
+    }
+  ],
+  "size": {
+    "screen": [
+      640,
+      480
+    ],
+    "also": [
+      720,
+      720
+    ]
+  },
+  "rules": [
+    "the panel takes the height down to the figures, which stay over the hint bar",
+    "rows keep their height: the caller gives one name a row, 14 at 640 x 480 and 25 at 720 x 720"
+  ]
+}

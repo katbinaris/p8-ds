@@ -1,0 +1,9 @@
+{
+  "id": "help-tabs",
+  "define": {"share": "div(rect.w, max(len(names), 1))"},
+  "body": [
+    {"for": "i", "from": "0", "to": "len(names)", "do": [
+      {"use": "chip", "with": {"rect": "rect(rect.x + i * share, rect.y, share - 4, t.tall_h + 8)", "name": "names[i]", "face": "i == active ? 6 : 2", "ink": "i == active ? 0 : 5"}}
+    ]}
+  ]
+}

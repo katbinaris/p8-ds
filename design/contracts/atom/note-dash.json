@@ -1,0 +1,28 @@
+{
+  "id": "note-dash",
+  "level": "atom",
+  "version": 2,
+  "status": "checked",
+  "summary": "A note as a dash, sharp in a track row or rounded in a plot.",
+  "use_when": "notes squeezed into a track row",
+  "source": "crates/deck-ui/src/widgets/note_dash.rs#NoteDash",
+  "bounds": "rect",
+  "inputs": {
+    "focused": {
+      "type": "boolean",
+      "note": "lit"
+    },
+    "soft": {
+      "type": "boolean",
+      "note": "round corners"
+    }
+  },
+  "colours": [
+    "value",
+    "accent"
+  ],
+  "composes": [
+    "rect",
+    "soft-rect"
+  ]
+}

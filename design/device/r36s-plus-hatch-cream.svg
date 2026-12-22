@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 538 936" width="538" height="936">
+<title>R36S Plus outline, style C</title>
+<style>.line,.thin,.heavy,.glyph,.label{stroke-linejoin:round;stroke-linecap:butt}
+.line{stroke-width:1.8}.thin{stroke-width:.9}.heavy{stroke-width:3}.nofill{fill:none}
+.glyph{fill:none;stroke-width:1.5}.label{fill:none;stroke-width:1.25}
+.line,.heavy{stroke:#3b2f24}.thin{stroke:#3b2f24}
+.bg{fill:#efe4ca}.body{fill:#efe4ca}.shade{fill:url(#h)}.btn{fill:#efe4ca}.well{fill:url(#h2)}.hole{fill:#3b2f24}
+.screen{fill:#e6d9ba}.port{fill:url(#h2)}.seam{fill:none}.mark{fill:#3b2f24}
+.label{stroke:#3b2f24}.glyph{stroke:#3b2f24;stroke-width:1.7}.glass{fill:#241c15}</style>
+<defs><pattern id="h" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#efe4ca"/><path d="M0,2.0H4" stroke="#3b2f24" stroke-width="1"/></pattern><pattern id="h2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="6" height="6" fill="#efe4ca"/><path d="M0,3.0H6" stroke="#3b2f24" stroke-width="0.6"/></pattern></defs>
+<defs>
+<path id="gF" d="M6,0H0V8M0,4H5"/>
+<path id="gN" d="M0,8V0L6,8V0"/>
+<path id="gS" d="M6,0H2A2,2 0 0 0 2,4H4A2,2 0 0 1 4,8H0"/>
+<path id="gE" d="M6,0H0V8H6M0,4H5"/>
+<path id="gL" d="M0,0V8H6"/>
+<path id="gC" d="M6,0H3A3,3 0 0 0 0,3V5A3,3 0 0 0 3,8H6"/>
+<path id="gT" d="M0,0H6M3,0V8"/>
+<path id="gA" d="M0,8L3,0L6,8M1.125,5H4.875"/>
+<path id="gR" d="M0,8V0H4A2,2 0 0 1 4,4H0M3,4L6,8"/>
+<path id="gX" d="M0,0L6,8M6,0L0,8"/>
+<path id="gY" d="M0,0L3,4L6,0M3,4V8"/>
+<path id="gB" d="M0,0H4A2,2 0 0 1 4,4H0M4,4A2,2 0 0 1 4,8H0V0"/>
+<g id="btn"><circle r="22" class="shade line"/><circle cx="-2.0" cy="-2.0" r="18" class="btn"/><circle r="22" class="nofill line"/><circle r="17" class="nofill thin"/></g>
+<g id="small"><circle r="21" class="shade line"/><circle cx="-2.0" cy="-2.0" r="17" class="btn"/><circle r="21" class="nofill line"/></g>
+<g id="stick"><circle r="53" class="well line"/><circle r="46" class="nofill thin"/><circle r="34" class="shade line"/><circle cx="-2.5" cy="-2.5" r="29" class="btn"/><circle r="34" class="nofill line"/><circle r="26" class="shade thin"/><circle cx="2" cy="2" r="23" class="btn"/><path d="M0,-34V-26" class="thin" transform="rotate(0)"/><path d="M0,-34V-26" class="thin" transform="rotate(90)"/><path d="M0,-34V-26" class="thin" transform="rotate(180)"/><path d="M0,-34V-26" class="thin" transform="rotate(270)"/></g>
+<path id="arrow" d="M0,-54L9,-39H-9Z"/>
+<g id="screw"><circle r="5" class="well thin"/><circle r="2" class="nofill thin"/></g>
+<g id="port"><path d="M-17,0H17A6,6 0 0 1 23,6V56A2,2 0 0 1 21,58H-21A2,2 0 0 1 -23,56V6A6,6 0 0 1 -17,0Z" class="port thin"/><path d="M-23,12H23" class="thin"/><rect x="-15" y="18" width="30" height="40" class="nofill thin"/></g>
+</defs>
+<path d="M52,20H486A32,32 0 0 1 518,52V869A46,46 0 0 1 472,915H66A46,46 0 0 1 20,869V52A32,32 0 0 1 52,20Z" class="shade"/>
+<path d="M52,25H484A23,23 0 0 1 507,48V867A37,37 0 0 1 470,904H64A39,39 0 0 1 25,865V52A27,27 0 0 1 52,25Z" class="body"/>
+<path d="M52,20H486A32,32 0 0 1 518,52V869A46,46 0 0 1 472,915H66A46,46 0 0 1 20,869V52A32,32 0 0 1 52,20Z" class="nofill heavy"/>
+<path d="M52,26H486A26,26 0 0 1 512,52V524A3,3 0 0 1 509,527H29A3,3 0 0 1 26,524V52A26,26 0 0 1 52,26Z" class="nofill thin"/>
+<path d="M29,539H509A3,3 0 0 1 512,542V869A40,40 0 0 1 472,909H66A40,40 0 0 1 26,869V542A3,3 0 0 1 29,539Z" class="nofill thin"/>
+<path d="M20,530H518M20,534H518" class="seam line"/>
+<rect x="32" y="32" width="474" height="483" rx="18" class="glass line"/>
+<rect id="screen" x="45" y="50" width="448" height="448" class="screen"/>
+<rect x="198" y="559" width="142" height="76" rx="38" class="nofill thin"/>
+<rect x="215" y="570.5" width="37" height="11" rx="5.5" class="hole thin"/>
+<rect x="262.5" y="570.5" width="13" height="11" rx="5.5" class="hole thin"/>
+<rect x="286" y="570.5" width="37" height="11" rx="5.5" class="hole thin"/>
+<rect x="215" y="612.5" width="37" height="11" rx="5.5" class="hole thin"/>
+<rect x="262.5" y="612.5" width="13" height="11" rx="5.5" class="hole thin"/>
+<rect x="286" y="612.5" width="37" height="11" rx="5.5" class="hole thin"/>
+<rect x="225.5" y="591.5" width="15" height="11" rx="5.5" class="hole thin"/>
+<rect x="251" y="591.5" width="36" height="11" rx="5.5" class="hole thin"/>
+<rect x="297.5" y="591.5" width="15" height="11" rx="5.5" class="hole thin"/>
+<g transform="translate(112,630)"><circle r="74" class="nofill thin"/><path d="M-16,-66H16A6,6 0 0 1 22,-60V-22H60A6,6 0 0 1 66,-16V16A6,6 0 0 1 60,22H22V60A6,6 0 0 1 16,66H-16A6,6 0 0 1 -22,60V22H-60A6,6 0 0 1 -66,16V-16A6,6 0 0 1 -60,-22H-22V-60A6,6 0 0 1 -16,-66Z" transform="translate(3,3)" class="shade line"/><path d="M-16,-66H16A6,6 0 0 1 22,-60V-22H60A6,6 0 0 1 66,-16V16A6,6 0 0 1 60,22H22V60A6,6 0 0 1 16,66H-16A6,6 0 0 1 -22,60V22H-60A6,6 0 0 1 -66,16V-16A6,6 0 0 1 -60,-22H-22V-60A6,6 0 0 1 -16,-66Z" class="btn line"/><use href="#arrow" class="mark thin" transform="rotate(0)"/><use href="#arrow" class="mark thin" transform="rotate(90)"/><use href="#arrow" class="mark thin" transform="rotate(180)"/><use href="#arrow" class="mark thin" transform="rotate(270)"/><circle r="16" class="shade thin"/><circle cx="1.5" cy="1.5" r="13" class="btn"/></g>
+<circle cx="426" cy="631" r="74" class="nofill thin"/>
+<use href="#btn" x="426" y="582"/>
+<g class="glyph gx" transform="translate(418.7,572.6) scale(2.1)"><use href="#gX" x="0"/></g>
+<use href="#btn" x="377" y="631"/>
+<g class="glyph gy" transform="translate(369.7,621.6) scale(2.1)"><use href="#gY" x="0"/></g>
+<use href="#btn" x="475" y="631"/>
+<g class="glyph ga" transform="translate(467.7,621.6) scale(2.1)"><use href="#gA" x="0"/></g>
+<use href="#btn" x="426" y="680"/>
+<g class="glyph gb" transform="translate(418.7,670.6) scale(2.1)"><use href="#gB" x="0"/></g>
+<g class="label" transform="translate(259.62,647) scale(1.25)"><use href="#gF" x="0"/><use href="#gN" x="9"/></g>
+<use href="#small" x="269" y="687"/>
+<use href="#small" x="223" y="734"/>
+<g class="label" transform="translate(190.4,766.2) scale(1.2)"><use href="#gS" x="0"/><use href="#gE" x="9"/><use href="#gL" x="18"/><use href="#gE" x="27"/><use href="#gC" x="36"/><use href="#gT" x="45"/></g>
+<use href="#small" x="315" y="734"/>
+<g class="label" transform="translate(291.8,766.2) scale(1.2)"><use href="#gS" x="0"/><use href="#gT" x="9"/><use href="#gA" x="18"/><use href="#gR" x="27"/><use href="#gT" x="36"/></g>
+<circle cx="269" cy="734" r="6" class="well thin"/><circle cx="269" cy="734" r="2.5" class="hole thin"/>
+<use href="#stick" x="101" y="788"/>
+<use href="#stick" x="437" y="788"/>
+<use href="#screw" x="169" y="551"/>
+<use href="#screw" x="369" y="551"/>
+<use href="#screw" x="57" y="875"/>
+<use href="#screw" x="481" y="875"/>
+<use href="#port" x="203" y="851"/>
+<use href="#port" x="335" y="851"/>
+</svg>

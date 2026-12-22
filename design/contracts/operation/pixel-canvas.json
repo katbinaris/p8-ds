@@ -1,0 +1,21 @@
+{
+  "id": "pixel-canvas",
+  "level": "operation",
+  "version": 1,
+  "status": "internal",
+  "summary": "160x120 cell canvas, 4 px a cell.",
+  "use_when": "pictures with exact geometry and no smoothing",
+  "does": "A 160 x 120 canvas of cells, each 4 x 4 screen pixels, with rectangles, ordered dither, polygons, ellipses, lines, pixel text and layers, drawn without smoothing and then copied to the screen.",
+  "edges": [
+    "Cells outside the canvas are dropped.",
+    "A cell that was never drawn in a layer is see-through; on the screen it shows as colour 0.",
+    "shake moves the whole picture by cells; the edge cells are repeated into what that leaves.",
+    "A polygon takes the cells whose centres are inside; an inner contour makes a hole."
+  ],
+  "web": "renderers/web/cells.js (used by the boot pictures). Op pixel-canvas in extra.js shows a sample picture on it; color, level and shake are sample-only inputs. Its text is the scaled-text operation on the canvas; glow is an ellipse on a layer laid with cell-lay.",
+  "source": "crates/deck-ui/src/pixel.rs#Canvas",
+  "bounds": "screen",
+  "inputs": {},
+  "colours": [],
+  "composes": []
+}

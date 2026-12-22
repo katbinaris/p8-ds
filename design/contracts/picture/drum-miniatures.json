@@ -1,0 +1,38 @@
+{
+  "id": "drum-miniatures",
+  "level": "picture",
+  "version": 2,
+  "status": "checked",
+  "summary": "Eight character-cell sprites.",
+  "use_when": "only inside its parent picture",
+  "source": "crates/deck-ui/src/widgets/drum_sprites.rs#sprite",
+  "bounds": "rect",
+  "inputs": {
+    "kind": {
+      "type": "enum",
+      "values": [
+        "kick",
+        "snare",
+        "tom",
+        "cowbell",
+        "closedhat",
+        "openhat",
+        "clap",
+        "rim"
+      ]
+    }
+  },
+  "colours": [
+    "label",
+    "value",
+    "accent",
+    "trail",
+    "shade3",
+    "shade4",
+    "accent-dim",
+    "peak"
+  ],
+  "composes": [
+    "rect"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+ "id": "drum-miniatures",
+ "body": [
+  {
+   "let": {
+    "art": "kind == 'kick' ? ['......cccccccccc......', '....ccbbbbbbbbbbcc....', '...cbbccccccccccbbc...', '..cbccccccccccccccbc..', '.cbccccccccccccccccbc.', '.cbccccccbbbbccccccbc.', 'cbccccccbbbbbbccccccbc', 'cbcccccbbbbbbbbcccccbc', 'cbcccccbbbbbbbbcccccbc', 'cbccccccbbbbbbccccccbc', 'cbwccccccbbbbccccccwbc', '.cbwccccccccccccccwbc.', '.cbwwccccccccccccwwbc.', '..cbwwwccccccccwwwbc..', '...cbbwwwwwwwwwwbbc...', '....ccbbbbbbbbbbcc....', '...kk.cccccccccc.kk...', '..kk..............kk..', '.kk................kk.'] : kind == 'snare' ? ['.hh................hh.', '.hbb..............bbh.', '...bb............bb...', '....bb..........bb....', '.....bb........bb.....', '......bb......bb......', '.....ccbbccccbbcc.....', '..cccwwwbbwwbbwwwccc..', '.cwwwwwwwwwwwwwwwwwwc.', 'ccwwwwwwwwwwwwwwwwwwcc', 'cwccwwwwwwwwwwwwwwccwc', 'cbbdccccccccccccccdbbc', 'cbkbbddccccccccddbbkbc', 'cbkbbbbkbbbbbbkbbbbkbc', 'cbkbbbbkbbbbbbkbbbbkbc', '.ccbbbbkbbbbbbkbbbbcc.', '...cccbbbbbbbbbbccc...', '......cccccccccc......'] : kind == 'tom' ? ['.....cccccccccccc.....', '....cbbbbbbbbbbbbc....', '....cbhhbbbbbbhhbc....', '....cbbbbbbbbbbbbc....', '....ccbbbbbbbbbbcc....', '....cdccccccccccdc....', '....cbkbbbddbbbkbc....', '....cbkbbbddbbbkbc....', '....cbkbbbddbbbkbc....', '....cbkbbbddbbbkbc....', '....cbbbbbddbbbbbc....', '....cbbbbbddbbbbbc....', '...kcccbbbddbbbccck...', '...k...cccccccc...k...', '..k................k..', '..k................k..', '.kk................kk.'] : kind == 'cowbell' ? ['.h....................', '..hh..................', '....h..........cccc...', '.....h..ccccccchccdc..', '....ccbbhhhhhccccddc..', '...chhbbcccccccccdddc.', '..cccccccccccbbccd..dc', '.cccccccbbbbbbbccd...c', '.ccbbbbbbbbbbbbbcc...c', '.cbbbbbbbbbbbbbbcc...c', '.cbbbbbbbbbbbbbbcc...c', '..cbbbbbbbbbbbbbcc...c', '..cbbbbbbbbbbbbbcc..dc', '..ccccbbbbbbbbbbbc.dc.', '......cckkccccbbbccc..', '......kkkkkk..ccccc...', '........kk............', '........kk............', '........kk............', '........kk............'] : kind == 'closedhat' ? ['..........kk..........', '..........kk..........', '..........kk..........', '.........cccc.........', '.......ccbhhbcc.......', '....cccbbbbbbbbccc....', '..ccbhhbbbbbbbbhhbcc..', 'cchhbbbbbbbbbbbbbbhhcc', 'cccccccccccccccccccccc', 'cccccccccccccccccccccc', 'ccbbbbbbbbbbbbbbbbbbcc', '..ccddddddddddddddcc..', '....ccccddddddcccc....', '.......cccccccc.......', '..........kk..........', '........kk..kk........', '.....kkk......kkk.....', '....kk..........kk....'] : kind == 'openhat' ? ['..........kk..........', '.........cccc.........', '.......ccbhhbcc.......', '....cccbbbbbbbbccc....', '..ccbhhbbbbbbbbhhbcc..', 'cchhbbbbbbbbbbbbbbhhcc', 'cccccccccccccccccccccc', '.........kkkk.........', '.........kkkk.........', '.........kkkk.........', '.........kkkk.........', 'cccccccccccccccccccccc', 'ccbbbbbbbbbbbbbbbbbbcc', '..ccddddddddddddddcc..', '....ccccddddddcccc....', '.......cccccccc.......', '..........kk..........', '........kk..kk........', '.....kkk......kkk.....', '....kk..........kk....'] : kind == 'clap' ? ['......................', '....h.................', '....h......kk.........', '.....h...kgkkk........', 'h........kkgkkk.......', '.h.....cc.kkgkk.......', '..h..cgccc.kkg.ccw....', '.....ccgccc.kk.ccw....', '....cgccgccc.k.ccw....', 'hhh.ccgccgccc.ccw.g...', '.....ccgccgcccgcw.g...', '......ccgcccccgcw.km..', '.....cgccgcccgcw.kmmm.', '.....ccgcccccgcw.mmmmm', '......cccccccgcd.mmmm.', '.......cccccccddd.mm..', '........cccccddddd....', '.........w.cddddd.....', '............dddd......', '.............dd.......'] : ['......cccccccccc.....h', '....ccwwwwwwwwwwcc..hb', '...cwwccccccccccwwhhbd', '..cwccwwwwwwwwwwchbbd.', '.cwcwwwwwwwwwwwwhbddc.', '.cwcwwwwwwwwwwwhbdcwc.', 'cwcwwwwwwwwwwhhbdwwcwc', 'cwcwwwwwwwwwhbbdwwwcwc', 'cwcwwwwwwwwhbddwwwwcwc', 'cwcwwwwwwwhbdwwwwwwcwc', 'cwcwwwwwwhbdwwwwwwwcwc', '.cwcwwwhhbdwwwwwwwcwc.', '.cwcwwhbbdwwwwwwwwcwc.', '..cwchbddwwwwwwwccwc..', '...chbdcccccccccwwc...', '..hhbdwwwwwwwwwwcc....', '.hbbd.cccccccccc......', 'hbdd..................', 'bd....................']"
+   }
+  },
+  {
+   "let": {
+    "x": "rect.x + div(rect.w - len(art[0]) * 3, 2)",
+    "y": "rect.y + div(rect.h - len(art) * 3, 2)"
+   }
+  },
+  {
+   "for": "row",
+   "from": "0",
+   "to": "len(art)",
+   "do": [
+    {
+     "let": {
+      "line": "art[row]"
+     }
+    },
+    {
+     "for": "col",
+     "from": "0",
+     "to": "len(line)",
+     "do": [
+      {
+       "let": {
+        "ch": "line[col]"
+       }
+      },
+      {
+       "let": {
+        "ink": "ch == 'c' ? 5 : ch == 'w' ? 11 : ch == 'k' ? 4 : ch == 'b' ? 6 : ch == 'd' ? 7 : ch == 'm' ? 12 : ch == 'h' ? 15 : ch == 'g' ? 10 : null"
+       }
+      },
+      {
+       "if": "ink != null",
+       "then": [
+        {
+         "op": "rect",
+         "rect": [
+          "x + col * 3",
+          "y + row * 3",
+          "3",
+          "3"
+         ],
+         "color": "ink"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

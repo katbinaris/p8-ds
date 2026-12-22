@@ -1,0 +1,14 @@
+{
+  "id": "pad-legend",
+  "define": {"title_h": "t.glyph_h + 7", "cell_h": "t.glyph_h + 8"},
+  "body": [
+    { "op": "rect", "rect": ["x", "y", "263", "title_h + 4 * (cell_h + 2) + 3"], "color": "0" },
+    {"use": "frame", "with": {"rect": "rect(x, y, 263, title_h + 4 * (cell_h + 2) + 3)", "ground": "null", "ring": "6", "radius": "0", "ring_w": "1", "shadow": "null"}},
+    {"use": "label", "with": {"text": "title", "size": "'small'", "align": "'left'", "color": "11", "rect": "rect(x + 5, y + 4, 253, t.glyph_h)"}},
+    { "for": "pad", "from": "0", "to": "16", "do": [
+      { "let": { "cx": "x + 3 + mod(pad, 4) * 65", "cy": "y + title_h + (3 - div(pad, 4)) * (cell_h + 2)", "on": "hit == pad", "label": "at(cells, pad, '')" } },
+      {"use": "chip", "with": {"name": "''", "face": "on ? 6 : 2", "ink": "on ? 6 : 2", "rect": "rect(cx, cy, 62, cell_h)"}},
+      {"use": "label", "with": {"text": "label", "size": "'small'", "align": "'centre'", "color": "on ? 0 : 10", "rect": "rect(cx, cy, 62, cell_h)"}}
+    ] }
+  ]
+}

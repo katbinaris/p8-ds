@@ -1,0 +1,78 @@
+{
+ "id": "drum-row",
+ "body": [
+  {
+   "let": {"pitch": "div(rect.w, max(len(drums), 1))"}
+  },
+  {
+   "for": "i",
+   "from": "0",
+   "to": "len(drums)",
+   "do": [
+    {
+     "let": {
+      "drum": "drums[i]",
+      "x": "rect.x + i * pitch",
+      "on": "i == chosen",
+      "y": "rect.y"
+     }
+    },
+    {
+     "if": "on",
+     "then": [
+      {
+       "use": "frame",
+       "with": {
+        "rect": "rect(x, y, pitch - 2, rect.h)",
+        "ground": "8",
+        "ring": "null",
+        "radius": "t.radius",
+        "ring_w": "1",
+        "shadow": "null"
+       }
+      },
+      {
+       "use": "focus-ring",
+       "with": {
+        "rect": "rect(x + 1, y + 1, pitch - 4, rect.h - 2)",
+        "color": "6"
+       }
+      }
+     ]
+    },
+    {
+     "use": "drum-miniatures",
+     "with": {
+      "rect": "rect(x + div(pitch - 74, 2), y + 6, 72, 66)",
+      "kind": "drum.kind"
+     }
+    },
+    {
+     "use": "label",
+     "with": {
+      "text": "drum.name",
+      "size": "'tall'",
+      "align": "'centre'",
+      "color": "on ? 5 : 4",
+      "rect": "rect(x, y + 78, pitch - 2, t.tall_h)"
+     }
+    },
+    {
+     "if": "live_keys && i < 8",
+     "then": [
+      {
+       "use": "label",
+       "with": {
+        "text": "key_label(at(['UP', 'RIGHT', 'DOWN', 'LEFT', 'Y', 'X', 'B', 'A'], i, ''))",
+        "size": "'tall'",
+        "align": "'right'",
+        "color": "6",
+        "rect": "rect(x, y + 3, pitch - 6, t.tall_h)"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

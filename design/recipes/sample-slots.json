@@ -1,0 +1,6 @@
+{
+  "id": "sample-slots",
+  "body": [
+    {"for": "i", "from": "0", "to": "len(slots)", "do": [{"let": {"y": "rect.y + i * t.slot_row_h + 1", "chosen": "i == selected"}}, {"use": "list-row", "with": {"rect": "rect(rect.x, y, rect.w, t.slot_row_h - 3 - t.gap)", "face": "chosen ? 6 : 8", "text": "slots[i][0]", "size": "2", "ink": "chosen ? 0 : 5", "at": "[8, 11]"}}, {"let": {"text": "slots[i][1] == null ? empty : take(slots[i][1], 16)", "color": "chosen ? 0 : slots[i][1] == null ? 4 : 6"}}, {"use": "label", "with": {"text": "text", "size": "'tall'", "align": "'left'", "color": "color", "rect": "rect(rect.x + 74, y + 11, tall_width(text), t.tall_h)"}}]}
+  ]
+}

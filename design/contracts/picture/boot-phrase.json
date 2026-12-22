@@ -1,0 +1,25 @@
+{
+  "id": "boot-phrase",
+  "level": "picture",
+  "version": 1,
+  "status": "internal",
+  "summary": "Phrase and stamp under the title.",
+  "use_when": "only inside its parent picture",
+  "source": "crates/deck-ui/src/widgets/boot_phrase.rs#draw",
+  "bounds": "rect",
+  "inputs": {
+    "idle": {
+      "type": "number",
+      "note": "seconds since the arrival ended; a round of 7 s starts at 0.4"
+    }
+  },
+  "colours": [],
+  "composes": [],
+  "motion": [
+    {
+      "driven_by": "idle",
+      "what": "the round",
+      "clock": 7.4
+    }
+  ]
+}

@@ -1,0 +1,400 @@
+{
+ "id": "tape-deck",
+ "body": [
+  {
+   "let": {
+    "n": "div(rect.w, 3) - 1"
+   }
+  },
+  {
+   "let": {
+    "w": "n + 1 - mod(n, 2)"
+   }
+  },
+  {
+   "let": {
+    "g": "rect(rect.x + div(rect.w - w * 3, 2), rect.y, w, div(rect.h, 3))",
+    "mid": "div(w, 2)"
+   }
+  },
+  {
+   "let": {
+    "turn": "clock * 0.9 / max(every, 0.1)",
+    "edge": "36 - 16"
+   }
+  },
+  {
+   "let": {
+    "ox": "edge + 4",
+    "oy": "68 - 4"
+   }
+  },
+  {
+   "for": "y",
+   "from": "34",
+   "to": "oy + 1",
+   "do": [
+    {
+     "use": "grid-pair",
+     "with": {
+      "g": "g",
+      "x": "edge",
+      "y": "y",
+      "color": "5"
+     }
+    }
+   ]
+  },
+  {
+   "for": "dy",
+   "from": "-22",
+   "to": "23",
+   "do": [
+    {
+     "for": "dx",
+     "from": "-22",
+     "to": "23",
+     "do": [
+      {
+       "use": "tape-reel",
+       "with": {
+        "dx": "dx",
+        "dy": "dy",
+        "turn": "turn"
+       },
+       "slot": "ink"
+      },
+      {
+       "if": "ink != null",
+       "then": [
+        {
+         "use": "grid-put",
+         "with": {
+          "g": "g",
+          "x": "36 + dx",
+          "y": "34 + dy",
+          "color": "ink"
+         }
+        },
+        {
+         "use": "grid-put",
+         "with": {
+          "g": "g",
+          "x": "w - 1 - 36 + dx",
+          "y": "34 + dy",
+          "color": "ink"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "for": "dy",
+   "from": "-4",
+   "to": "5",
+   "do": [
+    {
+     "for": "dx",
+     "from": "-4",
+     "to": "5",
+     "do": [
+      {
+       "let": {
+        "d": "sqrt(dx * dx + dy * dy)"
+       }
+      },
+      {
+       "if": "dx <= 0 && dy >= 0 && abs(d - 4) <= 0.5",
+       "then": [
+        {
+         "use": "grid-pair",
+         "with": {
+          "g": "g",
+          "x": "ox + dx",
+          "y": "oy + dy",
+          "color": "5"
+         }
+        }
+       ]
+      },
+      {
+       "if": "d <= 4 - 1.4",
+       "then": [
+        {
+         "use": "grid-pair",
+         "with": {
+          "g": "g",
+          "x": "ox + dx",
+          "y": "oy + dy",
+          "color": "d <= 1 ? 0 : 4"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "let": {
+    "reach": "mid - ox - 2",
+    "span": "max(1.5, every * 2.2)"
+   }
+  },
+  {
+   "for": "echo",
+   "in": "under(echoes, span, 1000)",
+   "do": [
+    {
+     "let": {
+      "x": "mid - round(echo[0] / span * reach)",
+      "tall": "2 + round(echo[1] * 5.0)"
+     }
+    },
+    {
+     "for": "y",
+     "from": "0",
+     "to": "tall",
+     "do": [
+      {
+       "use": "grid-pair",
+       "with": {
+        "g": "g",
+        "x": "x",
+        "y": "68 + 8 + y",
+        "color": "6"
+       }
+      },
+      {
+       "if": "tone > 0.5",
+       "then": [
+        {
+         "use": "grid-pair",
+         "with": {
+          "g": "g",
+          "x": "x - 1",
+          "y": "68 + 8 + y",
+          "color": "12"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "for": "x",
+   "from": "ox",
+   "to": "mid + 1",
+   "do": [
+    {
+     "let": {
+      "age": "(mid - x) / reach * span"
+     }
+    },
+    {
+     "let": {
+      "lv": "heard(heard.left, age) * heard(heard.left, age) * 1.4"
+     }
+    },
+    {
+     "let": {
+      "y": "68 + round(wow * 4.5 * sin(abs(mid - x) * 0.16 - clock * 7.0) * min(clamp(1 - abs(mid - x) / (mid - ox), 0, 1) * 3.0, 1.0))"
+     }
+    },
+    {
+     "let": {
+      "room": "(mid - x) > (mid - 36 - 21) - 2.0 ? 9.0 : 22.0"
+     }
+    },
+    {
+     "let": {
+      "tall": "round(min(lv, 1.0) * room * (0.4 + 0.6 * level))",
+      "color": "lv > 0.5 ? 15 : (age < 0.2 || lv > 0.2) ? 6 : 7"
+     }
+    },
+    {
+     "if": "tall > 0 && mod(mid - x, 2) == 0 && x > ox + 4",
+     "then": [
+      {
+       "for": "dy",
+       "from": "1",
+       "to": "tall + 1",
+       "do": [
+        {
+         "use": "grid-pair",
+         "with": {
+          "g": "g",
+          "x": "x",
+          "y": "y - dy",
+          "color": "color"
+         }
+        },
+        {
+         "if": "dy <= div(tall, 2)",
+         "then": [
+          {
+           "use": "grid-pair",
+           "with": {
+            "g": "g",
+            "x": "x",
+            "y": "y + dy",
+            "color": "12"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "use": "grid-pair",
+     "with": {
+      "g": "g",
+      "x": "x",
+      "y": "y",
+      "color": "5"
+     }
+    }
+   ]
+  },
+  {
+   "let": {
+    "now": "heard(heard.sent, 0.0)"
+   }
+  },
+  {
+   "use": "grid-block",
+   "with": {
+    "g": "g",
+    "x": "mid - 3",
+    "y": "68 + 2",
+    "wide": "7",
+    "tall": "6",
+    "color": "now > 0.1 ? 15 : 4"
+   }
+  },
+  {
+   "use": "grid-block",
+   "with": {
+    "g": "g",
+    "x": "mid - 1",
+    "y": "68 + 4",
+    "wide": "3",
+    "tall": "2",
+    "color": "0"
+   }
+  },
+  {
+   "for": "k",
+   "from": "1",
+   "to": "round(drive * 4.0) + 1",
+   "do": [
+    {
+     "for": "x",
+     "in": "[mid - 4 - k * 2, mid + 4 + k * 2]",
+     "do": [
+      {
+       "use": "grid-block",
+       "with": {
+        "g": "g",
+        "x": "x",
+        "y": "68 + 3",
+        "wide": "1",
+        "tall": "3",
+        "color": "6"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "let": {
+    "count": "'X' + str(len(echoes))"
+   }
+  },
+  {
+   "for": "x",
+   "from": "mid - 14",
+   "to": "mid + 1",
+   "do": [
+    {
+     "use": "grid-pair",
+     "with": {
+      "g": "g",
+      "x": "x",
+      "y": "14",
+      "color": "3"
+     }
+    },
+    {
+     "use": "grid-pair",
+     "with": {
+      "g": "g",
+      "x": "x",
+      "y": "30",
+      "color": "3"
+     }
+    }
+   ]
+  },
+  {
+   "for": "y",
+   "from": "14",
+   "to": "31",
+   "do": [
+    {
+     "use": "grid-pair",
+     "with": {
+      "g": "g",
+      "x": "mid - 14",
+      "y": "y",
+      "color": "3"
+     }
+    }
+   ]
+  },
+  {
+   "use": "grid-text",
+   "with": {
+    "g": "g",
+    "x": "mid + 1 - div(text_width(count), 2)",
+    "y": "16",
+    "text": "count",
+    "color": "5"
+   }
+  },
+  {
+   "for": "k",
+   "from": "0",
+   "to": "9",
+   "do": [
+    {
+     "use": "grid-block",
+     "with": {
+      "g": "g",
+      "x": "mid - 12 + k * 3",
+      "y": "25",
+      "wide": "1",
+      "tall": "3",
+      "color": "k < feedback * 9.0 ? 6 : 3"
+     }
+    }
+   ]
+  },
+  {
+   "use": "grid-head",
+   "with": {
+    "g": "g",
+    "mode": "'TAPE'",
+    "time": "time"
+   }
+  }
+ ]
+}

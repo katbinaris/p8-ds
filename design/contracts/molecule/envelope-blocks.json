@@ -1,0 +1,33 @@
+{
+  "id": "envelope-blocks",
+  "level": "molecule",
+  "version": 2,
+  "status": "checked",
+  "summary": "Envelope knobs with the envelope drawn as blocks.",
+  "use_when": "an envelope set and seen",
+  "source": "crates/deck-ui/src/widgets/envelope_blocks.rs#EnvelopeBlocks",
+  "bounds": "rect",
+  "inputs": {
+    "dials": {
+      "type": "list",
+      "note": "one knob's inputs each",
+      "of": "record"
+    },
+    "levels": {
+      "type": "list",
+      "note": "0 to 1, one a column",
+      "of": "number"
+    }
+  },
+  "colours": [
+    "shade1",
+    "accent",
+    "shade4",
+    "shade3"
+  ],
+  "composes": [
+    "knob",
+    "value-bar",
+    "rect"
+  ]
+}

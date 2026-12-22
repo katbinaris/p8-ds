@@ -1,0 +1,75 @@
+{
+  "id": "modal",
+  "level": "group",
+  "version": 1,
+  "status": "checked",
+  "summary": "Dialog box over a dimmed screen, with a title and a slot.",
+  "use_when": "a choice that takes all buttons until closed",
+  "source": "crates/deck-ui/src/widgets/overlay.rs#Modal",
+  "bounds": "rect",
+  "inputs": {
+    "backdrop": {
+      "type": "rect",
+      "note": "area dimmed behind the box"
+    },
+    "title": {
+      "type": "string"
+    },
+    "open": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "note": "0 closed, 1 open"
+    }
+  },
+  "colours": [
+    "canvas",
+    "line",
+    "label",
+    "value"
+  ],
+  "composes": [
+    "dim-backdrop",
+    "frame",
+    "label",
+    "rect"
+  ],
+  "scrim": {
+    "part": "dim-backdrop",
+    "over": "backdrop",
+    "pattern": "4x4 ordered dither",
+    "amount": "open * 0.8125"
+  },
+  "states": [
+    "opening",
+    "open",
+    "closing"
+  ],
+  "motion": [
+    {
+      "what": "rises and grows",
+      "driven_by": "open",
+      "seconds": 0.12
+    }
+  ],
+  "size": {
+    "title_height": 20,
+    "radius": 16,
+    "border": 2,
+    "shadow_offset": 6
+  },
+  "slot": {
+    "name": "body",
+    "accepts": [
+      "organism",
+      "molecule"
+    ],
+    "note": "no content until open passes 0.7; render returns nothing before that"
+  },
+  "rules": [
+    "The screen keeps drawing underneath.",
+    "Every dialog ends with a hint-bar naming its buttons."
+  ]
+}

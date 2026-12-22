@@ -1,0 +1,32 @@
+{
+ "id": "note-dash",
+ "body": [
+  {
+   "if": "soft",
+   "then": [
+    {
+     "op": "soft-rect",
+     "rect": [
+      "rect.x",
+      "rect.y",
+      "rect.w",
+      "rect.h"
+     ],
+     "color": "focused ? 6 : 5"
+    }
+   ],
+   "else": [
+    {
+     "op": "rect",
+     "rect": [
+      "rect.x",
+      "rect.y",
+      "rect.w",
+      "rect.h"
+     ],
+     "color": "focused ? 6 : 5"
+    }
+   ]
+  }
+ ]
+}

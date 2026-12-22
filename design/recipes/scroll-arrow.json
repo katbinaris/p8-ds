@@ -1,0 +1,35 @@
+{
+ "id": "scroll-arrow",
+ "body": [
+  {
+   "let": {
+    "mark": "left ? '<' : '>'"
+   }
+  },
+  {
+   "if": "tall",
+   "then": [
+    {
+     "op": "text-tall",
+     "at": [
+      "x",
+      "y"
+     ],
+     "text": "mark",
+     "color": "6"
+    }
+   ],
+   "else": [
+    {
+     "op": "text",
+     "at": [
+      "x",
+      "y"
+     ],
+     "text": "mark",
+     "color": "6"
+    }
+   ]
+  }
+ ]
+}

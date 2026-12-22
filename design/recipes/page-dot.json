@@ -1,0 +1,15 @@
+{
+ "id": "page-dot",
+ "body": [
+  {
+   "op": "soft-rect",
+   "rect": [
+    "rect.x",
+    "rect.y",
+    "rect.w",
+    "rect.h"
+   ],
+   "color": "color"
+  }
+ ]
+}

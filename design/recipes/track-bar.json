@@ -1,0 +1,7 @@
+{
+  "id": "track-bar",
+  "body": [
+    {"op": "rect", "rect": ["rect.x", "rect.y", "rect.w", "rect.h"], "color": "track"},
+    {"if": "span == null", "then": [{"op": "rect", "rect": ["rect.x", "rect.y", "int(clamp(fraction, 0, 1) * rect.w)", "rect.h"], "color": "fill"}], "else": [{"op": "rect", "rect": ["rect.x", "rect.y + span[0]", "rect.w", "span[1]"], "color": "fill"}]}
+  ]
+}

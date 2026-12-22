@@ -1,0 +1,9 @@
+{
+  "id": "key-cap-tall",
+  "define": { "cap_h": "t.tall_h + 4", "w": "tall_width(legend) + 10" },
+  "body": [
+    { "op": "soft-rect", "rect": ["x", "y + t.tall_cap_lip", "w", "cap_h"], "color": "4" },
+    { "op": "soft-rect", "rect": ["x", "y", "w", "cap_h"], "color": "5" },
+    { "op": "text-tall", "at": ["x + 5", "y + div(cap_h - t.tall_h, 2)"], "text": "legend", "color": "0" }
+  ]
+}

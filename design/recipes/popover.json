@@ -1,0 +1,11 @@
+{
+  "id": "popover",
+  "define": {"value_y": "8 + t.tall_h + 12", "track_y": "value_y + t.glyph_h * 5 + 7", "hint_y": "track_y + 6 + 10", "height": "hint_y + t.tall_h + 10"},
+  "body": [
+    {"use": "frame", "with": {"rect": "rect(x, y, 260, height)", "ground": "0", "ring": "6", "radius": "t.box_radius", "ring_w": "t.ring_w", "shadow": "null"}},
+    {"use": "label", "with": {"text": "title", "size": "'tall'", "align": "'centre'", "color": "11", "rect": "rect(x, y + 8, 260, t.tall_h)"}},
+    {"use": "label", "with": {"text": "value", "size": "5", "align": "'centre'", "color": "6", "rect": "rect(x, y + value_y, 260, t.glyph_h * 5)"}},
+    {"use": "label", "with": {"text": "hint", "size": "'tall'", "align": "'centre'", "color": "4", "rect": "rect(x, y + hint_y, 260, t.tall_h)"}},
+    {"use": "track-bar", "with": {"rect": "rect(x + 16, y + track_y, 228, 6)", "track": "2", "fill": "6", "fraction": "fraction", "span": "null"}}
+  ]
+}

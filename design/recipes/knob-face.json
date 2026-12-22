@@ -1,0 +1,158 @@
+{
+ "id": "knob-face",
+ "define": {
+  "start": "0.75 * 3.14159274",
+  "sweep": "1.5 * 3.14159274"
+ },
+ "body": [
+  {
+   "let": {
+    "r": "radius",
+    "s": "radius / 27",
+    "v": "clamp(value, 0, 1)",
+    "ink": "dimmed ? 10 : focused ? 6 : 15",
+    "lit_ink": "focused ? 6 : 5",
+    "track": "dimmed ? 2 : 3",
+    "rim": "dimmed ? 10 : focused ? 6 : 5",
+    "lip_up": "dimmed ? 2 : focused ? 10 : 3",
+    "lip_low": "dimmed ? 8 : focused ? 3 : 9",
+    "half": "ceil(radius) + 2",
+    "cx": "x",
+    "cy": "y"
+   }
+  },
+  {
+   "layer": {
+    "size": [
+     "2 * half",
+     "2 * half"
+    ],
+    "at": [
+     "cx - half",
+     "cy - half"
+    ]
+   },
+   "do": [
+    {
+     "let": {
+      "cap": "19 * s",
+      "inner": "21.3 * s",
+      "outer": "25.6 * s",
+      "angle": "start + v * sweep"
+     }
+    },
+    {
+     "op": "disc",
+     "at": [
+      "half",
+      "half + round(5 * s)"
+     ],
+     "r": "cap",
+     "color": "lip_low"
+    },
+    {
+     "op": "disc",
+     "at": [
+      "half",
+      "half + round(2 * s)"
+     ],
+     "r": "cap",
+     "color": "lip_up"
+    },
+    {
+     "op": "disc",
+     "at": [
+      "half",
+      "half"
+     ],
+     "r": "cap",
+     "color": "rim"
+    },
+    {
+     "op": "disc",
+     "at": [
+      "half",
+      "half"
+     ],
+     "r": "cap - max(2.5 * s, 1.5)",
+     "color": "8"
+    },
+    {
+     "op": "arc",
+     "at": [
+      "half",
+      "half"
+     ],
+     "inner": "inner",
+     "outer": "outer",
+     "start": "start",
+     "from": "0",
+     "to": "sweep",
+     "color": "track"
+    },
+    {
+     "if": "!dimmed",
+     "then": [
+      {
+       "let": {
+        "zero": "bipolar ? 0.5 : 0",
+        "middle": "(inner + outer) / 2"
+       }
+      },
+      {
+       "if": "v != zero",
+       "then": [
+        {
+         "op": "arc",
+         "at": [
+          "half",
+          "half"
+         ],
+         "inner": "inner",
+         "outer": "outer",
+         "start": "start",
+         "from": "min(v, zero) * sweep",
+         "to": "max(v, zero) * sweep",
+         "color": "lit_ink"
+        }
+       ]
+      },
+      {
+       "op": "disc",
+       "at": [
+        "half + round(middle * cos(angle))",
+        "half + round(middle * sin(angle))"
+       ],
+       "r": "max(3.3 * s, 2)",
+       "color": "ink"
+      }
+     ]
+    },
+    {
+     "op": "spoke",
+     "at": [
+      "half",
+      "half"
+     ],
+     "angle": "angle",
+     "from": "4 * s",
+     "to": "14.5 * s",
+     "half": "max(3 * s, 1.8)",
+     "color": "0"
+    },
+    {
+     "op": "spoke",
+     "at": [
+      "half",
+      "half"
+     ],
+     "angle": "angle",
+     "from": "4 * s",
+     "to": "14.5 * s",
+     "half": "max(2 * s, 1)",
+     "color": "ink"
+    }
+   ]
+  }
+ ]
+}

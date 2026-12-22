@@ -1,0 +1,66 @@
+{
+  "id": "step-cell",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "One sequencer step: off, on, playing or muted.",
+  "use_when": "showing a step or an empty step column",
+  "source": "crates/deck-ui/src/widgets/step_cell.rs#StepCell",
+  "bounds": "rect",
+  "inputs": {
+    "on": {
+      "type": "boolean"
+    },
+    "playing": {
+      "type": "boolean",
+      "note": "the playhead is on it"
+    },
+    "muted": {
+      "type": "boolean",
+      "note": "dims an on step"
+    },
+    "alternate": {
+      "type": "boolean",
+      "note": "lighter off step, every other group of four"
+    },
+    "pulse": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "note": "flare on a sounding step"
+    }
+  },
+  "colours": [
+    "cell",
+    "label",
+    "value",
+    "accent",
+    "trail",
+    "shade1",
+    "accent-dim",
+    "peak"
+  ],
+  "composes": [
+    "soft-rect",
+    "soft-outline"
+  ],
+  "states": [
+    "off",
+    "on",
+    "playing",
+    "muted"
+  ],
+  "size": {
+    "lip": 4,
+    "flare_outset": 4
+  },
+  "motion": [
+    {
+      "what": "flare",
+      "driven_by": "pulse",
+      "seconds": 0.12
+    }
+  ]
+}

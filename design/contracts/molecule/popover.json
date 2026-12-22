@@ -1,0 +1,46 @@
+{
+  "id": "popover",
+  "level": "molecule",
+  "version": 1,
+  "status": "checked",
+  "summary": "One large value over the screen, with its place in the range.",
+  "use_when": "a value set by a gesture, with no knob on screen",
+  "source": "crates/deck-ui/src/widgets/popover.rs#Popover",
+  "bounds": "point",
+  "inputs": {
+    "title": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    },
+    "fraction": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "hint": {
+      "type": "string"
+    }
+  },
+  "colours": [
+    "canvas",
+    "cell",
+    "label",
+    "accent",
+    "shade4"
+  ],
+  "composes": [
+    "frame",
+    "label",
+    "track-bar"
+  ],
+  "size": {
+    "size": [
+      260,
+      116
+    ]
+  }
+}

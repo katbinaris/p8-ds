@@ -1,0 +1,46 @@
+{
+ "id": "drum-knobs",
+ "body": [
+  {
+   "let": {
+    "rows": "min(max(div(rect.h, 130), 1), 2)"
+   }
+  },
+  {
+   "let": {
+    "columns": "max(div(len(knobs) + rows - 1, rows), 1)"
+   }
+  },
+  {
+   "let": {
+    "width": "div(rect.w, columns)",
+    "height": "div(rect.h, rows)"
+   }
+  },
+  {
+   "for": "i",
+   "from": "0",
+   "to": "len(knobs)",
+   "do": [
+    {
+     "let": {
+      "k": "knobs[i]"
+     }
+    },
+    {
+     "use": "knob",
+     "with": {
+      "rect": "rect(rect.x + mod(i, columns) * width, rect.y + div(i, columns) * height, width - 1, height - 10)",
+      "label": "k.label",
+      "value": "k.value",
+      "value_text": "k.value_text",
+      "focused": "k.focused",
+      "dimmed": "k.dimmed",
+      "bipolar": "k.bipolar",
+      "pulse": "k.pulse"
+     }
+    }
+   ]
+  }
+ ]
+}

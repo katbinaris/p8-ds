@@ -1,0 +1,27 @@
+{
+  "about": "Sample inputs for the operations, drawn by renderers/web/ops.js. Colours are palette indices.",
+  "drawn": {
+    "rect": {"w": 64, "h": 32, "states": [{"name": "block", "inputs": {"rect": [4, 4, 56, 24], "color": 5}}, {"name": "bar", "inputs": {"rect": [4, 14, 56, 4], "color": 6}}]},
+    "outline": {"w": 64, "h": 32, "states": [{"name": "box", "inputs": {"rect": [4, 4, 56, 24], "color": 5}}, {"name": "square", "inputs": {"rect": [20, 4, 24, 24], "color": 6}}]},
+    "line": {"w": 64, "h": 32, "states": [{"name": "diagonal", "inputs": {"from": [4, 27], "to": [59, 4], "color": 5}}, {"name": "level", "inputs": {"from": [4, 16], "to": [59, 16], "color": 6}}]},
+    "ring": {"w": 48, "h": 48, "states": [{"name": "thin", "inputs": {"at": [24, 24], "inner": 16, "outer": 20, "color": 5}}, {"name": "thick", "inputs": {"at": [24, 24], "inner": 8, "outer": 21, "color": 6}}]},
+    "stroke": {"w": 64, "h": 32, "states": [{"name": "3 px", "inputs": {"from": [6, 25], "to": [57, 6], "width": 3, "color": 5}}, {"name": "7 px", "inputs": {"from": [6, 16], "to": [57, 16], "width": 7, "color": 6}}]},
+    "text": {"w": 64, "h": 12, "states": [{"name": "word", "inputs": {"at": [2, 2], "text": "R36-DECK", "color": 5}}, {"name": "digits", "inputs": {"at": [2, 2], "text": "0123456789", "color": 6}}]},
+    "text-tall": {"w": 72, "h": 18, "states": [{"name": "word", "inputs": {"at": [2, 2], "text": "R36-DECK", "color": 5}}, {"name": "digits", "inputs": {"at": [2, 2], "text": "0123456789", "color": 6}}]},
+    "text-scaled": {"w": 128, "h": 20, "states": [{"name": "word", "inputs": {"at": [2, 2], "text": "R36-DECK", "color": 5, "scale": 2}}, {"name": "digits", "inputs": {"at": [2, 2], "text": "0123456789", "color": 6, "scale": 2}}]},
+    "rounded": {"w": 64, "h": 32, "states": [{"name": "filled", "inputs": {"rect": [4, 4, 56, 24], "color": 5, "radius": 8, "ring": 0}}, {"name": "ring", "inputs": {"rect": [4, 4, 56, 24], "color": 6, "radius": 8, "ring": 2}}]},
+    "disc": {"w": 48, "h": 48, "states": [{"name": "large", "inputs": {"at": [24, 24], "r": 20, "color": 5}}, {"name": "small", "inputs": {"at": [24, 24], "r": 6, "color": 6}}]},
+    "soft-rect": {"w": 64, "h": 32, "states": [{"name": "block", "inputs": {"rect": [4, 4, 56, 24], "color": 5}}, {"name": "narrow", "inputs": {"rect": [29, 4, 6, 24], "color": 6}}]},
+    "soft-outline": {"w": 64, "h": 32, "states": [{"name": "box", "inputs": {"rect": [4, 4, 56, 24], "color": 5}}, {"name": "square", "inputs": {"rect": [20, 4, 24, 24], "color": 6}}]},
+    "dither": {"w": 64, "h": 32, "states": [{"name": "half", "inputs": {"rect": [4, 4, 56, 24], "a": 5, "b": 1, "threshold": 8}}, {"name": "quarter", "inputs": {"rect": [4, 4, 56, 24], "a": 6, "b": 1, "threshold": 4}}]},
+    "circle": {"w": 48, "h": 48, "states": [{"name": "large", "inputs": {"cx": 24, "cy": 24, "radius": 20, "color": 5}}, {"name": "small", "inputs": {"cx": 24, "cy": 24, "radius": 6, "color": 6}}]},
+    "shape": {"w": 48, "h": 48, "states": [{"name": "diamond", "inputs": {"at": [24, 24], "reach": 20, "shape": "diamond", "color": 5}}, {"name": "half-disc", "inputs": {"at": [24, 24], "reach": 20, "shape": "half-disc", "color": 6}}, {"name": "cross", "inputs": {"at": [24, 24], "reach": 20, "shape": "cross", "color": 5}}]},
+    "clip-shift": {"w": 64, "h": 32, "states": [{"name": "unmoved", "inputs": {"dx": 0, "dy": 0, "clip": [0, 0, 64, 32], "color": 5}}, {"name": "moved and cut", "inputs": {"dx": -20, "dy": 4, "clip": [0, 0, 40, 32], "color": 6}}]},
+    "pixel-canvas": {"w": 192, "h": 96, "states": [{"name": "sample", "inputs": {"color": 5, "level": 6, "shake": [0, 0]}}, {"name": "shaken", "inputs": {"color": 6, "level": 10, "shake": [2, 1]}}]},
+    "mirror-grid": {"w": 144, "h": 96, "states": [{"name": "sample", "inputs": {"rect": [0, 0, 144, 96], "radius": 6, "color": 5}}, {"name": "small rings", "inputs": {"rect": [3, 0, 138, 96], "radius": 5, "color": 6}}]}
+  },
+  "not_drawn": {},
+  "draws_nothing": {
+    "sprite-cache": "It keeps a drawing made with other operations and copies it back, so it has no picture of its own."
+  }
+}

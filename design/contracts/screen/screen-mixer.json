@@ -1,0 +1,176 @@
+{
+  "id": "screen-mixer",
+  "level": "screen",
+  "version": 3,
+  "status": "checked",
+  "summary": "Ten channel strips.",
+  "use_when": "levels, pans and mutes of every channel",
+  "source": "crates/deck-ui/src/widgets/screen_mixer.rs#ScreenMixer",
+  "bounds": "screen",
+  "inputs": {
+    "header": {
+      "type": "record",
+      "optional": true,
+      "note": "a HeaderContent; absent when the header is drawn by someone else"
+    },
+    "strips": {
+      "type": "list",
+      "of": "record",
+      "note": "one channel each"
+    },
+    "hints": {
+      "type": "list",
+      "of": "record",
+      "note": "control and action pairs, in device names"
+    },
+    "time": {
+      "type": "number",
+      "note": "seconds; turns the hint pages"
+    }
+  },
+  "records": {
+    "HeaderContent": {
+      "source": "crates/deck-ui/src/widgets/header_content.rs",
+      "fields": {
+        "names": {
+          "type": "list",
+          "of": "string"
+        },
+        "active": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "number"
+        },
+        "path": {
+          "type": "list",
+          "of": "string"
+        },
+        "roll": {
+          "type": "number"
+        },
+        "filter_tip": {
+          "type": "string",
+          "optional": true
+        },
+        "freeze": {
+          "type": "boolean"
+        },
+        "controller": {
+          "type": "boolean",
+          "optional": true
+        },
+        "record": {
+          "type": "boolean",
+          "optional": true
+        },
+        "transport": {
+          "type": "string"
+        },
+        "tempo": {
+          "type": "string"
+        },
+        "pattern": {
+          "type": "string"
+        },
+        "keys": {
+          "type": "list",
+          "of": "string"
+        }
+      }
+    },
+    "ChannelStrip": {
+      "source": "crates/deck-ui/src/widgets/channel_strip.rs",
+      "fields": {
+        "name": {
+          "type": "string"
+        },
+        "level": {
+          "type": "number"
+        },
+        "level_text": {
+          "type": "string"
+        },
+        "pan": {
+          "type": "number"
+        },
+        "pan_text": {
+          "type": "string"
+        },
+        "has_pan": {
+          "type": "boolean"
+        },
+        "muted": {
+          "type": "boolean"
+        },
+        "soloed": {
+          "type": "boolean"
+        },
+        "focus": {
+          "type": "enum",
+          "values": [
+            "level",
+            "pan",
+            "mute",
+            "solo"
+          ],
+          "optional": true
+        },
+        "pan_label": {
+          "type": "string"
+        },
+        "mute_label": {
+          "type": "string"
+        },
+        "solo_label": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "colours": [
+    "canvas"
+  ],
+  "composes": [
+    "header-content",
+    "channel-strip",
+    "hint-bar",
+    "rect"
+  ],
+  "regions": [
+    {
+      "name": "header",
+      "height": 46,
+      "holds": [
+        "header",
+        "header-content"
+      ]
+    },
+    {
+      "name": "strips",
+      "holds": [
+        "channel-strip"
+      ]
+    },
+    {
+      "name": "footer",
+      "height": 28,
+      "holds": [
+        "hint-bar"
+      ]
+    }
+  ],
+  "size": {
+    "screen": [
+      640,
+      480
+    ],
+    "also": [
+      720,
+      720
+    ]
+  },
+  "rules": [
+    "the strips share the width; the fader takes the height"
+  ]
+}

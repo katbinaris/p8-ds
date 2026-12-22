@@ -1,0 +1,192 @@
+{
+ "id": "piano-roll",
+ "define": {
+    "cell_h": "t.roll_row_h - 2 - t.gap"
+ },
+ "body": [
+  {
+   "let": {
+    "x0": "rect.x + t.row_name_w + 1"
+   }
+  },
+  {
+   "let": {
+    "col": "max(div(rect.w - t.row_name_w + 2, 16), t.roll_col_w)"
+   }
+  },
+  {
+   "let": {
+    "cell_w": "col - 2 - t.gap"
+   }
+  },
+  {
+   "let": {
+    "end": "x0 + 16 * col - 2"
+   }
+  },
+  {
+   "for": "row",
+   "from": "0",
+   "to": "len(names)",
+   "do": [
+    {
+     "let": {
+      "name": "names[row]"
+     }
+    },
+    {
+     "let": {
+      "y": "rect.y + 1 + row * t.roll_row_h"
+     }
+    },
+    {
+     "use": "piano-key",
+     "with": {
+      "rect": "rect(rect.x, y, t.row_name_w - 2 - t.gap, cell_h)",
+      "name": "name",
+      "here": "top - row == pitch"
+     }
+    },
+    {
+     "for": "s",
+     "from": "0",
+     "to": "16",
+     "do": [
+      {
+       "use": "pitch-cell",
+       "with": {
+        "rect": "rect(x0 + s * col, y, cell_w + 1, cell_h)",
+        "div": "grid",
+        "playing": "playhead == s",
+        "dark": "strip(name, '#') != name",
+        "alternate": "mod(div(s, 4), 2) != 0"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "for": "n",
+   "in": "notes",
+   "do": [
+    {
+     "if": "n.pitch <= top && n.pitch > top - len(names)",
+     "then": [
+      {
+       "let": {
+        "held": "under != null && n.step == under.step && n.tick == under.tick && n.length == under.length && n.pitch == under.pitch && n.velocity == under.velocity"
+       }
+      },
+      {
+       "let": {
+        "x": "x0 + n.step * col + div(n.tick * col, 16)"
+       }
+      },
+      {
+       "use": "raised-key",
+       "with": {
+        "rect": "rect(x, rect.y + 1 + (top - n.pitch) * t.roll_row_h, max(min(n.length * col - 2 - t.gap, end - x), 6), cell_h)",
+        "face": "held ? 6 : 5",
+        "edge": "held ? 7 : 4",
+        "lip": "t.key_lip"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "let": {
+    "home": "x0 + step * col"
+   }
+  },
+  {
+   "let": {
+    "at": "home + (under == null ? 0 : div(under.tick * col, 16))"
+   }
+  },
+  {
+   "let": {
+    "y": "rect.y + 1 + (top - pitch) * t.roll_row_h"
+   }
+  },
+  {
+   "use": "focus-ring",
+   "with": {
+    "rect": "rect(at, y, max(min(cell_w, end - at), 8), cell_h)",
+    "color": "under == null ? 6 : 5"
+   }
+  },
+  {
+   "if": "under != null && under.tick > 0 && under.step == step",
+   "then": [
+    {
+     "use": "nudge-mark",
+     "with": {
+      "rect": "rect(home, y, cell_w, cell_h)",
+      "offset": "at - home"
+     }
+    }
+   ]
+  },
+  {
+   "let": {
+    "vy": "rect.y + 1 + len(names) * t.roll_row_h"
+   }
+  },
+  {
+   "use": "label",
+   "with": {
+    "rect": "rect(rect.x + 3, vy, t.row_name_w, 2 * t.roll_row_h)",
+    "text": "velocity_label",
+    "size": "'tall'",
+    "align": "'left'",
+    "color": "5"
+   }
+  },
+  {
+   "for": "i",
+   "from": "0",
+   "to": "len(notes)",
+   "do": [
+    {
+     "let": {
+      "n": "notes[i]"
+     }
+    },
+    {
+     "let": {
+      "before": "0"
+     }
+    },
+    {
+     "for": "j",
+     "from": "0",
+     "to": "i",
+     "do": [
+      {
+       "if": "notes[j].step == n.step",
+       "then": [
+        {
+         "let": {
+          "before": "before + 1"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "use": "value-bar",
+     "with": {
+      "rect": "rect(min(x0 + n.step * col + div(n.tick * col, 16) + 2 + min(before, 3) * 7, end - 5), vy + 2, 5, 2 * t.roll_row_h - 2)",
+      "value": "n.velocity",
+      "color": "under != null && n.step == under.step && n.tick == under.tick && n.length == under.length && n.pitch == under.pitch && n.velocity == under.velocity ? 6 : 11",
+      "blocks": "null"
+     }
+    }
+   ]
+  }
+ ]
+}

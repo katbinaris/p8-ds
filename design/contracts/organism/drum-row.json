@@ -1,0 +1,38 @@
+{
+  "id": "drum-row",
+  "level": "organism",
+  "version": 4,
+  "status": "checked",
+  "summary": "Eight drums to choose from.",
+  "use_when": "picking a drum",
+  "source": "crates/deck-ui/src/widgets/drum_row.rs#DrumRow",
+  "bounds": "rect",
+  "inputs": {
+    "drums": {
+      "type": "list",
+      "of": "record",
+      "note": "name and kind"
+    },
+    "chosen": {
+      "type": "integer"
+    },
+    "live_keys": {
+      "type": "boolean"
+    }
+  },
+  "colours": [
+    "label",
+    "value",
+    "accent",
+    "shade1"
+  ],
+  "composes": [
+    "drum-miniatures",
+    "focus-ring",
+    "frame",
+    "label"
+  ],
+  "rules": [
+    "the eight drums share the width: 78 px each at 624 wide, 88 at 704"
+  ]
+}

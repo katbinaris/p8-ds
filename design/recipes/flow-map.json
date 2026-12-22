@@ -1,0 +1,36 @@
+{
+  "id": "flow-map",
+  "define": {"return_h": "2 * t.glyph_h + t.tall_h + 24", "meter_y": "2 * t.glyph_h + 18"},
+  "body": [
+    { "if": "len(sources) > 0 && len(groups) > 0 && rect.h >= 100", "then": [
+      { "let": { "pitch": "div(rect.h, len(sources))", "upper": "rect.h - return_h - 8" } },
+      { "let": { "group_h": "div(upper, len(groups))", "gx": "rect.x + 176" } },
+      { "let": { "ox": "rect.x + rect.w - 132", "oy": "rect.y + div(upper, 4)", "oh": "div(upper, 2) + 20", "phase": "int(time * 20)" } },
+      { "for": "i", "from": "0", "to": "len(sources)", "do": [
+        { "let": { "source": "sources[i]", "y": "rect.y + i * pitch" } },
+        { "let": { "g": "min(source.group, len(groups) - 1)" } },
+        { "use": "signal-wire", "with": {
+          "from": "[rect.x + 88, y + div(pitch, 2)]", "to": "[gx, rect.y + g * group_h + 3 + div(group_h - 6, 2)]",
+          "live": "source.lit", "phase": "phase" } },
+        { "use": "node-box", "with": { "rect": "rect(rect.x, y + 1, 88, pitch - 3 - t.gap)", "kind": "'chip'", "name": "source.name", "detail": "''", "lit": "source.lit" } }
+      ] },
+      { "for": "g", "from": "0", "to": "len(groups)", "do": [
+        { "let": { "group": "groups[g]", "y": "rect.y + g * group_h + 3", "live": "false" } },
+        { "for": "source", "in": "sources", "do": [ { "let": { "live": "live || (source.group == g && source.lit)" } } ] },
+        { "use": "signal-wire", "with": {
+          "from": "[gx + 176, y + div(group_h - 6, 2)]", "to": "[ox, oy + div(oh, 2)]", "live": "live", "phase": "phase" } },
+        { "use": "node-box", "with": { "rect": "rect(gx, y, 176, group_h - 6)", "kind": "'block'", "name": "group.name", "detail": "group.detail", "lit": "group.active" } }
+      ] },
+
+      { "use": "node-box", "with": { "rect": "rect(ox, oy, 132, oh)", "kind": "'titled'", "name": "out_label", "detail": "''", "lit": "false" } },
+      { "use": "level-meter", "with": { "rect": "rect(ox + 20, oy + meter_y, 92, oh - meter_y - 8)", "level": "level" } },
+
+      { "let": { "width": "div(rect.w - 176, max(len(returns), 1))" } },
+      { "for": "i", "from": "0", "to": "len(returns)", "do": [
+        { "use": "node-box", "with": {
+          "rect": "rect(gx + i * width, rect.y + rect.h - return_h, width - 8, return_h)",
+          "kind": "'block'", "name": "returns[i][0]", "detail": "returns[i][1]", "lit": "true" } }
+      ] }
+    ] }
+  ]
+}

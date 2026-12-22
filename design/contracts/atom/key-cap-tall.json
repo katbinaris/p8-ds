@@ -1,0 +1,33 @@
+{
+  "id": "key-cap-tall",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "Tall button cap.",
+  "use_when": "lists of controls that have to be read",
+  "source": "crates/deck-ui/src/widgets/status_bar.rs#tall_key_cap",
+  "bounds": "point",
+  "inputs": {
+    "x": {
+      "type": "integer"
+    },
+    "y": {
+      "type": "integer"
+    },
+    "legend": {
+      "type": "string"
+    }
+  },
+  "colours": [
+    "canvas",
+    "label",
+    "value"
+  ],
+  "composes": [
+    "soft-rect",
+    "text-tall"
+  ],
+  "size": {
+    "height": 20
+  }
+}

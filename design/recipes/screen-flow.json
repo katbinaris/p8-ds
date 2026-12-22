@@ -1,0 +1,21 @@
+{
+ "id": "screen-flow",
+ "body": [
+  {"op": "rect", "rect": ["rect.x", "rect.y", "rect.w", "rect.h"], "color": "0"},
+  {"use": "flow-map", "with": {
+    "rect": "rect(rect.x + 8, rect.y + t.header_h + 2, rect.w - 16, rect.h - t.header_h - t.footer_h - 4)",
+    "sources": "map.sources", "groups": "map.groups", "returns": "map.returns",
+    "out_label": "map.out_label", "level": "map.level", "time": "map.time"}},
+  {"if": "header != null", "then": [
+    {"use": "header-content", "with": {
+      "rect": "rect(rect.x, rect.y, rect.w, t.header_h)",
+      "names": "header.names", "active": "header.active", "offset": "header.offset", "path": "header.path",
+      "roll": "header.roll", "filter_tip": "header.filter_tip", "freeze": "header.freeze",
+      "controller": "header.controller", "record": "header.record", "transport": "header.transport",
+      "tempo": "header.tempo", "pattern": "header.pattern", "keys": "header.keys"}}
+  ]},
+  {"use": "hint-bar", "with": {
+    "rect": "rect(rect.x, rect.y + rect.h - t.footer_h, rect.w, t.footer_h)",
+    "hints": "hints", "time": "time"}}
+ ]
+}

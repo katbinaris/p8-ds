@@ -1,0 +1,22 @@
+{
+  "id": "loop-bracket",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "One end of a loop over the bars.",
+  "use_when": "marking a range on a timeline",
+  "source": "crates/deck-ui/src/widgets/loop_bracket.rs#LoopBracket",
+  "bounds": "none",
+  "inputs": {
+    "color": {
+      "type": "colour"
+    },
+    "out": {
+      "type": "integer"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "marker-line"
+  ]
+}

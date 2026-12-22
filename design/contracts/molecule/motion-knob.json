@@ -1,0 +1,41 @@
+{
+  "id": "motion-knob",
+  "level": "molecule",
+  "version": 2,
+  "status": "checked",
+  "summary": "Knob with its trace and mark.",
+  "use_when": "a knob whose motion can be recorded",
+  "source": "crates/deck-ui/src/widgets/motion_knob.rs#MotionKnob",
+  "bounds": "rect",
+  "inputs": {
+    "dial": {
+      "type": "record",
+      "note": "the inputs of knob"
+    },
+    "mark": {
+      "type": "enum",
+      "note": "beside the name",
+      "values": [
+        "motion",
+        "rec",
+        "erase"
+      ],
+      "optional": true
+    },
+    "trace": {
+      "type": "record",
+      "note": "the inputs of knob-trace",
+      "optional": true
+    },
+    "records": {
+      "type": "boolean",
+      "note": "leaves room for the trace"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "knob",
+    "trace-mark",
+    "knob-trace"
+  ]
+}

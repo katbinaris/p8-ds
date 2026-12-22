@@ -1,0 +1,11 @@
+{
+ "id": "cloud-point",
+ "helper": true,
+ "define": {
+  "depth": "-(u - 0.5) * 300.0 * view[0] + (w - 0.5) * 180.0 * view[1]",
+  "x": "(u - 0.5) * 300.0 * view[1] + (w - 0.5) * 180.0 * view[0]",
+  "y": "-depth * view[2] - h * view[3]"
+ },
+ "body": [],
+ "slot": "[view[5] + x * view[4], view[6] + y * view[4]]"
+}

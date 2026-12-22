@@ -1,0 +1,134 @@
+{
+ "id": "boot-mountains",
+ "helper": true,
+ "body": [
+  {
+   "for": "far",
+   "in": "[true, false]",
+   "do": [
+    {
+     "let": {
+      "ridge": "far ? [[0, 56], [8, 63], [18, 47], [28, 61], [36, 55], [46, 66], [54, 62], [62, 72], [70, 76]] : [[0, 64], [11, 55], [20, 66], [29, 61], [42, 73], [50, 71], [60, 77]]"
+     }
+    },
+    {
+     "for": "side",
+     "in": "[false, true]",
+     "do": [
+      {
+       "let": {
+        "shape": "[]"
+       }
+      },
+      {
+       "for": "p",
+       "in": "ridge",
+       "do": [
+        {
+         "push": "shape",
+         "item": "side ? [160 - p[0], p[1] - 1] : p"
+        }
+       ]
+      },
+      {
+       "push": "shape",
+       "item": "side ? [160, 76] : [0, 77]"
+      },
+      {
+       "sheet": "body",
+       "do": [
+        {
+         "op": "cell-poly",
+         "contours": "[shape]",
+         "color": 1
+        }
+       ]
+      },
+      {
+       "op": "cell-lay",
+       "source": "body",
+       "at": [
+        0,
+        0
+       ],
+       "tint": "far ? 9 : 1",
+       "level": 16
+      },
+      {
+       "op": "cell-lay",
+       "source": "body",
+       "at": [
+        0,
+        0
+       ],
+       "tint": "far ? 8 : 0",
+       "level": "far ? 8 : 5"
+      },
+      {
+       "for": "i",
+       "from": 0,
+       "to": "len(ridge) - 1",
+       "do": [
+        {
+         "let": {
+          "a": "shape[i]",
+          "b": "shape[i + 1]"
+         }
+        },
+        {
+         "if": "!far && ridge[i + 1][1] < ridge[i][1]",
+         "then": [
+          {
+           "sheet": "face",
+           "do": [
+            {
+             "op": "cell-poly",
+             "contours": "[[a, b, [b[0], 76], [a[0], 76]]]",
+             "color": 0
+            }
+           ]
+          },
+          {
+           "op": "cell-lay",
+           "source": "face",
+           "at": [
+            0,
+            0
+           ],
+           "tint": 0,
+           "level": 9
+          }
+         ]
+        },
+        {
+         "op": "cell-line",
+         "from": "a",
+         "to": "b",
+         "width": 1,
+         "color": "flash ? 5 : far ? 3 : 6"
+        },
+        {
+         "if": "!far",
+         "then": [
+          {
+           "let": {
+            "foot": "[ridge[i][0] + 3, 76]"
+           }
+          },
+          {
+           "op": "cell-line",
+           "from": "a",
+           "to": "side ? [160 - foot[0], 75] : foot",
+           "width": 1,
+           "color": 12
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

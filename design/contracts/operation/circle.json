@@ -1,0 +1,33 @@
+{
+  "id": "circle",
+  "level": "operation",
+  "version": 1,
+  "status": "checked",
+  "summary": "1 px circle.",
+  "use_when": "not used today",
+  "does": "Draws a 1 px circle of the given radius round a centre pixel, with the integer midpoint method. No smoothing.",
+  "edges": [
+    "Radius 0 draws the centre pixel.",
+    "A negative radius draws nothing.",
+    "Pixels outside the target are dropped."
+  ],
+  "web": "Drawn by renderers/web/extra.js, op circle, pixel for pixel like the Rust function.",
+  "source": "crates/deck-ui/src/draw.rs#draw_circle",
+  "bounds": "point",
+  "inputs": {
+    "cx": {
+      "type": "integer"
+    },
+    "cy": {
+      "type": "integer"
+    },
+    "radius": {
+      "type": "integer"
+    },
+    "color": {
+      "type": "colour"
+    }
+  },
+  "colours": [],
+  "composes": []
+}

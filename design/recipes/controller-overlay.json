@@ -1,0 +1,67 @@
+{
+ "id": "controller-overlay",
+ "body": [
+  {
+   "if": "tempo != null",
+   "then": [
+    {
+     "let": {
+      "tall": "8 + t.tall_h + 12 + t.glyph_h * 5 + 7 + 6 + 10 + t.tall_h + 10"
+     }
+    },
+    {
+     "use": "popover",
+     "with": {
+      "x": "rect.x + div(rect.w - 260, 2)",
+      "y": "rect.y + div(rect.h - tall, 2)",
+      "title": "tempo.title",
+      "value": "tempo.value",
+      "fraction": "tempo.fraction",
+      "hint": "tempo.hint"
+     }
+    }
+   ]
+  },
+  {
+   "if": "strip != null",
+   "then": [
+    {
+     "let": {
+      "foot": "rect.y + rect.h - min(t.footer_h, rect.h)"
+     }
+    },
+    {
+     "use": "surface-strip",
+     "with": {
+      "rect": "rect(rect.x, foot, rect.w, min(t.footer_h, rect.h))",
+      "name": "strip.name",
+      "link": "strip.link",
+      "held": "strip.held",
+      "flash": "strip.flash",
+      "pads": "strip.pads"
+     }
+    },
+    {
+     "if": "legend != null",
+     "then": [
+      {
+       "let": {
+        "legend_h": "t.glyph_h + 7 + 4 * (t.glyph_h + 8 + 2) + 3"
+       }
+      },
+      {
+       "use": "pad-legend",
+       "with": {
+        "x": "rect.x + rect.w - 263 - 8",
+        "y": "foot - legend_h - 6",
+        "title": "legend.title",
+        "cells": "legend.cells",
+        "hit": "legend.hit"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

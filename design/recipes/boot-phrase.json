@@ -1,0 +1,183 @@
+{
+ "id": "boot-phrase",
+ "palette": "grey",
+ "body": [
+  {
+   "cells": "[0, 0]",
+   "do": [
+    {
+     "if": "idle >= 0.4",
+     "then": [
+      {
+       "let": {
+        "p": "rem(idle - 0.4, 7)"
+       }
+      },
+      {
+       "if": "p < 6.4",
+       "then": [
+        {
+         "let": {
+          "after": "p - 3.5"
+         }
+        },
+        {
+         "for": "n",
+         "from": 0,
+         "to": 3,
+         "do": [
+          {
+           "let": {
+            "age": "p - [0, 1.1, 2.2][n]"
+           }
+          },
+          {
+           "if": "age >= 0 && after < 0.35",
+           "then": [
+            {
+             "let": {
+              "text": "['OPEN SOURCE,', 'FORK IT,', 'COPY IT,'][n]"
+             }
+            },
+            {
+             "let": {
+              "w": "len(text) * t.advance - 1 + 8",
+              "m": "1 - min(age / 0.18, 1)",
+              "knock": "int(max(after, 0) * 420)"
+             }
+            },
+            {
+             "let": {
+              "slide": "int(m * m * 120)",
+              "side": "mod(n, 2) == 0 ? -1 : 1"
+             }
+            },
+            {
+             "let": {
+              "x": "div(160 - w, 2) + side * (slide + knock)",
+              "y": "43 + n * 11 + (after > 0 ? div((n - 1) * knock, 8) : 0)"
+             }
+            },
+            {
+             "op": "rect",
+             "rect": [
+              "x",
+              "y - 1",
+              "w",
+              11
+             ],
+             "color": 0
+            },
+            {
+             "op": "rect",
+             "rect": [
+              "x + 1",
+              "y",
+              "w - 2",
+              9
+             ],
+             "color": 1
+            },
+            {
+             "op": "text-scaled",
+             "at": [
+              "x + 4",
+              "y + 1"
+             ],
+             "text": "text",
+             "color": 5,
+             "scale": 1
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "if": "after >= -0.1",
+         "then": [
+          {
+           "let": {
+            "lift": "int(max(-after, 0) / 0.1 * 14)",
+            "w": "(8 * t.advance - 1) * 2"
+           }
+          },
+          {
+           "let": {
+            "x": "div(160 - w, 2)",
+            "y": "59 - div(7 * 2, 2) - lift"
+           }
+          },
+          {
+           "if": "after >= 0",
+           "then": [
+            {
+             "for": "ring",
+             "in": "[[0, 0], [1, 6], [2, 6], [3, 0]]",
+             "do": [
+              {
+               "op": "rect",
+               "rect": [
+                "x - 6 + ring[0]",
+                "y - 5 + ring[0]",
+                "w + 13 - ring[0] * 2",
+                "7 * 2 + 12 - ring[0] * 2"
+               ],
+               "color": "ring[1]"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "use": "boot-stamp",
+           "with": {
+            "x": "x",
+            "y": "y",
+            "flash": "(after >= 0 && after < 0.08) || (after >= 0.14 && after < 0.2)"
+           }
+          },
+          {
+           "if": "after >= 0 && after < 0.55",
+           "then": [
+            {
+             "for": "i",
+             "from": 0,
+             "to": 60,
+             "do": [
+              {
+               "let": {
+                "angle": "noise_px(900 + i) * 6.2831855",
+                "speed": "100 * (0.4 + noise_px(1200 + i))"
+               }
+              },
+              {
+               "let": {
+                "px": "80 + cos(angle) * speed * after * 1.6",
+                "py": "76 + sin(angle) * speed * after * 0.5 + 60 * after * after",
+                "big": "after < 0.2 ? 2 : 1"
+               }
+              },
+              {
+               "op": "rect",
+               "rect": [
+                "int(px)",
+                "int(py)",
+                "big",
+                "big"
+               ],
+               "color": "after < 0.2 ? 5 : after < 0.38 ? 6 : 7"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "surface-strip",
+  "define": { "chip_h": "t.tall_h + 4", "text_y": "div(chip_h - t.tall_h, 2)", "y": "rect.y + div(rect.h - chip_h - 2, 2)", "right": "rect.x + rect.w - 8" },
+  "body": [
+    { "op": "rect", "rect": ["rect.x", "rect.y", "rect.w", "rect.h"], "color": "0" },
+    { "let": { "x": "rect.x + 8" } },
+    { "use": "key-cap", "with": { "x": "x", "y": "y + div(chip_h + 2 - t.glyph_h - 4, 2)", "legend": "name", "lit": "true" } },
+    { "let": { "x": "x + max(text_width(name) + 7, t.glyph_h + 6) + 8" } },
+    {"use": "label", "with": {"text": "link", "size": "'tall'", "align": "'left'", "color": "11", "rect": "rect(x, y + text_y, tall_width(link), t.tall_h)"}},
+    { "let": { "x": "x + tall_width(link) + 14" } },
+    { "for": "word", "in": "held", "do": [
+      { "let": { "w": "tall_width(word) + 10" } },
+      {"use": "chip", "with": {"rect": "rect(x, y, w, chip_h)", "name": "word", "face": "6", "ink": "0"}},
+      { "let": { "x": "x + w + 6" } }
+    ] },
+    {"use": "label", "with": {"text": "pads", "size": "'tall'", "align": "'left'", "color": "8", "rect": "rect(right - tall_width(pads), y + text_y, tall_width(pads), t.tall_h)"}},
+    { "if": "flash != ''", "then": [
+      { "let": { "w": "tall_width(flash) + 10" } },
+      {"use": "chip", "with": {"rect": "rect(right - tall_width(pads) - 14 - w, y, w, chip_h)", "name": "flash", "face": "5", "ink": "0"}}
+    ] }
+  ]
+}

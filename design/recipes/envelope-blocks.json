@@ -1,0 +1,64 @@
+{
+ "id": "envelope-blocks",
+ "body": [
+  {
+   "for": "i",
+   "from": "0",
+   "to": "len(dials)",
+   "do": [
+    {
+     "let": {
+      "d": "dials[i]"
+     }
+    },
+    {
+     "use": "knob",
+     "with": {
+      "rect": "rect(rect.x + i * 102, rect.y, 102, rect.h)",
+      "label": "d.label",
+      "value": "d.value",
+      "value_text": "d.value_text",
+      "focused": "d.focused",
+      "dimmed": "d.dimmed",
+      "bipolar": "d.bipolar",
+      "pulse": "d.pulse"
+     }
+    }
+   ]
+  },
+  {
+   "let": {
+    "ax": "rect.x + len(dials) * 102 + 6",
+    "ay": "rect.y + 6",
+    "aw": "max(rect.w - len(dials) * 102 - 12, 0)",
+    "ah": "max(rect.h - 12, 0)"
+   }
+  },
+  {
+   "op": "rect",
+   "rect": [
+    "ax",
+    "ay",
+    "aw",
+    "ah"
+   ],
+   "color": "8"
+  },
+  {
+   "for": "c",
+   "from": "0",
+   "to": "min(len(levels), div(aw, 4))",
+   "do": [
+    {
+     "use": "value-bar",
+     "with": {
+      "rect": "rect(ax + c * 4, ay, 3, ah - 4)",
+      "value": "div(int(levels[c] * (ah - 8)), 4)",
+      "color": "6",
+      "blocks": "[11, 10]"
+     }
+    }
+   ]
+  }
+ ]
+}

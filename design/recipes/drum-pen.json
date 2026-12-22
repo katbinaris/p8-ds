@@ -1,0 +1,100 @@
+{
+ "id": "drum-pen",
+ "define": {
+  "n": "min(div(min(rect.w, rect.h), 3), 96)",
+  "g": "rect(rect.x + div(rect.w - n * 3, 2), rect.y + div(rect.h - n * 3, 2), n, n)"
+ },
+ "body": [
+  {
+   "for": "i",
+   "from": "0",
+   "to": "len(strokes)",
+   "do": [
+    {
+     "let": {
+      "s": "strokes[i]"
+     }
+    },
+    {
+     "if": "s.kind == 'area'",
+     "then": [
+      {
+       "op": "pen-area",
+       "grid": "g",
+       "pts": "s.pts",
+       "color": "s.color",
+       "ink": "s.ink"
+      }
+     ]
+    },
+    {
+     "if": "s.kind == 'lit'",
+     "then": [
+      {
+       "op": "pen-lit",
+       "grid": "g",
+       "pts": "s.pts",
+       "from": "s.from",
+       "to": "s.to",
+       "ramp": "s.ramp",
+       "ink": "s.ink"
+      }
+     ]
+    },
+    {
+     "if": "s.kind == 'check'",
+     "then": [
+      {
+       "op": "pen-check",
+       "grid": "g",
+       "pts": "s.pts",
+       "a": "s.a",
+       "b": "s.b"
+      }
+     ]
+    },
+    {
+     "if": "s.kind == 'line'",
+     "then": [
+      {
+       "op": "pen-line",
+       "grid": "g",
+       "pts": "s.pts",
+       "width": "s.width",
+       "color": "s.color"
+      }
+     ]
+    },
+    {
+     "if": "s.kind == 'blob'",
+     "then": [
+      {
+       "use": "drum-blob",
+       "with": {
+        "g": "g",
+        "at": "s.at",
+        "r": "s.r",
+        "color": "s.color",
+        "shine": "s.shine"
+       }
+      }
+     ]
+    },
+    {
+     "if": "s.kind == 'put'",
+     "then": [
+      {
+       "use": "grid-put",
+       "with": {
+        "g": "g",
+        "x": "s.x",
+        "y": "s.y",
+        "color": "s.color"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

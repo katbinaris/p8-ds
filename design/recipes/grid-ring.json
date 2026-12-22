@@ -1,0 +1,39 @@
+{
+ "id": "grid-ring",
+ "helper": true,
+ "body": [
+  {
+   "for": "dy",
+   "from": "-r - 1",
+   "to": "r + 2",
+   "do": [
+    {
+     "for": "dx",
+     "from": "-r - 1",
+     "to": "r + 2",
+     "do": [
+      {
+       "let": {
+        "d": "sqrt(dx * dx + dy * dy)"
+       }
+      },
+      {
+       "if": "abs(d - r) < 0.5 && (!dotted || mod(abs(dx) + abs(dy), 3) == 0)",
+       "then": [
+        {
+         "use": "grid-put",
+         "with": {
+          "g": "g",
+          "x": "cx + dx",
+          "y": "cy + dy",
+          "color": "color"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

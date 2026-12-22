@@ -1,0 +1,50 @@
+{
+ "id": "drum-blob",
+ "helper": true,
+ "body": [
+  {
+   "let": {
+    "k": "g.w / 100",
+    "cx": "floor(at[0] * k)",
+    "cy": "floor(at[1] * k)"
+   }
+  },
+  {
+   "for": "dy",
+   "from": "-r",
+   "to": "r + 1",
+   "do": [
+    {
+     "for": "dx",
+     "from": "-r",
+     "to": "r + 1",
+     "do": [
+      {
+       "if": "dx * dx + dy * dy <= r * r + r - 1",
+       "then": [
+        {
+         "use": "grid-put",
+         "with": {
+          "g": "g",
+          "x": "cx + dx",
+          "y": "cy + dy",
+          "color": "color"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "use": "grid-put",
+   "with": {
+    "g": "g",
+    "x": "cx - div(r, 2)",
+    "y": "cy - div(r, 2)",
+    "color": "shine"
+   }
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "knob-trace",
+  "define": { "count": "len(values)", "w": "min(64, rect.w - 8)" },
+  "body": [
+    { "if": "count > 0 && w > 0", "then": [
+      { "let": { "x0": "rect.x + div(rect.w - w, 2)" } },
+      { "op": "rect", "rect": ["x0 - 2", "rect.y", "w + 4", "20"], "color": "8" },
+      { "for": "dx", "from": "0", "to": "w", "do": [
+        { "let": { "i": "div(dx * count, w)" } },
+        { "let": {
+          "y": "rect.y + 2 + round((1 - clamp(values[min(i, count - 1)], 0, 1)) * 15)",
+          "next": "rect.y + 2 + round((1 - clamp(values[min(i + 1, count - 1)], 0, 1)) * 15)"
+        } },
+        { "if": "!(i < 64 && bit(erased, i)) || mod(dx, 4) < 2", "then": [
+          { "op": "rect", "rect": ["x0 + dx", "min(y, next)", "1", "abs(y - next) + 2"], "color": "13" } ] }
+      ] },
+      { "if": "head != null", "then": [
+        { "op": "rect", "rect": ["x0 + div(head * w, count)", "rect.y", "1", "20"], "color": "recording ? 14 : 5" } ] }
+    ] }
+  ]
+}

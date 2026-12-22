@@ -1,0 +1,6 @@
+{
+  "id": "step-dot",
+  "body": [
+    {"op": "rect", "rect": ["rect.x", "rect.y", "rect.w", "rect.h"], "color": "color"}
+  ]
+}

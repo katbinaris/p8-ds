@@ -1,0 +1,22 @@
+{
+  "id": "dither-fade",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "Ordered dither, dense at one side and gone at the other.",
+  "use_when": "fading a strip into the ground",
+  "source": "crates/deck-ui/src/widgets/dither_fade.rs#DitherFade",
+  "bounds": "rect",
+  "inputs": {
+    "color": {
+      "type": "colour"
+    },
+    "from_right": {
+      "type": "boolean"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "rect"
+  ]
+}

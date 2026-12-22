@@ -1,0 +1,59 @@
+{
+  "id": "step-marks",
+  "level": "organism",
+  "version": 2,
+  "status": "checked",
+  "summary": "Note name, velocity and chance on lit steps.",
+  "use_when": "over a step-matrix",
+  "source": "crates/deck-ui/src/widgets/step_marks.rs#StepMarks",
+  "bounds": "rect",
+  "inputs": {
+    "marks": {
+      "type": "list",
+      "of": "record"
+    },
+    "rows": {
+      "type": "integer",
+      "note": "of the grid under it"
+    },
+    "cols": {
+      "type": "integer",
+      "note": "of the grid under it"
+    }
+  },
+  "colours": [
+    "canvas",
+    "shade3",
+    "trail"
+  ],
+  "composes": [
+    "label",
+    "value-bar",
+    "step-dot"
+  ],
+  "records": {
+    "StepMark": {
+      "source": "crates/deck-ui/src/widgets/step_marks.rs",
+      "fields": {
+        "row": {
+          "type": "integer"
+        },
+        "col": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string",
+          "note": "empty for the track's pitch"
+        },
+        "velocity": {
+          "type": "integer",
+          "note": "percent"
+        },
+        "chance": {
+          "type": "integer",
+          "note": "percent"
+        }
+      }
+    }
+  }
+}

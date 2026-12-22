@@ -1,0 +1,73 @@
+{
+  "id": "drum-picture",
+  "level": "picture",
+  "version": 2,
+  "status": "checked",
+  "summary": "A drum that reacts to its knobs.",
+  "use_when": "the chosen drum",
+  "source": "crates/deck-ui/src/widgets/drum_icon.rs#DrumIcon",
+  "bounds": "rect",
+  "inputs": {
+    "kind": {
+      "type": "enum",
+      "values": [
+        "kick",
+        "snare",
+        "clap",
+        "rim",
+        "closedhat",
+        "openhat",
+        "tom",
+        "cowbell"
+      ]
+    },
+    "tune": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "decay": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "extra": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "tone": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "warmth": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "hit": {
+      "type": "number",
+      "range": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "colours": [],
+  "composes": [
+    "drum-skins",
+    "drum-metals",
+    "drum-pen"
+  ]
+}

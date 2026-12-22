@@ -1,0 +1,33 @@
+{
+  "id": "text",
+  "level": "operation",
+  "version": 1,
+  "status": "checked",
+  "summary": "5x7 text.",
+  "use_when": "small labels",
+  "source": "crates/deck-ui/src/draw.rs#draw_text",
+  "bounds": "point",
+  "inputs": {
+    "x": {
+      "type": "integer"
+    },
+    "y": {
+      "type": "integer"
+    },
+    "text": {
+      "type": "string"
+    },
+    "color": {
+      "type": "colour"
+    }
+  },
+  "colours": [],
+  "composes": [],
+  "size": {
+    "glyph": [
+      5,
+      7
+    ],
+    "advance": 6
+  }
+}

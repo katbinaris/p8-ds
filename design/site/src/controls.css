@@ -1,0 +1,82 @@
+/* Sliders, fields, dropdowns, checkboxes and text areas: flat tints, no boxes until touched. */
+button, select, input, textarea { font: inherit; color: inherit; }
+button, select { background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+button:hover { border-color: var(--line); }
+button.on { background: var(--cell); }
+button:disabled, select:disabled, input:disabled, textarea:disabled { opacity: .4; cursor: not-allowed; }
+button:disabled:hover { border-color: transparent; }
+
+/* One disclosure mark everywhere, a small chevron: menus and folding sections. */
+summary { list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ''; display: inline-block; width: 5px; height: 5px; margin-left: 8px; vertical-align: 2px; border: solid var(--dim); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); }
+details[open] > summary::after { transform: rotate(45deg); }
+
+input[type=text], input[type=search], input[type=number], textarea, select { width: 100%; font-size: 13px; padding: 7px 10px; border: 1px solid transparent; border-radius: 6px; background-color: var(--panel); }
+textarea { font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; }
+input[type=text]:hover, input[type=search]:hover, input[type=number]:hover, textarea:hover, select:not(:disabled):hover { border-color: var(--line); background-color: var(--cell); }
+input[type=text]:focus, input[type=search]:focus, input[type=number]:focus, textarea:focus, select:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.bad, .bad:hover { border-color: var(--bad) !important; }
+
+select { appearance: none; padding-right: 28px; background-image: linear-gradient(45deg, transparent 50%, var(--dim) 50%), linear-gradient(-45deg, transparent 50%, var(--dim) 50%);
+  background-position: right 14px center, right 10px center; background-size: 4px 4px; background-repeat: no-repeat; }
+.tools select { width: auto; }
+/* Where the browser lets the open list be styled; elsewhere it stays the system's. */
+@supports (appearance: base-select) {
+  select, ::picker(select) { appearance: base-select; }
+  select::picker-icon { display: none; }
+  select { min-height: 0; line-height: 1.55; }
+  ::picker(select) { margin-top: 2px; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); box-shadow: 0 6px 18px var(--shadow); }
+  option { padding: 5px 8px; min-height: 0; border-left: 3px solid transparent; }
+  option::checkmark { display: none; }
+  option:hover, option:focus { background: var(--cell); }
+  option:checked { border-left-color: var(--accent); background: var(--cell); }
+}
+
+.num { display: flex; align-items: stretch; min-width: 0; border-radius: 6px; background: var(--panel); }
+.num input { min-width: 0; padding-inline: 2px !important; text-align: center; background: transparent; font-variant-numeric: tabular-nums; appearance: textfield; }
+.num input::-webkit-inner-spin-button { display: none; }
+.num button { flex: none; width: 34px; padding: 0; color: var(--accent); font-size: 16px; }
+.num button:active { background: var(--cell); }
+
+/* A value field: a tint up to the value and a thin needle at it. --p is set by controls.js. */
+input[type=range] { appearance: none; width: 100%; height: 28px; margin: 0; background: transparent; cursor: pointer; --kw: 3px; --needle: var(--accent);
+  --track: linear-gradient(90deg, color-mix(in srgb, var(--accent) 16%, var(--panel)) var(--p, 50%), var(--panel) var(--p, 50%)); }
+input[type=range]:hover { --kw: 5px; }
+input[type=range]:active { --kw: 5px; --needle: var(--ink); }
+input[type=range]::-webkit-slider-runnable-track { height: 24px; border-radius: 7px; background: var(--track); }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: var(--kw); height: 16px; margin-top: 4px; border: 0; border-radius: 2px; background: var(--needle); }
+input[type=range]::-moz-range-track { height: 24px; border-radius: 7px; background: var(--track); }
+input[type=range]::-moz-range-thumb { width: var(--kw); height: 16px; border: 0; border-radius: 2px; background: var(--needle); }
+
+/* Square, so that none reads as a radio button. */
+input[type=checkbox] { appearance: none; flex: none; width: 16px; height: 16px; margin: 0; border: 1px solid var(--edge); border-radius: 3px; background: var(--panel); cursor: pointer; }
+input[type=checkbox]:hover { border-color: var(--ink); }
+input[type=checkbox]:checked { border-color: var(--accent); background: linear-gradient(var(--accent), var(--accent)) center / 50% 50% no-repeat var(--panel); }
+
+a:focus-visible, button:focus-visible, summary:focus-visible, input[type=checkbox]:focus-visible, input[type=range]:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* The structured editor (editor.js). A fold's rows are indented behind a rule. */
+.input { position: relative; min-width: 0; }
+/* Over the right end of the input's first line, so that the rows under it keep the full width. */
+.input .json { position: absolute; top: 4px; right: 0; padding: 4px 6px; font-size: 11px; color: var(--dim); }
+.inspector .input > .group > summary, .input > .row > span { padding-right: 52px; }
+.input > .row:not(.wide) { padding-right: 52px; }
+.input > .row.wide > span { min-height: 28px; }
+.input .json.on { color: var(--ink); }
+.group { min-width: 0; }
+.group summary { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0; }
+.inspector .group summary { padding: 0; }
+.group summary > span { color: var(--dim); }
+.group summary small { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: .7; color: var(--dim); }
+.fields { display: grid; gap: 4px; margin-left: 3px; padding-left: 8px; border-left: 1px solid var(--line); }
+.fields .row { grid-template-columns: minmax(0, 72px) minmax(0, 1fr) auto; gap: 8px; }
+.item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 4px; }
+.item > .row { grid-template-columns: 24px minmax(0, 1fr); }
+.item > .row.wide > :nth-child(2) { grid-column: 2; }
+.item .remove { width: 30px; padding: 4px 0; color: var(--dim); }
+.add { justify-self: start; border-color: var(--line); }
+.tuple { display: flex; gap: 4px; min-width: 0; }
+.tuple input { flex: 1; min-width: 0; padding-inline: 4px !important; text-align: center; appearance: textfield; }
+.raw-line { min-width: 0; }

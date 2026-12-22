@@ -1,0 +1,50 @@
+{
+ "id": "synth-scope",
+ "body": [
+  {
+   "use": "frame",
+   "with": {
+    "rect": "rect",
+    "ground": "null",
+    "ring": "3",
+    "radius": "0",
+    "ring_w": "1",
+    "shadow": "null"
+   }
+  },
+  {
+   "let": {
+    "ax": "rect.x + 4",
+    "ay": "rect.y + 4",
+    "aw": "max(rect.w - 8, 0)",
+    "ah": "max(rect.h - 8, 0)",
+    "line": "[]"
+   }
+  },
+  {
+   "for": "i",
+   "from": "0",
+   "to": "aw",
+   "do": [
+    {
+     "let": {
+      "y": "clamp(points[div(i * len(points), max(aw, 1))], -1, 1)"
+     }
+    },
+    {
+     "let": {
+      "line": "append(line, [ax + i, ay + div(ah, 2) - int(y * (div(ah, 2) - 1))])"
+     }
+    }
+   ]
+  },
+  {
+   "use": "plot-line",
+   "with": {
+    "points": "line",
+    "color": "6",
+    "baseline": "null"
+   }
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "id": "screen-effects",
+ "body": [
+  {
+   "op": "rect",
+   "rect": [
+    "rect.x",
+    "rect.y",
+    "rect.w",
+    "rect.h"
+   ],
+   "color": "0"
+  },
+  {
+   "let": {
+    "mx": "rect.x + 8",
+    "my": "rect.y + t.header_h + 2",
+    "mw": "rect.w - 16",
+    "mh": "rect.h - t.header_h - t.footer_h - 4"
+   }
+  },
+  {
+   "let": {
+    "two": "other_dials != null && mh - 24 - 2 * 130 - 8 >= 240"
+   }
+  },
+  {
+   "let": {
+    "count": "two ? 2 : 1"
+   }
+  },
+  {
+   "let": {
+    "knobs_y": "my + 24 + max(mh - 24 - count * 130, 0)",
+    "pic": "rect(mx, my + 24 + 4, mw, max(mh - 24 - count * 130, 0) - 8)"
+   }
+  },
+  {
+   "use": "tab-row",
+   "with": {
+    "x": "mx",
+    "y": "my + 2",
+    "names": "tabs",
+    "active": "tab"
+   }
+  },
+  {
+   "use": "card",
+   "with": {
+    "rect": "pic"
+   }
+  },
+  {
+   "let": {
+    "inside": "rect(pic.x + 3, pic.y + 3, max(pic.w - 6, 0), max(pic.h - 6, 0))"
+   }
+  },
+  {
+   "if": "picture.kind == 'tape'",
+   "then": [
+    {
+     "use": "tape-deck",
+     "with": {
+      "rect": "inside",
+      "time": "picture.time",
+      "echoes": "picture.echoes",
+      "feedback": "picture.feedback",
+      "wow": "picture.wow",
+      "drive": "picture.drive",
+      "tone": "picture.tone",
+      "level": "picture.level",
+      "every": "picture.every",
+      "clock": "picture.clock",
+      "heard": "picture.heard"
+     }
+    }
+   ]
+  },
+  {
+   "if": "picture.kind == 'dual'",
+   "then": [
+    {
+     "use": "dual-stream",
+     "with": {
+      "rect": "inside",
+      "time": "picture.time",
+      "echoes": "picture.echoes",
+      "ms": "picture.ms",
+      "wow": "picture.wow",
+      "drive": "picture.drive",
+      "tone": "picture.tone",
+      "clock": "picture.clock",
+      "heard": "picture.heard"
+     }
+    }
+   ]
+  },
+  {
+   "if": "picture.kind == 'ping'",
+   "then": [
+    {
+     "use": "ping-hops",
+     "with": {
+      "rect": "inside",
+      "time": "picture.time",
+      "echoes": "picture.echoes",
+      "heard": "picture.heard"
+     }
+    }
+   ]
+  },
+  {
+   "if": "picture.kind == 'ridges'",
+   "then": [
+    {
+     "use": "reverb-ridges",
+     "with": {
+      "rect": "inside",
+      "head": "picture.head",
+      "length": "picture.length",
+      "size": "picture.size",
+      "predelay": "picture.predelay",
+      "tone": "picture.tone",
+      "motion": "picture.motion",
+      "shimmer": "picture.shimmer",
+      "level": "picture.level",
+      "clock": "picture.clock",
+      "heard": "picture.heard"
+     }
+    }
+   ]
+  },
+  {
+   "for": "row",
+   "from": "0",
+   "to": "count",
+   "do": [
+    {
+     "let": {
+      "shown": "!two ? dials : (row == 0) == (tab == 0) ? dials : other_dials"
+     }
+    },
+    {
+     "let": {
+      "width": "div(mw, max(len(shown), 1))"
+     }
+    },
+    {
+     "for": "i",
+     "from": "0",
+     "to": "len(shown)",
+     "do": [
+      {
+       "let": {
+        "d": "shown[i]"
+       }
+      },
+      {
+       "use": "knob",
+       "with": {
+        "rect": "rect(mx + width * i, knobs_y + row * 130, width, 130)",
+        "label": "d.label",
+        "value": "d.value",
+        "value_text": "d.value_text",
+        "focused": "d.focused",
+        "dimmed": "d.dimmed",
+        "bipolar": "d.bipolar",
+        "pulse": "d.pulse"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "if": "header != null",
+   "then": [
+    {
+     "use": "header-content",
+     "with": {
+      "rect": "rect(rect.x, rect.y, rect.w, t.header_h)",
+      "names": "header.names",
+      "active": "header.active",
+      "offset": "header.offset",
+      "path": "header.path",
+      "roll": "header.roll",
+      "filter_tip": "header.filter_tip",
+      "freeze": "header.freeze",
+      "controller": "header.controller",
+      "record": "header.record",
+      "transport": "header.transport",
+      "tempo": "header.tempo",
+      "pattern": "header.pattern",
+      "keys": "header.keys"
+     }
+    }
+   ]
+  },
+  {
+   "use": "hint-bar",
+   "with": {
+    "rect": "rect(rect.x, rect.y + rect.h - t.footer_h, rect.w, t.footer_h)",
+    "hints": "hints",
+    "time": "time"
+   }
+  }
+ ]
+}

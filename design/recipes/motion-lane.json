@@ -1,0 +1,36 @@
+{
+ "id": "motion-lane",
+ "define": {
+  "box_w": "tip == null ? 0 : tall_width(tip) + 12"
+ },
+ "body": [
+  {
+   "use": "curve-lane",
+   "with": {
+    "rect": "rect",
+    "name": "lane.name",
+    "dimmed": "lane.dimmed",
+    "name_width": "lane.name_width",
+    "columns": "lane.columns",
+    "values": "lane.values",
+    "head": "lane.head",
+    "marked": "lane.marked",
+    "recording": "lane.recording"
+   }
+  },
+  {
+   "if": "tip != null",
+   "then": [
+    {
+     "use": "chip",
+     "with": {
+      "name": "tip",
+      "face": "5",
+      "ink": "0",
+      "rect": "rect(rect.x + lane.name_width + div(rect.w - lane.name_width - box_w, 2), rect.y + div(rect.h, 2) - 11, box_w, 20)"
+     }
+    }
+   ]
+  }
+ ]
+}

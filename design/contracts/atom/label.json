@@ -1,0 +1,44 @@
+{
+  "id": "label",
+  "level": "atom",
+  "version": 1,
+  "status": "checked",
+  "summary": "A line of text in a box: small, tall or scaled; left, centred or right.",
+  "use_when": "any text a part shows",
+  "source": "crates/deck-ui/src/widgets/label.rs#Label",
+  "bounds": "rect",
+  "inputs": {
+    "text": {
+      "type": "string"
+    },
+    "size": {
+      "type": "enum",
+      "values": [
+        "small",
+        "tall",
+        "scaled"
+      ],
+      "note": "scaled carries its factor; a recipe takes the number"
+    },
+    "align": {
+      "type": "enum",
+      "values": [
+        "left",
+        "centre",
+        "right"
+      ]
+    },
+    "color": {
+      "type": "colour"
+    }
+  },
+  "colours": [],
+  "composes": [
+    "text",
+    "text-tall",
+    "text-scaled"
+  ],
+  "rules": [
+    "Centred on the box's height; a box as high as the text places its top."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+ "id": "envelope-curve",
+ "body": [
+  {
+   "if": "rect.w > 0 && rect.h > 4",
+   "then": [
+    {
+     "let": {
+      "x0": "rect.x",
+      "x1": "rect.x + rect.w - 1",
+      "low": "rect.y + rect.h - 2",
+      "high": "rect.y + 2"
+     }
+    },
+    {
+     "let": {
+      "sy": "low - int((low - high) * clamp(sustain, 0, 1))",
+      "ax": "x0 + int((x1 - x0) * clamp(attack, 0, 1))",
+      "dx": "x0 + int((x1 - x0) * clamp(attack + decay, 0, 1))"
+     }
+    },
+    {
+     "let": {
+      "sx": "max(x0 + int((x1 - x0) * clamp(1 - release, 0, 1)), dx)"
+     }
+    },
+    {
+     "use": "plot-line",
+     "with": {
+      "points": "[[x0, low], [ax, high], [dx, sy], [sx, sy], [x1, low]]",
+      "color": "6",
+      "baseline": "null"
+     }
+    }
+   ]
+  }
+ ]
+}

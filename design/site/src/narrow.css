@@ -1,0 +1,90 @@
+/* One column: the rail and part list become a drawer (drawer.js has the same width), the canvas
+   and inspector stack, and the page scrolls as a whole. */
+@media (max-width: 900px) {
+  .shell { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+  main { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; }
+
+  .bar { display: flex; align-items: center; gap: 12px; flex: none; height: 52px; padding: 0 12px; border-bottom: 1px solid var(--line); }
+  .bar .menu { width: 40px; height: 40px; padding: 0; border-color: var(--line); font-size: 18px; }
+  .bar a { color: var(--ink); font-weight: 600; }
+  .bar .repo { margin-left: auto; }
+  .scrim { display: block; position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, .45); visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; }
+  .nav { display: grid; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); position: fixed; z-index: 30; top: 0; bottom: 0; left: 0; width: min(300px, 88vw);
+    background: var(--bg); visibility: hidden; transform: translateX(-100%); transition: transform .2s, visibility .2s; }
+  .open .nav { visibility: visible; transform: none; }
+  .open .scrim { visibility: visible; opacity: 1; }
+  .rail { overflow-y: auto; }
+  .rail [data-label]::after { display: none; }
+  .list a { padding-block: 9px; }
+
+  .work, .home { display: block; height: auto; }
+  .work { display: flex; flex-direction: column; }
+  .top { flex-wrap: wrap; height: auto; gap: 8px 12px; padding: 10px 12px; }
+  .split { display: block; flex: none; }
+  .tools { padding: 10px 12px; }
+  .stage { flex: none; height: 520px; }
+  .status { padding: 8px 12px; text-align: right; }
+  .wrap.pair.stacked { flex-direction: column; }
+  .stacked .loupe { align-self: center; min-height: 120px; }
+  .inspector { overflow: visible; margin: 12px; }
+  .doc { flex: none; overflow: visible; padding: 20px 16px 40px; }
+  .doc > * { min-width: 0; }
+  .doc table { display: block; overflow-x: auto; }
+  .doc p, .links a, .undrawn-list > * { overflow-wrap: anywhere; }
+
+  .catalogue { overflow: visible; padding: 16px 16px 40px; }
+  .cards { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .preview { overflow: visible; background: none; }
+  .preview > div:first-child { max-width: 100%; overflow-x: auto; }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .home { grid-template-columns: minmax(0, 1fr); }
+  .preview { overflow: visible; }
+  .split { grid-template-columns: minmax(0, 1fr) 290px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav, .scrim { transition: none !important; }
+}
+
+/* Touch: a finger needs 44px. Applies to any coarse pointer (phones, tablets, also a tablet
+   held wide), so a mouse on a desktop sees none of it. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (pointer: coarse) {
+  a, button, select, summary, input, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  button, select, summary { min-height: 44px; }
+  summary { display: flex; align-items: center; }
+  summary::after { margin-left: auto; }
+  button { min-width: 44px; }
+  /* 16px stops iOS from zooming into a field it focuses. */
+  input[type=text], input[type=search], input[type=number], textarea, select { min-height: 44px; font-size: 16px; }
+  textarea { min-height: 88px; }
+  code, pre, textarea { font-size: 13px; }
+  .num button { width: 44px; }
+  input[type=range] { height: 44px; }
+  .row { min-height: 44px; }
+  .tools label { min-height: 44px; }
+  /* The box stays 20px; the control around it is 44px. */
+  input[type=checkbox] { width: 44px; height: 44px; border: 0; border-radius: 0; background: linear-gradient(var(--panel), var(--panel)) center / 20px 20px no-repeat, linear-gradient(var(--edge), var(--edge)) center / 22px 22px no-repeat; }
+  input[type=checkbox]:checked { background: linear-gradient(var(--accent), var(--accent)) center / 10px 10px no-repeat, linear-gradient(var(--panel), var(--panel)) center / 20px 20px no-repeat, linear-gradient(var(--accent), var(--accent)) center / 22px 22px no-repeat; }
+  .rail a, .rail button { width: 44px; height: 44px; }
+  .list a { display: flex; align-items: center; min-height: 44px; padding-block: 0; }
+  .links a, .undrawn-list a, .intro-link, .principles article a, .doc a { display: inline-flex; align-items: center; min-height: 44px; }
+  .links a, .undrawn-list a, .doc a, .dim a { min-width: 44px; justify-content: center; }
+  .doc p a, .doc li a, .doc td a { display: inline; min-height: 0; min-width: 0; }
+}
+@media (max-width: 900px) {
+  .bar { height: 56px; }
+  .bar .menu { width: 44px; height: 44px; }
+  .bar a { display: inline-flex; align-items: center; min-height: 44px; }
+  .bar .repo { justify-content: center; min-width: 44px; }
+  .top .tabs { max-width: 100%; overflow-x: auto; }
+  /* Long names and numbers wrap instead of pushing the page wide. */
+  .top h1, .row > span { overflow-wrap: anywhere; }
+  .intro h1 { font-size: clamp(34px, 10vw, 42px); }
+}
+@media (pointer: coarse) {
+  .input .json { top: 0; }
+  .item .remove { width: 44px; }
+  .num button { width: 36px; min-width: 36px; }
+  .fields .row { grid-template-columns: minmax(0, 68px) minmax(0, 1fr) auto; }
+}
