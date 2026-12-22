@@ -68,7 +68,7 @@ def data():
     return {
         "parts": parts,
         "sources": texts,
-        "contract_files": {p.stem: str(p.relative_to(ROOT)) for p in (DESIGN / "contracts").glob("*/*.json")},
+        "contract_files": {p.stem: str(p.relative_to(ROOT)) for p in sorted((DESIGN / "contracts").glob("*/*.json"))},
         "mark": mark.svg(),
         # The cases compare.py checks; the start page states the count.
         "reference_cases": len(ref["cases"]),
@@ -81,7 +81,7 @@ def data():
         "tokens": tokens.load(),
         "glyphs": render["glyphs"],
         "palettes": render["palettes"],
-        "keys": ref["keys"],
+        "keys": ref["keyboard"],
         "limits": limits(),
         "scene": scene,
         "devices": {p.stem.removeprefix("r36s-"): p.read_text()

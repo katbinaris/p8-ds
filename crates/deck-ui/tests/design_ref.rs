@@ -234,12 +234,21 @@ fn write_reference() {
     drums::add(&mut cases);
     boot::add(&mut cases);
     screens::add(&mut cases);
-    let keys: Vec<String> = ["L1", "R1", "A", "B", "X", "D-PAD", "L2/R2", "SEL+B", "START", "KNOB", "A+PAD", "R-STICK", "Y", "SEL+L2", "SEL+R2", "SEL+PAD", "SEL+L1", "SEL+L/R", "A+KNOB", "A+L/R", "A+U/D", "X/Y", "SEL", "SEL+X", "L1/R1", "A/B", "UP/DN", "SEL+UP", "HOLD Y", "LEFT/RIGHT", "ABXY"]
-        .iter()
-        .map(|k| format!("\"{k}\":\"{}\"", deck_ui::keys::label(k)))
-        .collect();
+    // `keys`: what this build shows, to compare with. `keyboard`: the same on every machine, for the site.
+    let table = |name: fn(&'static str) -> &'static str| -> String {
+        let keys: Vec<String> = ["L1", "R1", "A", "B", "X", "D-PAD", "L2/R2", "SEL+B", "START", "KNOB", "A+PAD", "R-STICK", "Y", "SEL+L2", "SEL+R2", "SEL+PAD", "SEL+L1", "SEL+L/R", "A+KNOB", "A+L/R", "A+U/D", "X/Y", "SEL", "SEL+X", "L1/R1", "A/B", "UP/DN", "SEL+UP", "HOLD Y", "LEFT/RIGHT", "ABXY"]
+            .into_iter()
+            .map(|k| format!("\"{k}\":\"{}\"", name(k)))
+            .collect();
+        keys.join(",")
+    };
     let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../target/design");
     std::fs::create_dir_all(&dir).unwrap();
-    let out = format!("{{\"keys\":{{{}}},\"cases\":[\n{}\n]}}\n", keys.join(","), cases.0.join(",\n"));
+    let out = format!(
+        "{{\"keys\":{{{}}},\"keyboard\":{{{}}},\"cases\":[\n{}\n]}}\n",
+        table(deck_ui::keys::label),
+        table(deck_ui::keys::keyboard),
+        cases.0.join(",\n")
+    );
     std::fs::write(dir.join("reference.json"), out).unwrap();
 }

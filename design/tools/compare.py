@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draws the parts that have a recipe with the web renderer and compares every pixel with the
 Rust widgets. Writes target/design/compare.html to look at them side by side.
-Needs `jsc` (part of macOS); without it, says so and does nothing.
+Needs `jsc` (on the PATH, or the one macOS ships); without it, says so and does nothing.
 Usage: compare.py          compare only; fails if the guarded font and palettes are stale
        compare.py --write  first refresh design/tokens/render-data.json from the code"""
 import json, os, pathlib, re, shutil, subprocess, sys

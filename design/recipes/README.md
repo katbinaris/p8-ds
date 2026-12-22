@@ -74,7 +74,7 @@ its rectangle as `box`.
 `python3 design/tools/compare.py` draws each case with the Rust widgets and with the recipes and
 compares every pixel and every slot. It writes `target/design/compare.html`. Cases are in
 `crates/deck-ui/tests/design_ref.rs` and `design_ref/`. `scripts/check.sh` runs it, and skips it
-with a message where there is no `jsc` (it comes with macOS). After a change to the font or a
+with a message where there is no `jsc` (it comes with macOS; on Ubuntu, install `libjavascriptcoregtk-bin`). After a change to the font or a
 palette, run it with `--write`.
 
 A case covers what its inputs reach; a branch no case takes is unchecked.

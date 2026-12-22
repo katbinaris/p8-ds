@@ -10,11 +10,12 @@ permissions:
 
 jobs:
   check:
-    # macOS for `jsc`, which compares the recipes with the Rust widgets.
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+      # `jsc` compares the recipes with the Rust widgets.
+      - run: sudo apt-get update && sudo apt-get install -y libjavascriptcoregtk-bin
       - name: scripts/check.sh
         shell: bash
         run: |

@@ -68,7 +68,8 @@ Forks and contributions are welcome. Bring your own screens.
 ## Check
 
 `scripts/check.sh` needs Rust and Python 3. The comparison of recipes with the widgets also needs
-`jsc` (part of macOS) and is skipped without it. CI runs the whole thing on macOS. The site needs
+`jsc` (part of macOS; on Ubuntu, `libjavascriptcoregtk-bin`) and is skipped without it. CI runs the whole
+thing on Linux. The site needs
 Node: see [design/README.md](design/README.md).
 
 ## Licence
